@@ -18,6 +18,7 @@
             v-else-if="file.file.endsWith('mpd')"
             :key="file.file"
             :sizes="sizes"
+            :eager-poster="priority"
             :video="file.file"
             :description="file.seoDescription"
             :title="file.seoTitle"
@@ -34,11 +35,13 @@
             <NuxtImg
                 :class="`cursor-default ${$attrs.class as string}`"
                 :src="file.file"
-                :alt="file.seoDescription"
+                :alt="decorative ? '' : file.seoDescription"
                 :sizes="sizes"
-                :loading="isLazy ? 'lazy' : 'eager'"
+                :loading="priority || !isLazy ? 'eager' : 'lazy'"
+                :fetchpriority="priority ? 'high' : undefined"
             />
             <SchemaOrgImage
+                v-if="file.seoDescription"
                 :name="file.seoTitle"
                 :url="file.file"
                 :description="file.seoDescription"
@@ -54,12 +57,18 @@
         file: FileInfo;
         sizes?: string;
         isLazy?: boolean;
+        priority?: boolean;
+        decorative?: boolean;
         withSoundControl?: boolean;
         showControls?: boolean;
         parentClass?: string;
         autoPlay?: boolean;
     };
-    defineProps<FileConfig>();
+    withDefaults(defineProps<FileConfig>(), {
+        isLazy: true,
+        sizes: undefined,
+        parentClass: undefined,
+    });
 
     defineOptions({
         inheritAttrs: false,

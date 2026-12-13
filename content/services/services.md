@@ -4,8 +4,8 @@ problemOverview:
   pageTagline: TURN YOUR CONTENT STRESS INTO SEAMLESS SALES
   problemFile:
     file: https://content.wildgracevideo.com/images/Website-Services/ServiceHeadshot.jpg
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Carly from Wild Grace Videography
+    seoDescription: Carly standing on a rocky trail.
     publicationDate: 2025-03-31T20:52:00.000Z
   problemOverview1: LET ME GUESS....
   problemItems1:
@@ -39,8 +39,8 @@ solution:
     Waste time and money hiring a new content partner every time you need a video, with generic visuals that don’t reflect your brand.
   solutionOverviewFile:
     publicationDate: 2025-03-31T21:51:00.000Z
-    seoDescription: TODO
-    seoTitle: TODO
+    seoDescription: A geometric Wild Grace emblem introduces the studio’s video strategy and production services for adventure brands.
+    seoTitle: Wild Grace accent
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-35.png
   nextStepsHeading: IF YOU DON'T CHANGE THINGS YOU WILL...
   actionOverview: >-
@@ -54,8 +54,8 @@ solution:
     As a premium outdoor or adventure brand, your role is to craft and sell an experience that resonates with your audience and makes them want to take part.
   actionFile:
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-10.png
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Wild Grace stamp
+    seoDescription: Wild Grace’s circular W stamp accompanies the studio’s approach to planning video content for outdoor brands.
     publicationDate: 2025-03-31T22:32:00.000Z
   nextSteps:
     - title: Miss out on bookings or sales with customer hesitation or simply not
@@ -78,38 +78,38 @@ howItWorks:
         love their stay, leave glowing reviews, and return regularly.
       file:
         file: https://content.wildgracevideo.com/videos/Website-Adventure/BoutiqueHotelsThumbnail/BoutiqueHotelsThumbnail.mpd
-        seoTitle: TODO
-        seoDescription: TODO
+        seoTitle: Boutique hotel videography
+        seoDescription: Highlights from Wild Grace’s boutique hotel video work.
         publicationDate: 2025-04-14T19:04:00.000Z
       accentFile:
         file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-45.png
-        seoTitle: TODO
-        seoDescription: TODO
+        seoTitle: Wild Grace accent
+        seoDescription: Wild Grace’s diamond-shaped trail marker highlights boutique hotel videography and guest experiences.
         publicationDate: 2025-04-21T23:44:00.000Z
     - description: Or you’re an Outdoor product brand that has become the go-to option
         in your category, driving massive sales and strong brand loyalty.
       file:
         file: https://content.wildgracevideo.com/videos/Website-Adventure/OutdoorBrandsThumbnail/OutdoorBrandsThumbnail.mpd
-        seoTitle: TODO
-        seoDescription: TODO
+        seoTitle: Outdoor product videography
+        seoDescription: Highlights from Wild Grace’s outdoor product video work.
         publicationDate: 2025-04-14T19:08:00.000Z
       accentFile:
         file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-45.png
-        seoTitle: TODO
-        seoDescription: TODO
+        seoTitle: Wild Grace accent
+        seoDescription: Wild Grace’s diamond-shaped trail marker highlights outdoor product videos showing gear in use.
         publicationDate: 2025-04-21T23:48:00.000Z
     - description: Or you’re an Adventure Tour Company that is thriving with fully
         booked tours, happy customers, and a reputation as the best adventure
         provider in their niche
       file:
         file: https://content.wildgracevideo.com/videos/Website-Adventure/AdventureBrandsThumbnailV2/AdventureBrandsThumbnailV2.mpd
-        seoTitle: TODO
-        seoDescription: TODO
+        seoTitle: Adventure videography
+        seoDescription: Highlights from Wild Grace’s adventure travel video work.
         publicationDate: 2025-04-14T19:08:00.000Z
       accentFile:
         file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-45.png
-        seoTitle: TODO
-        seoDescription: TODO
+        seoTitle: Wild Grace accent
+        seoDescription: Wild Grace’s diamond-shaped trail marker highlights adventure tour videos that show travelers what to expect.
         publicationDate: 2025-04-21T23:48:00.000Z
 ready:
   title: READY TO TAKE ACTION?
@@ -120,8 +120,8 @@ ready:
   callToAction: BOOK YOUR CALL
   backgroundImage:
     file: https://content.wildgracevideo.com/images/Website-Adventure/Package_Tier_Background.jpg
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Mountain landscape
+    seoDescription: A green ridge overlooks jagged mountain peaks and snowfields behind the steps for booking a Wild Grace video shoot.
     publicationDate: 2025-04-21T23:26:00.000Z
 urgency:
   title: LIMITED SPOTS AVAILABLE
@@ -133,8 +133,8 @@ urgency:
   callToAction: RESERVE MY SPOT
   backgroundImage:
     file: https://content.wildgracevideo.com/images/Website-Adventure/Signup_Background.jpg
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Forested shoreline
+    seoDescription: A forested headland slopes down to a rocky beach beside the sign-up details for Wild Grace’s Adventure Content Partnership.
     publicationDate: 2025-04-14T20:24:00.000Z
   descriptionItems:
     - title: + 1 Month of Done-for-You Social Media Management ($1,000 Value)
@@ -148,8 +148,8 @@ packages:
   title: CHOOSE YOUR PACKAGE TIER
   ctaText: BOOK YOUR CALL
   backgroundImage:
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Mountain landscape
+    seoDescription: Snow lingers between mountain peaks beyond a grassy ridge in the backdrop for Wild Grace’s video production packages.
     publicationDate: 2025-04-14T15:41:00.000Z
     file: https://content.wildgracevideo.com/images/Website-Adventure/Package_Tier_Background.jpg
   items:
@@ -205,8 +205,8 @@ sitemap:
   loc: /services
 results:
   file:
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Boutique hotel videography
+    seoDescription: Highlights from Wild Grace’s boutique hotel video work.
     file: https://content.wildgracevideo.com/videos/Website-Hotel/Boutique+Hotels+Thumbnail/Boutique
       Hotels Thumbnail.mpd
     publicationDate: 2025-04-14T12:55:00.000Z
@@ -242,17 +242,17 @@ notReady:
         for one quarter. Ideal for brands who want to learn how the process
         works and build a foundation before committing to a full-year
         partnership.
-      callToAction: Learn More
+      callToAction: Ask about Kickstart
     - title: THE 'ROADMAPPING' STRATEGY SESSION
       content: For brands who want to incorporate video into their strategy but aren’t
         ready to invest in a full production. If you can’t answer the question
         “what is your long-term goal with this content”, I’ll help you create a
         video strategy, so you don’t waste time or money on ineffective content.
-      callToAction: Learn More
+      callToAction: Ask about Roadmapping
 problemFile:
   file: https://content.wildgracevideo.com/images/Website-Services/ServiceHeadshot.jpg
-  seoTitle: TODO
-  seoDescription: TODO
+  seoTitle: Carly from Wild Grace Videography
+  seoDescription: Carly standing on a rocky trail.
   publicationDate: 2025-03-31T20:26:00.000Z
 description: Wild Grace Video Productions is a top Denver-based video production
   company specializing in hotel video production, outdoor product videos and
@@ -260,8 +260,8 @@ description: Wild Grace Video Productions is a top Denver-based video production
   help you better connect with your audience.
 headingFile:
   file: https://content.wildgracevideo.com/images/Website-Services/Servicesbanner.jpg
-  seoTitle: TODO
-  seoDescription: TODO
+  seoTitle: Wild Grace on location
+  seoDescription: Carly filming with a camera stabilizer among autumn trees.
   publicationDate: 2025-03-31T18:29:00.000Z
 adventureContentPartnership:
   details:
@@ -274,8 +274,8 @@ adventureContentPartnership:
       the best fit on your discovery call.
   stepsBackgroundImage:
     file: https://content.wildgracevideo.com/images/Website-Services/Icelandbackground.jpg
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Iceland landscape
+    seoDescription: Braided streams wind through a dark volcanic valley beneath misty mountains in Iceland.
     publicationDate: 2025-04-01T13:13:00.000Z
   steps:
     - description: I’ll take time to understand your brand, goals and current
@@ -325,18 +325,18 @@ adventureContentPartnership:
             competitors.
   stepsAccentImage:
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-47.png
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Wild Grace accent
+    seoDescription: Wild Grace’s interlocking diamond emblem marks the quarterly filming schedule for the Adventure Content Partnership.
     publicationDate: 2025-04-01T18:16:00.000Z
   stepsTitle: EVERY QUARTER YOU CAN EXPECT...
   overviewFile:
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Filming hikers
+    seoDescription: Carly filming hikers on a rocky trail in the mountains.
     publicationDate: 2025-03-31T23:12:00.000Z
     file: https://content.wildgracevideo.com/images/Website-Services/backgroundcarly.jpg
   titleBackgroundImage:
-    seoDescription: TODO
-    seoTitle: TODO
+    seoDescription: An underlined Wild Grace W monogram frames the introduction to the Adventure Content Partnership.
+    seoTitle: Wild Grace monogram
     thumbnailImage: ""
     publicationDate: 2025-03-31T23:42:00.000Z
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-27.png
@@ -352,8 +352,8 @@ testimonial:
     process. I'd highly recommend her!”
   file:
     file: https://content.wildgracevideo.com/images/Website-Adventure/Vanessential_BTS.png?original
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: VanEssential behind the scenes
+    seoDescription: Filming a VanEssential demonstration beside an open van.
     publicationDate: 2025-04-14T18:12:00.000Z
 pageTagline: TURN YOUR CONTENT STRESS INTO SEAMLESS SALES
 ---

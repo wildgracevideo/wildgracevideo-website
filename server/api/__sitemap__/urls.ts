@@ -1,14 +1,31 @@
-import { ContentCollectionItem } from '@nuxt/content';
-import {
+import type { ContentCollectionItem } from '@nuxt/content';
+import { queryCollection } from '@nuxt/content/server';
+import type {
     Changefreq,
     ImageEntry,
     SitemapUrl,
-    type SitemapUrlInput,
+    SitemapUrlInput,
     VideoEntry,
 } from '#sitemap/types';
-import { defineSitemapEventHandler } from '#imports';
 
-const runtimeConfig = useRuntimeConfig();
+// CMS collections aren't necessarily named after their public routes.
+const publicPaths: Record<string, string> = {
+    'case-study-2': 'case-study',
+    'case-study': 'case-studies',
+    product: 'products',
+    'service-landing-page': 'service-overview',
+    'custom-portfolio': 'portfolio',
+};
+
+function pagePath(stem: string) {
+    const [collection, slug] = stem.split('/');
+    if (!collection || !slug) return `/${stem}`;
+    if (collection === slug)
+        return collection === 'home' ? '/' : `/${collection}`;
+    return publicPaths[collection]
+        ? `/${publicPaths[collection]}/${slug}`
+        : `/${stem}`;
+}
 
 interface SitemapConfig {
     lastmod: string;
@@ -30,7 +47,7 @@ function parseImageOrVideo(file: {
     publicationDate?: string;
 }): ImageEntry | VideoEntry | null {
     let data;
-    if (file.file.endsWith('mp4') || file.file.endsWith('mpd')) {
+    if (/\.(mp4|mpd|webm)(?:\?|$)/i.test(file.file)) {
         const thumbnailLoc = getThumbnailLoc(file.thumbnailImage);
         if (!thumbnailLoc) {
             return null;
@@ -44,37 +61,36 @@ function parseImageOrVideo(file: {
             live: false,
             publication_date: file.publicationDate,
         };
-    } else {
+    } else if (
+        file.seoDescription &&
+        /\.(avif|gif|jpe?g|png|svg|webp)(?:\?|$)/i.test(file.file)
+    ) {
         data = {
             loc: file.file,
             title: file.seoTitle,
             caption: file.seoDescription,
         };
+    } else {
+        return null;
     }
     return data;
 }
 
 export default defineSitemapEventHandler(async (e) => {
+    const runtimeConfig = useRuntimeConfig(e);
     const content = await queryCollection(e, 'content').all();
     const sitemapUrls: SitemapUrl[] = content
         .filter((it) => !!it.meta.sitemap)
         .filter((it) => (it.meta.sitemap as SitemapConfig)?.include)
         .map((it) => {
-            const stemParts = it.stem.split('/');
-            let loc = `/${it.stem}`;
-            if (stemParts.length == 2 && stemParts[0] === stemParts[1]) {
-                if (stemParts[0] === 'home') {
-                    loc = '/';
-                } else {
-                    loc = `/${stemParts[0]}`;
-                }
-            }
+            const loc = pagePath(it.stem);
             const sitemap = it.meta.sitemap as SitemapConfig;
             const lastModDate = new Date(sitemap.lastmod);
             const additionalImages: ImageEntry[] = [];
             const additionalVideos: VideoEntry[] = [];
-            let videosAndImages = findImagesAndVideos(it);
-            videosAndImages
+            const files = findImagesAndVideos(it);
+            const uniqueFiles = new Map(files.map((item) => [item.file, item]));
+            Array.from(uniqueFiles.values())
                 .map(parseImageOrVideo)
                 .filter((it) => it != null)
                 .forEach((imageOrVideo) => {
@@ -84,14 +100,11 @@ export default defineSitemapEventHandler(async (e) => {
                         additionalVideos.push(imageOrVideo);
                     }
                 });
-            videosAndImages = Array.from(
-                new Map(
-                    videosAndImages.map((item) => [item.file, item])
-                ).values()
-            );
             return {
                 loc: `${runtimeConfig.public.siteUrl}${loc}`,
-                lastmod: `${lastModDate.getUTCFullYear()}-${lastModDate.getUTCMonth()}-${lastModDate.getUTCDate()}`,
+                lastmod: Number.isNaN(lastModDate.getTime())
+                    ? undefined
+                    : lastModDate.toISOString().slice(0, 10),
                 changefreq: sitemap.changefreq,
                 images: additionalImages,
                 videos: additionalVideos,
@@ -108,11 +121,8 @@ export default defineSitemapEventHandler(async (e) => {
 function getThumbnailLoc(
     thumbnailImage: string | undefined
 ): string | undefined {
-    let thumbnailLoc = thumbnailImage;
-    if (thumbnailLoc && !thumbnailLoc!.startsWith('http')) {
-        thumbnailLoc = runtimeConfig.public.siteUrl + thumbnailImage!;
-    }
-    return thumbnailLoc;
+    if (!thumbnailImage) return;
+    return new URL(thumbnailImage, useRuntimeConfig().public.siteUrl).href;
 }
 
 interface FileDescription {
@@ -135,30 +145,32 @@ function findImagesAndVideos(data: ContentCollectionItem): FileDescription[] {
                 'publicationDate' in obj &&
                 ('file' in obj || 'video' in obj || 'image' in obj)
             ) {
-                let thumbnailImage: string | undefined = undefined;
-                if ('thumbnailImage' in obj) {
-                    thumbnailImage = obj.thumbnailImage as string;
-                }
-                const result: FileDescription = {
-                    seoTitle: obj.seoTitle as string,
-                    seoDescription: obj.seoDescription as string,
-                    publicationDate: obj.publicationDate as string,
-                    // @ts-expect-error Checking type above
-                    file: (obj.file || obj.video || obj.image)! as string,
+                const thumbnailImage =
+                    'thumbnailImage' in obj &&
+                    typeof obj.thumbnailImage === 'string'
+                        ? obj.thumbnailImage
+                        : undefined;
+                // Linked case studies have a thumbnail but no playable video.
+                const media = [
+                    'file' in obj && obj.file,
+                    'video' in obj && obj.video,
+                    'image' in obj && obj.image,
                     thumbnailImage,
-                };
-                results.push(result);
-            }
-
-            // Recursively search each key-value pair
-            for (const key in obj) {
-                if (obj.hasOwnProperty(key)) {
-                    // @ts-expect-error Iterating over properties
-                    recursiveSearch(obj[key] as unknown);
+                ].find(
+                    (src): src is string =>
+                        typeof src === 'string' && /^(https:\/\/|\/)/.test(src)
+                );
+                if (media) {
+                    results.push({
+                        seoTitle: obj.seoTitle as string,
+                        seoDescription: obj.seoDescription as string,
+                        publicationDate: obj.publicationDate as string,
+                        file: media,
+                        thumbnailImage,
+                    });
                 }
             }
-        } else if (Array.isArray(obj)) {
-            obj.forEach((item) => recursiveSearch(item));
+            Object.values(obj).forEach(recursiveSearch);
         }
     }
 

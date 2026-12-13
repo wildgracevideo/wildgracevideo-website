@@ -89,8 +89,8 @@ aboutMe:
 
     I love to travel, ski, and go to Red Rocks concerts, but there’s some more I’d love to share about myself behind the scenes...
   image: https://content.wildgracevideo.com/images/Website-Home-Page/carly-headshot.webp
-  imageName: TODO
-  altText: TODO
+  imageName: Carly from Wild Grace Videography
+  altText: Carly holding a camera outdoors.
   file:
     publicationDate: 2024-02-27T19:50:09.711Z
     file: https://content.wildgracevideo.com/images/HomePage/WildGraceVideo_2.jpg
@@ -118,8 +118,8 @@ freebie:
   file:
     fileInfo:
       file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-47.png
-      seoTitle: TODO
-      seoDescription: TODO
+      seoTitle: Wild Grace accent
+      seoDescription: Wild Grace’s interlocking diamond emblem accompanies the Content Support Bingo Card for brands planning social media posts.
       publicationDate: 2025-03-17T14:25:00.000Z
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-47.png
     seoTitle: Freebie icon for Wild Grace Productions
@@ -184,7 +184,7 @@ howTo:
         publicationDate: 2025-03-17T22:31:00.000Z
   seoTitle: How to create a video with Wild Grace Video
 thumbnailImage: https://content.wildgracevideo.com/images/Website-Main/WildGraceVideo-logo.webp
-aboutMeAltText: TODO
+aboutMeAltText: Carly holding a camera outdoors.
 aboutMeTitle: MEET YOUR **ADVENTURE-LOVING VIDEOGRAPHER**
 aboutMeImage: https://content.wildgracevideo.com/images/Website-Home-Page/carly-headshot.webp
 trustedBrandLogos:
@@ -311,13 +311,13 @@ adventureContentPartnership:
   accentFile:
     publicationDate: 2025-04-01T20:55:00.000Z
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-21.png
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Wild Grace stamp
+    seoDescription: A circular Wild Grace monogram marks the Adventure Content Partnership for outdoor and travel brands.
   fileInfo:
     publicationDate: 2025-04-01T20:55:00.000Z
     file: https://content.wildgracevideo.com/images/HomePage/WildGraceVideo_3.jpg
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Filming outdoors
+    seoDescription: Carly filming with a camera stabilizer beside the water.
   title: THE ADVENTURE CONTENT PARTNERSHIP
   description: >-
     After collaborating with a variety of brands and recognizing the demand for

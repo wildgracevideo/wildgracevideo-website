@@ -28,7 +28,9 @@
             >
                 <NuxtImg
                     :src="shopItem.productImage"
-                    class="aspect-square max-h-96"
+                    class="aspect-square h-auto w-full max-w-96 object-contain"
+                    width="384"
+                    height="384"
                     :alt="shopItem.imageDescription"
                     sizes="384px"
                 />
@@ -47,7 +49,7 @@
                     :file="shopItem.fileInfo"
                     sizes="384px"
                     parent-class="aspect-square shadow-floating relative mx-auto mb-8 block max-h-96 w-fit overflow-hidden rounded-xl"
-                    class="cursor-pointer"
+                    class="aspect-square h-auto w-full max-w-96 cursor-pointer object-contain"
                     :is-lazy="false"
                     :with-sound-control="false"
                 />

@@ -12,10 +12,12 @@
     import type { CmsCustomPortfolio } from '~~/shared/types/cms';
 
     const route = useRoute();
-    const { data } = await useAsyncData('custom-portfolio', () =>
-        queryCollection('content')
-            .where('stem', '=', `custom-portfolio/${route.params.slug}`)
-            .first()
+    const { data } = await useAsyncData(
+        `custom-portfolio/${route.params.slug}`,
+        () =>
+            queryCollection('content')
+                .where('stem', '=', `custom-portfolio/${route.params.slug}`)
+                .first()
     );
     let portfolio: CmsCustomPortfolio | null = null;
     if (!data || !data.value) {

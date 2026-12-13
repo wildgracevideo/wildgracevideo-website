@@ -8,7 +8,7 @@
                 parent-class="pointer-events-none relative z-0 cursor-default h-dvh w-dvw brightness-50"
                 class="h-full w-full object-cover object-center"
                 :file="config.overviewFile"
-                sizes="2xl:2000px xl:1536px lg:1280px md:1024px sm:768px 640px"
+                sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
                 :with-sound-control="false"
             />
             <Markdown
@@ -26,6 +26,7 @@
                     parent-class="pointer-events-none z-0 cursor-default absolute opacity-20 max-h-[90dvh] max-w-[90dvh] h-[90%] w-[90%] aspect-square top-[10%] left-1/2 -translate-x-1/2"
                     class="object-fit h-full w-full object-center"
                     :file="config.titleBackgroundImage"
+                    decorative
                     sizes="2xl:800px xl:615px lg:512px 410px"
                     :with-sound-control="false"
                 />
@@ -64,7 +65,8 @@
                 parent-class="pointer-events-none z-0 cursor-default absolute opacity-20 max-h-[60dvh] max-w-[60dvh] h-[60%] w-[60%] aspect-square top-[10%] left-1/2 -translate-x-1/2"
                 class="object-fit h-full w-full object-center"
                 :file="config.titleBackgroundImage"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                decorative
+                sizes="xs:60vw 412:60vw sm:60vw md:60vw lg:60vw"
                 :with-sound-control="false"
             />
             <div class="relative z-20 mt-12 w-full flex-1 text-center">
@@ -89,10 +91,8 @@
         </div>
 
         <div
-            class="text-website-off-white flex flex-col bg-black/60 bg-cover bg-fixed bg-center bg-no-repeat bg-blend-darken lg:bg-auto"
-            :style="{
-                backgroundImage: `url('${config.stepsBackgroundImage.file}?format=webp&size=2000')`,
-            }"
+            class="responsive-background text-website-off-white flex flex-col bg-black/60 bg-cover bg-fixed bg-center bg-no-repeat bg-blend-darken lg:bg-auto"
+            :style="responsiveBackground(config.stepsBackgroundImage.file)"
         >
             <Markdown
                 :markdown-string="`### ${config.stepsTitle}`"
@@ -145,7 +145,8 @@
                 parent-class="pointer-events-none relative z-10 cursor-default ml-12 relative h-28 w-24 -top-12 opacity-60"
                 class="h-full w-full object-contain object-center"
                 :file="config.stepsAccentImage"
-                sizes="200px"
+                decorative
+                sizes="96px"
                 :with-sound-control="false"
             />
             <div

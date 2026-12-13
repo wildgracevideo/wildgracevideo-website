@@ -31,15 +31,15 @@ nextSteps:
     WAS MISSING.
   fileInfo:
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-10.png
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Wild Grace stamp
+    seoDescription: Wild Grace’s circular W stamp introduces Carly’s approach to video production for outdoor and hospitality brands.
     publicationDate: 2025-04-16T13:05:00.000Z
 gaps:
   callToAction: BOOK YOUR CALL
   backgroundImage:
     file: https://content.wildgracevideo.com/images/Website-Adventure/Signup_Background.jpg
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Forested shoreline
+    seoDescription: Waves meet a rocky beach beneath a forested hillside in this coastal landscape from Wild Grace Videography.
     publicationDate: 2025-04-16T13:33:00.000Z
   items:
     - title: "GAP #1"
@@ -60,8 +60,8 @@ goal:
     adventure with you and buy from you.
   accentFile:
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-39.png
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Wild Grace accent
+    seoDescription: Wild Grace’s geometric emblem appears alongside Carly’s goal of inspiring travelers through video.
     publicationDate: 2025-04-16T14:42:00.000Z
   callToAction: BOOK YOUR CALL
   howToHelp:
@@ -104,8 +104,8 @@ goal:
         callToActionPath: /service-overview/adventure-tour
   file:
     file: https://content.wildgracevideo.com/images/Website-About/BTS_Photo2.webp
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Filming in the snow
+    seoDescription: A camera crew on skis in the snow.
     publicationDate: 2025-04-16T15:31:00.000Z
 testimonial:
   author: LAUREN, GENESEE NUTRITION
@@ -116,8 +116,8 @@ testimonial:
     cinematic needs!”
   file:
     file: https://content.wildgracevideo.com/images/Website-About/BehindTheScenesBanner.jpg
-    seoTitle: TODO
-    seoDescription: TODO
+    seoTitle: Behind the scenes
+    seoDescription: Two people overlooking a mountain valley during a shoot.
     publicationDate: 2025-04-16T14:48:00.000Z
 trust:
   title: Why brands trust me
@@ -156,7 +156,7 @@ faq:
     - question: Do you offer packages or custom pricing?
       answer: >-
         Yes, both. I offer [quarterly content
-        packages](https://www.wildgracevideo.com/services)[](https://www.wildgracevideo.com/services) for
+        packages](https://www.wildgracevideo.com/services) for
         brands that want to put out ongoing social content, seasonal campaigns,
         or regular product launches. I offer custom proposals for one-off
         projects like brand films, commercials, or larger campaigns.
@@ -197,8 +197,8 @@ background:
       natural systems, and the values that resonate with outdoor-focused brands
     fileInfo:
       file: https://content.wildgracevideo.com/images/Website-About/BTS_Photo1.webp
-      seoTitle: TODO
-      seoDescription: TODO
+      seoTitle: Filming at sunset
+      seoDescription: A camera operator on a snowy ridge at sunset.
       publicationDate: 2025-04-16T11:53:00.000Z
   - title: SUMMER 2019
     description: >-
@@ -209,8 +209,8 @@ background:
       Created a summer recap video that was later used for hiring--my first  glimpse into the power of storytelling in the luxury outdoor space.
     fileInfo:
       file: https://content.wildgracevideo.com/images/Website-About/BTS_Photo2.webp
-      seoTitle: TODO
-      seoDescription: TODO
+      seoTitle: Filming in the snow
+      seoDescription: A camera crew on skis in the snow.
       publicationDate: 2025-04-16T11:54:00.000Z
   - title: "2020"
     description: >-
@@ -222,7 +222,7 @@ background:
       Ex. Grew a brand from 300 followers to 23,000 followers, all through consistent organic content.
     fileInfo:
       file: https://content.wildgracevideo.com/images/Website-About/BTS_Photo3.webp
-      seoTitle: TODO
-      seoDescription: TODO
+      seoTitle: On set
+      seoDescription: The crew posing with a boom microphone and clapperboard.
       publicationDate: 2025-04-16T11:55:00.000Z
 ---

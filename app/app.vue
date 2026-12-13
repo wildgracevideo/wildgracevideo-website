@@ -27,6 +27,17 @@ siteUrl = siteUrl.endsWith('/') ?
 if (import.meta.client && import.meta.env.PROD) {
     const nuxtApp = useNuxtApp();
     const { initialize } = useGtag();
-    onNuxtReady(() => nuxtApp.runWithContext(() => initialize()));
+    const pixel = useScriptMetaPixel({
+        id: '7800015660048842',
+        scriptOptions: { trigger: 'manual', warmupStrategy: 'dns-prefetch' },
+    });
+    onNuxtReady(() => {
+        const loadAnalytics = () => {
+            nuxtApp.runWithContext(() => initialize());
+            void pixel.load();
+        };
+        if (document.readyState === 'complete') loadAnalytics();
+        else window.addEventListener('load', loadAnalytics, { once: true });
+    });
 }
 </script>

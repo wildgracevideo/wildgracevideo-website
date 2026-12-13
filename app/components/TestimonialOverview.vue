@@ -6,7 +6,7 @@
             parent-class="pointer-events-none z-0 cursor-default mx-auto lg:my-16 my-4 shrink-0"
             class="rendering-crisp-edges aspect-square h-56 w-56 rounded-[50%] object-cover object-center"
             :file="testimonial.file"
-            sizes="2xl:800px xl:615px lg:512px 410px"
+            sizes="224px"
             :with-sound-control="false"
         />
         <div class="max-w-2xl">

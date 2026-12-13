@@ -103,10 +103,10 @@
             <FileOrVideo
                 v-for="file in caseStudyData.bts.files"
                 :key="file.seoTitle"
-                class="aspect-photo-long h-full w-full object-fill object-center"
+                class="aspect-photo-long h-full w-full object-cover object-center"
                 :file="file"
                 :is-lazy="true"
-                sizes="md:1000px 768px"
+                sizes="xs:95vw 412:95vw sm:45vw md:40vw lg:30vw xl:30vw 2xl:30vw"
             />
         </div>
     </section>
@@ -118,27 +118,9 @@
     import type { CmsCaseStudy } from '~~/shared/types/cms';
 
     const route = useRoute();
-    let caseStudyData;
-    try {
-        const { data } = await useAsyncData('case-study', () => {
-            return queryCollection('content')
-                .where('stem', '=', `case-study/${route.params.slug}`)
-                .first();
-        });
-        caseStudyData = data!.value!.meta as unknown as CmsCaseStudy;
-        if (!caseStudyData) {
-            throw createError({
-                statusCode: 404,
-                statusMessage: 'Page Not Found',
-            });
-        }
-    } catch (e) {
-        console.error(e);
-        throw createError({
-            statusCode: 404,
-            statusMessage: 'Page Not Found',
-        });
-    }
+    const caseStudyData = await useCmsPage<CmsCaseStudy>(
+        `case-study/${route.params.slug}`
+    );
 
     const seoTitle = caseStudyData.seoTitle;
     const seoDescription = caseStudyData.seoDescription;

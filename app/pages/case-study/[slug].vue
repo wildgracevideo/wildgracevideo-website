@@ -116,27 +116,9 @@
     import type { CmsCaseStudy2 } from '~~/shared/types/cms';
 
     const route = useRoute();
-    let caseStudyData;
-    try {
-        const { data } = await useAsyncData('case-study-2', () => {
-            return queryCollection('content')
-                .where('stem', '=', `case-study-2/${route.params.slug}`)
-                .first();
-        });
-        caseStudyData = data!.value!.meta as unknown as CmsCaseStudy2;
-        if (!caseStudyData) {
-            throw createError({
-                statusCode: 404,
-                statusMessage: 'Page Not Found',
-            });
-        }
-    } catch (e) {
-        console.error(e);
-        throw createError({
-            statusCode: 404,
-            statusMessage: 'Page Not Found',
-        });
-    }
+    const caseStudyData = await useCmsPage<CmsCaseStudy2>(
+        `case-study-2/${route.params.slug}`
+    );
 
     const seoTitle = caseStudyData.seoTitle;
     const seoDescription = caseStudyData.seoDescription;

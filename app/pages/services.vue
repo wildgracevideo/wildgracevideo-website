@@ -24,7 +24,8 @@
             parent-class="pointer-events-none relative z-0 cursor-default -top-[36px]"
             class="h-[60dvh] w-full object-cover object-top brightness-50"
             :file="headingFile"
-            sizes="2xl:2000px xl:1536px lg:1280px md:1024px sm:768px 640px"
+            priority
+            sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
             :with-sound-control="false"
         />
     </div>
@@ -36,9 +37,9 @@
         <div class="mb-24 flex flex-col lg:flex-row">
             <FileOrVideo
                 parent-class="pointer-events-none relative z-0 cursor-default aspect-photo bg-website-secondary lg:mx-24 mx-auto flex-1 lg:mb-0 mb-12 lg:max-w-full sm:max-w-[60%]"
-                class="h-full translate-x-1/20 translate-y-1/20 object-cover object-center"
+                class="aspect-photo h-full translate-x-1/20 translate-y-1/20 object-cover object-center"
                 :file="problemFile"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                sizes="xs:100vw 412:100vw sm:60vw md:60vw lg:40vw xl:40vw 2xl:40vw"
                 :with-sound-control="false"
             />
             <div class="hidden flex-col lg:flex">
@@ -104,6 +105,7 @@
                 parent-class="pointer-events-none relative z-0 cursor-default mx-auto w-28 h-28 my-16"
                 class="h-full object-cover object-center"
                 :file="servicesData.solution.solutionOverviewFile"
+                decorative
                 sizes="112px"
                 :with-sound-control="false"
             />
@@ -117,7 +119,8 @@
                 parent-class="pointer-events-none z-0 cursor-default md:w-1/3 w-1/2 aspect-square absolute ml-auto z-0 opacity-10 lg:top-1/2 top-16 lg:-translate-y-1/2 left-full -translate-x-full"
                 class="h-full object-cover object-center"
                 :file="servicesData.solution.actionFile"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                decorative
+                sizes="xs:50vw 412:50vw sm:50vw md:33vw lg:33vw xl:33vw 2xl:33vw"
                 :with-sound-control="false"
             />
             <MarkdownHeaderWithLine
@@ -172,10 +175,8 @@
         />
     </section>
     <article
-        class="text-website-off-white bg-black/40 bg-cover bg-fixed bg-center bg-no-repeat px-12 py-16 pb-36 bg-blend-color lg:py-36 lg:pb-72"
-        :style="{
-            backgroundImage: `url('${servicesData.ready.backgroundImage.file}?format=webp&width=2000')`,
-        }"
+        class="responsive-background text-website-off-white bg-black/40 bg-cover bg-fixed bg-center bg-no-repeat px-12 py-16 pb-36 bg-blend-color lg:py-36 lg:pb-72"
+        :style="responsiveBackground(servicesData.ready.backgroundImage.file)"
     >
         <Markdown
             :markdown-string="`## ${servicesData.ready.title}`"
@@ -238,6 +239,7 @@
                 }`"
                 class="h-full w-full object-contain object-center"
                 :file="item.accentFile"
+                decorative
                 sizes="96px"
                 :with-sound-control="false"
             />
@@ -281,10 +283,10 @@
             </div>
         </div>
         <div
-            class="text-website-off-white bg-black/40 bg-cover bg-fixed bg-center bg-no-repeat py-20 bg-blend-color"
-            :style="{
-                backgroundImage: `url('${servicesData.urgency.backgroundImage.file}?format=webp&width=2000')`,
-            }"
+            class="responsive-background text-website-off-white bg-black/40 bg-cover bg-fixed bg-center bg-no-repeat py-20 bg-blend-color"
+            :style="
+                responsiveBackground(servicesData.urgency.backgroundImage.file)
+            "
         >
             <div
                 class="bg-website-tertiary/60 mx-auto w-3/4 px-12 py-8 lg:px-32 lg:py-20"
@@ -354,7 +356,7 @@
                 />
                 <DefaultButton
                     :title="p.callToAction"
-                    class="mx-auto mt-4"
+                    class="mx-auto mt-4 h-auto min-h-8 py-1"
                     to="/get-started"
                     :light="false"
                 />

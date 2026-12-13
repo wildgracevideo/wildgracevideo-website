@@ -10,7 +10,8 @@
             parent-class="pointer-events-none relative z-0 w-full cursor-default"
             class="h-[400px] w-full object-cover object-center"
             :file="fileInfo"
-            sizes="2xl:2000px xl:1536px lg:1280px md:1024px sm:768px 640px"
+            priority
+            sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
             :with-sound-control="false"
         />
     </section>
@@ -154,18 +155,9 @@
     import type { CmsServiceLandingPage } from '~~/shared/types/cms';
 
     const route = useRoute();
-    const { data } = await useAsyncData('about', () =>
-        queryCollection('content')
-            .where('stem', '=', `service-landing-page/${route.params.slug}`)
-            .first()
+    const serviceData = await useCmsPage<CmsServiceLandingPage>(
+        `service-landing-page/${route.params.slug}`
     );
-    const serviceData = data?.value?.meta as unknown as CmsServiceLandingPage;
-    if (!serviceData) {
-        throw createError({
-            statusCode: 404,
-            statusMessage: 'Page Not Found',
-        });
-    }
 
     const title = serviceData.title;
     const description = serviceData.description;

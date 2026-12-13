@@ -10,13 +10,11 @@
             :key="`portfolio-page-video-${index}`"
             class="w-full"
         >
-            <div
+            <NuxtLink
                 v-if="item.pagePath"
-                class="group relative h-full cursor-pointer"
-                tabindex="0"
-                role="button"
-                @keypress="imageClick(item.pagePath)"
-                @click="imageClick(item.pagePath)"
+                class="group relative block h-full cursor-pointer"
+                :to="item.pagePath"
+                no-prefetch
             >
                 <span
                     v-if="item.title"
@@ -28,14 +26,17 @@
                     :src="item.videoInfo.thumbnailImage"
                     :alt="item.videoInfo.seoDescription"
                     class="aspect-video h-full w-full object-cover object-center brightness-50 duration-300 ease-linear hover:brightness-100"
-                    sizes="lg:1300px md:1024 sm:768px xs:640px 320px"
+                    :sizes="thumbnailSizes"
+                    :loading="index === 0 ? 'eager' : 'lazy'"
+                    :fetchpriority="index === 0 ? 'high' : undefined"
                 />
-            </div>
+            </NuxtLink>
             <ImagePreviewLazyVideo
                 v-else-if="item.videoInfo"
                 :video="item.videoInfo"
                 :video-title="item.title"
-                sizes="lg:1300px md:1024 sm:768px xs:640px 320px"
+                :sizes="thumbnailSizes"
+                :priority="index === 0"
             />
         </section>
     </div>
@@ -55,7 +56,6 @@
 
     defineProps<Portfolio>();
 
-    const imageClick = async (path: string) => {
-        await navigateTo({ path });
-    };
+    const thumbnailSizes =
+        'xs:100vw 412:100vw sm:100vw md:100vw lg:100vw 1279:100vw xl:50vw 2xl:50vw 1920:50vw';
 </script>

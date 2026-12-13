@@ -32,9 +32,13 @@
             >
                 <NuxtImg
                     :src="imageSrc"
-                    class="aspect-square"
+                    class="aspect-square h-auto w-full object-contain"
+                    width="384"
+                    height="384"
+                    fetchpriority="high"
+                    loading="eager"
                     :alt="mainImageDescription"
-                    sizes="488px"
+                    sizes="384px"
                 />
             </div>
             <div class="mx-8 sm:mx-8 xl:mx-0">

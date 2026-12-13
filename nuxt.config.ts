@@ -74,7 +74,7 @@ if (process.env.NODE_ENV === 'production') {
                 ],
             },
             permissionsPolicy: {
-                fullscreen: ['self', 'https://www.wildgracevideo.com'],
+                fullscreen: ['self'],
             },
         },
     };
@@ -205,9 +205,9 @@ const config = {
             },
         },
     },
-    compatibilityDate: '2025-04-11',
+    compatibilityDate: '2025-04-11' as const,
     future: {
-        compatibilityVersion: 4,
+        compatibilityVersion: 4 as const,
     },
     colorMode: {
         preference: 'light',
@@ -226,7 +226,6 @@ const config = {
                 { charset: 'utf-8' },
             ],
             link: [
-                { rel: 'canonical', href: SITE_URL },
                 {
                     rel: 'icon',
                     type: 'image/x-icon',
@@ -237,22 +236,12 @@ const config = {
                 {
                     rel: 'preconnect',
                     href: 'https://content.wildgracevideo.com',
-                    crossorigin: true,
+                    crossorigin: 'anonymous' as const,
                 },
             ],
         },
     },
     security: securityConfig,
-    $production: {
-        scripts: {
-            registry: {
-                metaPixel: {
-                    id: '7800015660048842',
-                    scriptOptions: { warmupStrategy: 'dns-prefetch' },
-                },
-            },
-        },
-    },
     postcss: {
         plugins: {
             // https://github.com/nuxt/nuxt/issues/22257#issuecomment-1667578345
@@ -264,7 +253,7 @@ const config = {
                               { discardComments: { removeAll: true } },
                           ],
                       }
-                    : false, // disable cssnano when not in production
+                    : (false as const), // disable cssnano when not in production
         },
     },
     vite: {
@@ -288,9 +277,9 @@ const config = {
             '/api/*',
             '/links',
         ],
-        xsl: false,
+        xsl: false as const,
         sources: ['/api/__sitemap__/urls'],
-        excludeAppSources: true,
+        excludeAppSources: true as const,
     },
     routeRules: {
         '/**': { isr: true }, // Build once and cache
@@ -298,6 +287,18 @@ const config = {
         '/admin/**': { isr: false },
         '/admin/media': { ssr: false },
         '/api/**': { isr: false },
+        '/case-study-2/**': {
+            redirect: { to: '/case-study/**', statusCode: 301 },
+        },
+        '/case-study/van-essential': {
+            redirect: { to: '/case-studies/van-essential', statusCode: 301 },
+        },
+        '/product/**': {
+            redirect: { to: '/products/**', statusCode: 301 },
+        },
+        '/service-landing-page/**': {
+            redirect: { to: '/service-overview/**', statusCode: 301 },
+        },
         '/30-day-video-transformation': {
             redirect: {
                 to: '/products/30-day-video-transformation',
@@ -354,7 +355,7 @@ const config = {
     },
     gtag: {
         enabled: process.env.NODE_ENV === 'production',
-        initMode: 'manual',
+        initMode: 'manual' as const,
         id: GA_MEASUREMENT_ID,
     },
     modules: [

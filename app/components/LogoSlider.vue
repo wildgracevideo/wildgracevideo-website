@@ -21,7 +21,7 @@
                     :src="logo.image"
                     :alt="logo.altText"
                     loading="lazy"
-                    class="logo-aspect-ratio my-0 mr-40 inline-block max-h-full"
+                    class="logo-aspect-ratio my-0 mr-40 inline-block max-h-full object-contain"
                     :style="{
                         '--icon-width': `${logo.width}px`,
                     }"
@@ -31,7 +31,7 @@
                     :src="logo.image"
                     :alt="logo.altText"
                     loading="lazy"
-                    class="logo-aspect-ratio my-0 mr-40 inline-block max-h-full"
+                    class="logo-aspect-ratio my-0 mr-40 inline-block max-h-full object-contain"
                     :style="{
                         '--icon-width': `${logo.width}px`,
                     }"

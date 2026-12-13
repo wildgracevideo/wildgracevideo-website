@@ -18,7 +18,8 @@
             class="w-full brightness-50 duration-300 ease-linear hover:brightness-100"
             :class="`${aspectRatio} ${imageClass}`"
             :sizes="sizes"
-            loading="lazy"
+            :loading="priority ? 'eager' : 'lazy'"
+            :fetchpriority="priority ? 'high' : undefined"
         />
     </button>
     <video
@@ -54,6 +55,7 @@
             videoClass?: string;
             imageClass?: string;
             sizes: string;
+            priority?: boolean;
             fullScreenClick?: boolean;
             aspectRatio?: string;
         }>(),

@@ -92,6 +92,16 @@ html {
     font-weight: 400;
 }
 
+.responsive-background {
+    background-image: var(--mobile-bg);
+}
+
+@media (min-width: 1024px) {
+    .responsive-background {
+        background-image: var(--desktop-bg);
+    }
+}
+
 .heading-font {
     font-family: 'Stylish Aesthetic', serif;
     font-weight: 200;

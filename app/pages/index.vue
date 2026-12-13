@@ -75,7 +75,7 @@
                 :src="logo.image"
                 :alt="logo.altText"
                 loading="lazy"
-                class="logo-aspect-ratio mx-auto my-0 block max-h-full p-2"
+                class="mx-auto my-0 block aspect-video w-full object-contain p-2"
                 :style="{
                     width: '40dvw',
                 }"
@@ -84,7 +84,7 @@
                 v-else
                 :src="logo.image"
                 :alt="logo.altText"
-                class="logo-aspect-ratio mx-auto my-0 block max-h-full p-2"
+                class="mx-auto my-0 block aspect-video w-full object-contain p-2"
                 sizes="xs:32vw 412:33vw sm:40vw"
                 loading="lazy"
                 :style="{
@@ -113,6 +113,7 @@
                 parent-class="pointer-events-none h-36 w-36 aspect-square top-16 lg:static absolute left-[80%] lg:-translate-y-[30%] translate-y-[30%] -ml-32 mr-16 translate-x-0 lg:-translate-x-1/2"
                 class="mx-16 h-full w-full object-cover object-center"
                 :file="adventureContentAccentFile"
+                decorative
                 sizes="138px"
                 is-lazy
                 :with-sound-control="false"

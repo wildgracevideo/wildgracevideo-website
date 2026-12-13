@@ -81,7 +81,7 @@ videos:
         production that highlights product experience, design details, and
         product features.
       publicationDate: 2026-01-13T10:56:00.000-07:00
-    pagePath: case-study/whiteduck-outdoors
+    pagePath: /case-study/whiteduck-outdoors
   - videoInfo:
       publicationDate: 2024-04-11T15:05:00.000Z
       video: https://content.wildgracevideo.com/videos/Website-Portfolio/CurtisHotel/TheCurtisSalesPitchV4/TheCurtisSalesPitchV4.mpd

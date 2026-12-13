@@ -31,19 +31,9 @@
     });
 
     const route = useRoute();
-    const { data } = await useAsyncData('products', () => {
-        return queryCollection('content')
-            .where('stem', '=', `product/${route.params.slug}`)
-            .first();
-    });
-
-    const product = data?.value?.meta as unknown as CmsProduct;
-    if (!product) {
-        throw createError({
-            statusCode: 404,
-            statusMessage: 'Page Not Found',
-        });
-    }
+    const product = await useCmsPage<CmsProduct>(
+        `product/${route.params.slug}`
+    );
     const pageTitle = product.title;
     const imageDescription = product.imageDescription;
 </script>

@@ -36,7 +36,8 @@
             parent-class="pointer-events-none relative z-0 cursor-default aspect-photo bg-website-secondary mx-auto lg:mb-0 mb-12 max-w-4/5 order-2"
             class="h-full w-full -translate-x-1/20 translate-y-1/20 object-cover object-center"
             :file="aboutMeFile"
-            sizes="2xl:800px xl:615px lg:512px 410px"
+            priority
+            sizes="xs:80vw 412:80vw sm:80vw md:80vw lg:40vw xl:40vw 2xl:40vw"
             :with-sound-control="false"
         />
         <Markdown
@@ -74,7 +75,7 @@
                 }`"
                 class="h-full w-full object-cover object-center"
                 :file="item.fileInfo"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                sizes="xs:67vw 412:67vw sm:67vw md:67vw lg:33vw xl:33vw 2xl:33vw"
                 :with-sound-control="false"
             />
         </div>
@@ -86,7 +87,8 @@
             parent-class="absolute cursor-default aspect-square md:w-1/3 w-1/2 lg:right-0 opacity-10 z-0"
             class="h-full w-full object-cover object-center"
             :file="behindTheScenesData.nextSteps.fileInfo"
-            sizes="2xl:12000px xl:800px lg:600px 400px"
+            decorative
+            sizes="xs:50vw 412:50vw sm:50vw md:33vw lg:33vw xl:33vw 2xl:33vw"
             :with-sound-control="false"
         />
 
@@ -96,10 +98,10 @@
         />
     </section>
     <section
-        class="text-website-off-white bg-black/60 bg-cover bg-fixed bg-center bg-no-repeat py-16 bg-blend-darken lg:py-32"
-        :style="{
-            backgroundImage: `url('${behindTheScenesData.gaps.backgroundImage.file}?format=webp&size=2000')`,
-        }"
+        class="responsive-background text-website-off-white bg-black/60 bg-cover bg-fixed bg-center bg-no-repeat py-16 bg-blend-darken lg:py-32"
+        :style="
+            responsiveBackground(behindTheScenesData.gaps.backgroundImage.file)
+        "
     >
         <div class="bg-website-tertiary/50 mx-8 pt-16 pb-16 lg:mx-24 lg:pt-36">
             <div
@@ -153,7 +155,7 @@
                 parent-class="pointer-events-none cursor-default aspect-photo lg:w-5/12 w-4/5 lg:mx-0 mx-auto lg:mt-0 my-16"
                 class="h-full w-full object-cover object-center"
                 :file="behindTheScenesData.goal.file"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                sizes="xs:80vw 412:80vw sm:80vw md:80vw lg:42vw xl:42vw 2xl:42vw"
                 :with-sound-control="false"
             />
         </div>
@@ -162,6 +164,7 @@
                 parent-class="pointer-events-none cursor-default mx-auto hidden lg:block w-28 h-32"
                 class="h-full w-full object-contain object-center"
                 :file="behindTheScenesData.goal.accentFile"
+                decorative
                 sizes="115px"
                 :with-sound-control="false"
             />
