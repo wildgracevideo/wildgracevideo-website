@@ -85,6 +85,7 @@
         "markdown-it": "14.0.0",
         "marked": "11.1.0",
         "maska": "2.1.10",
+        "shaka-player": "4.12.2",
         "stripe": "14.10.0",
         "tsx": "^4.19.3",
         "uuid": "9.0.1",

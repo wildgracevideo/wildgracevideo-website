@@ -16,6 +16,8 @@
             :video="reelVideo.video"
             :with-sound-control="true"
             :thumbnail-image="reelVideo.thumbnailImage"
+            eager-poster
+            sizes="xs:95vw 412:95vw sm:95vw md:80vw lg:80vw xl:80vw 2xl:80vw"
             :publication-date="reelVideo.publicationDate"
         />
     </section>
@@ -39,7 +41,8 @@
             parent-class="pointer-events-none relative z-0 cursor-default mx-auto col-span-2"
             class="aspect-photo border-website-secondary mx-auto w-4/5 border-2 object-cover object-bottom md:mx-0"
             :file="visitPortfolioFile"
-            sizes="2xl:800px xl:615px lg:512px 410px"
+            sizes="xs:80vw 412:80vw sm:80vw md:32vw lg:32vw xl:32vw 2xl:32vw 2560:32vw"
+            is-lazy
             :with-sound-control="false"
         />
     </section>
@@ -67,22 +70,23 @@
                 index == trustedBrandLogos.length - 1 ? 'col-span-2' : ''
             }`"
         >
-            <object
+            <img
                 v-if="logo.image.endsWith('.svg')"
-                :data="logo.image"
-                type="image/svg+xml"
-                :aria-label="logo.altText"
+                :src="logo.image"
+                :alt="logo.altText"
+                loading="lazy"
                 class="logo-aspect-ratio mx-auto my-0 block max-h-full p-2"
                 :style="{
                     width: '40dvw',
                 }"
-            ></object>
+            />
             <NuxtImg
                 v-else
                 :src="logo.image"
                 :alt="logo.altText"
                 class="logo-aspect-ratio mx-auto my-0 block max-h-full p-2"
-                :sizes="`${logo.width}px`"
+                sizes="xs:32vw 412:33vw sm:40vw"
+                loading="lazy"
                 :style="{
                     width: `40dvw`,
                 }"
@@ -101,7 +105,8 @@
                 parent-class="pointer-events-none lg:mx-16 mx-auto shrink-0 lg:w-1/3 w-2/3 lg:mb-0 mb-16 aspect-photo-long"
                 class="h-full w-full object-cover object-center"
                 :file="adventureContentFileInfo"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                sizes="xs:67vw 412:67vw sm:67vw md:67vw lg:33vw xl:33vw 2xl:33vw 2560:33vw"
+                is-lazy
                 :with-sound-control="false"
             />
             <FileOrVideo
@@ -109,6 +114,7 @@
                 class="mx-16 h-full w-full object-cover object-center"
                 :file="adventureContentAccentFile"
                 sizes="138px"
+                is-lazy
                 :with-sound-control="false"
             />
             <div
@@ -152,7 +158,8 @@
             >
                 <NuxtLink :to="video.linkPath">
                     <AutoPlayVideo
-                        class="mt-8 mb-4 aspect-video cursor-pointer bg-fixed transition-transform duration-700 ease-in-out hover:scale-105 lg:mt-0"
+                        class="mt-8 mb-4 aspect-video w-full cursor-pointer bg-fixed transition-transform duration-700 ease-in-out hover:scale-105 lg:mt-0"
+                        lazy-poster
                         :title="video.seoTitle"
                         :description="video.seoDescription"
                         :video="video.video"
@@ -189,6 +196,7 @@
             class="aspect-photo mx-auto mb-16 object-cover object-bottom md:mx-0"
             :file="freebie.file"
             sizes="64px"
+            is-lazy
             :with-sound-control="false"
         />
         <div class="flex max-w-3xl flex-col gap-16 text-center">

@@ -23,19 +23,10 @@ let siteUrl = runtimeConfig.public.siteUrl;
 siteUrl = siteUrl.endsWith('/') ?
     siteUrl.slice(0, -1) :
     siteUrl;
-const { proxy } = useScriptMetaPixel()
 
-onMounted(() => {
-  const script: HTMLScriptElement = document.createElement('script');
-  script.src = 'https://cdn.jsdelivr.net/npm/shaka-player@4.12.2/dist/shaka-player.compiled.min.js';
-  script.async = true;
-  document.head.appendChild(script);
-  script.onload = () => {
-    window.shaka.polyfill.installAll();
-    const shakaLoadedEvent = document.createEvent("Event");
-    shakaLoadedEvent.initEvent("shaka-loaded");
-    document.dispatchEvent(shakaLoadedEvent);
-  };
-  proxy.fbq('track', 'PageView');
-});
+if (import.meta.client && import.meta.env.PROD) {
+    const nuxtApp = useNuxtApp();
+    const { initialize } = useGtag();
+    onNuxtReady(() => nuxtApp.runWithContext(() => initialize()));
+}
 </script>

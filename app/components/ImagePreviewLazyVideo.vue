@@ -1,10 +1,9 @@
 <template>
-    <div
+    <button
         v-if="!videoPlaying"
-        class="group relative cursor-pointer"
-        tabindex="0"
-        role="button"
-        @keypress="videoClick"
+        type="button"
+        class="group relative block w-full cursor-pointer"
+        :aria-label="`Play ${videoTitle || video.seoTitle}`"
         @click="videoClick"
     >
         <span
@@ -19,8 +18,9 @@
             class="w-full brightness-50 duration-300 ease-linear hover:brightness-100"
             :class="`${aspectRatio} ${imageClass}`"
             :sizes="sizes"
+            loading="lazy"
         />
-    </div>
+    </button>
     <video
         v-else
         ref="videoElement"
@@ -30,7 +30,7 @@
         playsinline
         controls
         autoplay
-        :title="title"
+        :title="video.seoTitle"
     >
         <SchemaOrgVideo
             :name="video.seoTitle"
@@ -68,11 +68,10 @@
 
     const videoPlaying = ref(false);
 
-    const videoElement = ref(null);
-
-    const videoClick = ref(() => {});
-
-    const title = ref(props.video.seoTitle);
+    const videoElement = ref<
+        HTMLVideoElement & { webkitEnterFullscreen?: () => void }
+    >();
+    const stream = useStreamPlayer();
 
     const thumbnailImageResolved = !props.video.thumbnailImage
         ? props.video.video
@@ -80,63 +79,33 @@
               .replace('.mpd', '.0000000.jpg')
         : props.video.thumbnailImage;
 
-    onMounted(async () => {
-        let estimatedBandwidth = 5000000; // This will default to the high resolution stream
-        if (window.innerWidth < 1024) {
-            estimatedBandwidth = 350000; // This will set the low resolution for small screens
+    async function videoClick() {
+        videoPlaying.value = true;
+        await nextTick();
+        const element = videoElement.value;
+        if (!element) return;
+        if (props.fullScreenClick && element.requestFullscreen) {
+            // Request while the click still carries user activation.
+            void element.requestFullscreen().catch(() => {});
         }
-
-        if (window.shaka) {
-            await loadShaka();
-        } else {
-            document.addEventListener('shaka-loaded', async () => {
-                await loadShaka();
-            });
-        }
-
-        async function loadShaka() {
-            const player = new window.shaka.Player();
-            const preloadManager = await player.preload(props.video.video);
-            player.configure({
-                streaming: {
-                    bufferingGoal: 2,
-                    rebufferingGoal: 1,
-                    bufferBehind: 0,
-                    lowLatencyMode: true,
-                },
-                abr: {
-                    enabled: true,
-                    defaultBandwidthEstimate: estimatedBandwidth,
-                },
-            });
-            player.configure('manifest.dash.ignoreMinBufferTime', true);
-
-            videoClick.value = async () => {
-                videoPlaying.value = true;
-                await nextTick();
-                const player = new shaka.Player();
-                player.attach(videoElement.value);
-                await player.load(preloadManager);
-                if (props.fullScreenClick) {
-                    if (videoElement.value.requestFullscreen) {
-                        videoElement.value.requestFullscreen();
-                    } else if (videoElement.value.webkitRequestFullscreen) {
-                        videoElement.value.webkitRequestFullscreen();
-                    } else if (videoElement.value.msRequestFullScreen) {
-                        videoElement.value.msRequestFullScreen();
-                    }
-                }
-            };
-        }
-
-        window.addEventListener('fullscreenchange', (event: Event | null) => {
-            if (event) {
-                title.value = '';
-            } else {
-                title.value = props.video.seoTitle;
+        try {
+            if (!(await stream.load(element, props.video.video))) return;
+            if (props.fullScreenClick && !element.requestFullscreen) {
+                element.webkitEnterFullscreen?.();
             }
-        });
-    });
+            await element.play();
+        } catch (error) {
+            if (
+                error instanceof DOMException &&
+                (error.name === 'NotAllowedError' ||
+                    error.name === 'AbortError')
+            )
+                return;
+            console.error('Could not play preview:', error);
+            stream.stop();
+            videoPlaying.value = false;
+        }
+    }
 </script>
 
 <style scoped>

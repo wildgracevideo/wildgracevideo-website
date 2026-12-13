@@ -7,7 +7,7 @@
         loop
         disablePictureInPicture
         playsinline
-        :poster="thumbnailImage"
+        :poster="poster"
         :title="title"
     >
         <SchemaOrgVideo
@@ -52,6 +52,7 @@
             videoId?: string;
             textColorClass?: string;
             autoPlay?: boolean;
+            lazyPoster?: boolean;
         }>(),
         {
             soundControlBottomClass: 'bottom-12',
@@ -62,32 +63,55 @@
     );
 
     const muted = ref(props.autoPlay);
+    const img = useImage();
+    const posterWidth = ref(props.lazyPoster ? 0 : 1280);
+    const poster = computed(() =>
+        props.thumbnailImage && posterWidth.value
+            ? img(props.thumbnailImage, {
+                  width: posterWidth.value,
+                  format: 'webp',
+              })
+            : undefined
+    );
+    let observer: IntersectionObserver | undefined;
 
     function toggleMute() {
         muted.value = !muted.value;
-        videoElement.value.muted = muted.value;
+        if (videoElement.value) videoElement.value.muted = muted.value;
     }
 
     onMounted(() => {
         function handleIntersection(entries: IntersectionObserverEntry[]) {
             entries.map((entry: IntersectionObserverEntry) => {
                 if (entry.isIntersecting) {
+                    if (props.lazyPoster) {
+                        const width =
+                            entry.boundingClientRect.width *
+                            window.devicePixelRatio;
+                        posterWidth.value =
+                            [320, 512, 640, 832].find(
+                                (size) => size >= width
+                            ) ?? 832;
+                    }
                     const videoSource: HTMLSourceElement =
                         document.createElement('source');
-                    videoSource.type = 'video/mp4';
+                    videoSource.type = props.video.endsWith('.webm')
+                        ? 'video/webm'
+                        : 'video/mp4';
                     videoSource.src = props.video;
                     videoElement.value!.appendChild(videoSource);
                     if (props.autoPlay) {
                         videoElement.value!.play();
                     }
-                    observer.unobserve(entry.target);
+                    observer?.unobserve(entry.target);
                 }
             });
         }
 
-        const observer = new IntersectionObserver(handleIntersection, {
+        observer = new IntersectionObserver(handleIntersection, {
             rootMargin: '200px',
         });
         observer.observe(videoElement.value!);
     });
+    onBeforeUnmount(() => observer?.disconnect());
 </script>

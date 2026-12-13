@@ -16,6 +16,7 @@
                     parent-class="pointer-events-none relative z-0 cursor-default w-full aspect-photo"
                     class="aspect-photo mx-auto w-full object-cover object-bottom md:mx-0"
                     :file="caseStudy.file"
+                    is-lazy
                     sizes="2xl:800px xl:615px lg:512px 410px"
                     :with-sound-control="false"
                 />

@@ -190,7 +190,7 @@ aboutMeImage: https://content.wildgracevideo.com/images/Website-Home-Page/carly-
 trustedBrandLogos:
   - companyName: Abode Outside
     altText: Logo of Abode Outside, an outdoor clothing store headquarted in Minnesota.
-    image: https://content.wildgracevideo.com/Website-Home-Page/Client-Logos/abode-outside.svg
+    image: /logos/abode-outside.svg
     width: 200
   - companyName: The Curtis Hotel
     altText: Logo of The Curtis Hotel, a downtown Denver boutique hotel offering

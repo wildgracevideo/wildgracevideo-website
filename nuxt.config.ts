@@ -239,15 +239,6 @@ const config = {
                     href: 'https://content.wildgracevideo.com',
                     crossorigin: true,
                 },
-                {
-                    rel: 'stylesheet',
-                    href: 'https://cdn.jsdelivr.net/npm/shaka-player@4.12.2/dist/controls.min.css',
-                },
-                {
-                    href: 'https://cdn.jsdelivr.net',
-                    rel: 'preconnect',
-                    crossorigin: true,
-                },
             ],
         },
     },
@@ -257,6 +248,7 @@ const config = {
             registry: {
                 metaPixel: {
                     id: '7800015660048842',
+                    scriptOptions: { warmupStrategy: 'dns-prefetch' },
                 },
             },
         },
@@ -362,6 +354,7 @@ const config = {
     },
     gtag: {
         enabled: process.env.NODE_ENV === 'production',
+        initMode: 'manual',
         id: GA_MEASUREMENT_ID,
     },
     modules: [

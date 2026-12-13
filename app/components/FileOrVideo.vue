@@ -2,6 +2,7 @@
     <div :key="$.vnode.key || undefined" :class="parentClass">
         <AutoPlayVideo
             v-if="file.file.endsWith('mp4') || file.file.endsWith('webm')"
+            :key="file.file"
             :video="file.file"
             :description="file.seoDescription"
             :title="file.seoTitle"
@@ -15,6 +16,8 @@
         />
         <AutoPlayStreamVideo
             v-else-if="file.file.endsWith('mpd')"
+            :key="file.file"
+            :sizes="sizes"
             :video="file.file"
             :description="file.seoDescription"
             :title="file.seoTitle"

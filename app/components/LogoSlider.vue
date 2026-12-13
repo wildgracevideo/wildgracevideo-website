@@ -16,20 +16,21 @@
                 v-for="(logo, index) in [...logos, ...logos]"
                 :key="`${index % logos.length}-logo-${logo.companyName}`"
             >
-                <object
+                <img
                     v-if="logo.image.endsWith('.svg')"
-                    :data="logo.image"
-                    type="image/svg+xml"
-                    :aria-label="logo.altText"
+                    :src="logo.image"
+                    :alt="logo.altText"
+                    loading="lazy"
                     class="logo-aspect-ratio my-0 mr-40 inline-block max-h-full"
                     :style="{
                         '--icon-width': `${logo.width}px`,
                     }"
-                ></object>
+                />
                 <NuxtImg
                     v-else
                     :src="logo.image"
                     :alt="logo.altText"
+                    loading="lazy"
                     class="logo-aspect-ratio my-0 mr-40 inline-block max-h-full"
                     :style="{
                         '--icon-width': `${logo.width}px`,
@@ -99,8 +100,7 @@
             slide infinite linear var(--animation-direction);
     }
 
-    .logos img,
-    .logos object {
+    .logos img {
         width: var(--icon-width);
     }
 </style>

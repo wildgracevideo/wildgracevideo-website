@@ -1,23 +1,17 @@
 <template>
-    <div :class="`${$attrs.class as string} relative`">
+    <div :class="[$attrs.class, 'relative grid']">
         <video
             :id="videoId"
             ref="videoElement"
-            class="h-full w-full object-cover object-center"
-            :class="{
-                'cursor-pointer': !autoPlay,
-            }"
-            :muted="autoPlay"
+            class="col-start-1 row-start-1 h-full w-full object-cover object-center"
+            :class="{ 'pointer-events-auto': controlsVisible }"
+            :muted="muted"
             loop
             disablePictureInPicture
             playsinline
-            :controls="showNativeControls || showControls"
-            :poster="!autoPlay ? thumbnailImageResolved : ''"
+            :controls="controlsVisible"
             :title="title"
-            tabindex="0"
-            role="button"
-            @click="handleVideoClick"
-            @keydown="handleVideoClick"
+            @playing="hasPlayed = true"
         >
             <SchemaOrgVideo
                 :name="title"
@@ -25,14 +19,25 @@
                 :content-url="video"
                 :upload-date="publicationDate"
                 :description="description"
-                :thumbnail-url="thumbnailImageResolved"
+                :thumbnail-url="thumbnail"
             />
         </video>
+        <NuxtImg
+            v-if="!hasPlayed"
+            :src="thumbnail"
+            alt=""
+            :sizes="sizes"
+            :loading="eagerPoster ? 'eager' : 'lazy'"
+            :fetchpriority="eagerPoster ? 'high' : undefined"
+            class="pointer-events-none relative col-start-1 row-start-1 h-full w-full object-cover"
+        />
         <button
-            v-if="!autoPlay && !hasStarted"
-            class="absolute inset-0 flex items-center justify-center"
-            aria-label="Play video"
-            @click="initAndPlay()"
+            v-if="!hasPlayed && (!autoPlay || needsInteraction)"
+            type="button"
+            class="pointer-events-auto absolute inset-0 flex items-center justify-center"
+            :aria-label="`Play ${title || 'video'}`"
+            :disabled="starting"
+            @click="start"
         >
             <span
                 class="flex h-16 w-16 items-center justify-center rounded-full bg-black/50"
@@ -51,7 +56,7 @@
     <button
         v-if="withSoundControl"
         :class="`relative ${soundControlBottomClass} z-10 float-right mr-4 ml-auto h-8 w-8 cursor-pointer ${textColorClass} md:h-10 md:w-10`"
-        @click="toggleMute"
+        @click="muted = !muted"
     >
         <span class="sr-only">{{
             muted ? 'Unmute Video Audio' : 'Mute Video Audio'
@@ -66,17 +71,13 @@
         SpeakerWaveIcon,
         SpeakerXMarkIcon,
     } from '@heroicons/vue/24/outline';
-    import { handleVideoControls } from '~~/shared/lib/handle-video-controls';
 
-    defineOptions({
-        inheritAttrs: false,
-    });
-
+    defineOptions({ inheritAttrs: false });
     const props = withDefaults(
         defineProps<{
             title: string;
             description: string;
-            thumbnailImage: string | undefined;
+            thumbnailImage?: string;
             video: string;
             publicationDate: string;
             withSoundControl?: boolean;
@@ -85,151 +86,74 @@
             textColorClass?: string;
             showControls?: boolean;
             autoPlay?: boolean;
+            eagerPoster?: boolean;
+            sizes?: string;
         }>(),
         {
+            thumbnailImage: undefined,
+            videoId: undefined,
             soundControlBottomClass: 'bottom-12',
-            videoId: '',
             textColorClass: 'text-website-off-white',
-            showControls: false,
             autoPlay: true,
+            sizes: 'xs:100vw sm:100vw md:80vw lg:80vw xl:80vw 2xl:80vw',
         }
     );
 
+    const thumbnail = computed(
+        () =>
+            props.thumbnailImage ||
+            props.video
+                .replace('videos/', 'images/')
+                .replace('.mpd', '.0000000.jpg')
+    );
     const videoElement = ref<HTMLVideoElement>();
-
-    const player = ref(null);
-    const preloadManager = ref(null);
-    const hasStarted = ref(false);
-    const showNativeControls = ref(false);
-    // Prevents initAndPlay from being called twice if both click and play fire
-    let shakaInitialising = false;
-
-    function toggleMute() {
-        muted.value = !muted.value;
-        videoElement.value.muted = muted.value;
-    }
-
-    // Shared logic: attach Shaka, load, configure quality, then play.
-    // Safe to call from both the click handler (Chrome/Safari) and the play
-    // event listener (Firefox, where native controls fire play directly).
-    async function initAndPlay() {
-        if (player.value.getMediaElement() || shakaInitialising) return;
-        hasStarted.value = true;
-        showNativeControls.value = true;
-        shakaInitialising = true;
-        try {
-            videoElement.value!.pause();
-            await player.value.attach(videoElement.value);
-            await player.value.load(preloadManager.value);
-            const isDesktop = window.innerWidth >= 1024;
-            if (isDesktop) {
-                // Disable ABR temporarily so the initial segments are fetched
-                // at the highest quality instead of starting low and ramping up.
-                player.value.configure({ abr: { enabled: false } });
-                const tracks = player.value.getVariantTracks();
-                if (tracks.length) {
-                    const best = tracks.reduce(
-                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                        (a: any, b: any) => (a.bandwidth > b.bandwidth ? a : b)
-                    );
-                    // Force the highest-quality track without clearing buffered data.
-                    player.value.selectVariantTrack(best, false);
-                }
-                // Re-enable ABR after 4 s — enough time to buffer the opening
-                // seconds at full resolution.
-                setTimeout(() => {
-                    player.value?.configure({ abr: { enabled: true } });
-                }, 4000);
-            }
-            await videoElement.value!.play();
-        } finally {
-            shakaInitialising = false;
-        }
-    }
-
-    // Chrome / Safari: the @click on the video element fires before play.
-    // We intercept it, prevent the default (which would try to play an
-    // unloaded video), and drive playback ourselves via initAndPlay().
-    async function handleVideoClick(_event: MouseEvent) {
-        if (props.autoPlay) return;
-        if (!player.value.getMediaElement() && !shakaInitialising) {
-            await initAndPlay();
-        }
-    }
-
     const muted = ref(props.autoPlay);
+    const hasPlayed = ref(false);
+    const needsInteraction = ref(false);
+    const starting = ref(false);
+    const controlsVisible = computed(
+        () =>
+            hasPlayed.value &&
+            (props.showControls || !props.autoPlay || needsInteraction.value)
+    );
+    const stream = useStreamPlayer();
+    let ready = false;
+    let observer: IntersectionObserver | undefined;
 
-    const thumbnailImageResolved = !props.thumbnailImage
-        ? props.video
-              .replace('videos/', 'images/')
-              .replace('.mpd', '.0000000.jpg')
-        : props.thumbnailImage;
-
-    onMounted(async () => {
-        function handleIntersection(entries: IntersectionObserverEntry[]) {
-            entries.map((entry: IntersectionObserverEntry) => {
-                if (entry.isIntersecting) {
-                    if (props.autoPlay) {
-                        player.value.attach(videoElement.value);
-                        player.value
-                            .load(preloadManager.value)
-                            .then(() => {
-                                handleVideoControls(videoElement.value);
-                            })
-                            .catch(() => {
-                                handleVideoControls(videoElement.value);
-                            });
-                    }
-                    observer.unobserve(entry.target);
-                }
-            });
-        }
-
-        const observer = new IntersectionObserver(handleIntersection, {
-            rootMargin: '200px',
-        });
-        let estimatedBandwidth = 5000000; // This will default to the high resolution stream
-        if (window.innerWidth < 1024) {
-            estimatedBandwidth = 350000; // This will set the low resolution for small screens
-        }
-
-        if (window.shaka) {
-            await loadShaka();
-        } else {
-            document.addEventListener('shaka-loaded', async () => {
-                await loadShaka();
-            });
-        }
-
-        async function loadShaka() {
-            player.value = new window.shaka.Player();
-            preloadManager.value = await player.value.preload(props.video);
-            const bufferingGoal = 2;
-            player.value.configure({
-                streaming: {
-                    bufferingGoal,
-                    rebufferingGoal: 1,
-                    bufferBehind: 0,
-                    lowLatencyMode: true,
-                },
-                abr: {
-                    enabled: true,
-                    defaultBandwidthEstimate: estimatedBandwidth,
-                },
-            });
-            player.value.configure('manifest.dash.ignoreMinBufferTime', true);
-            observer.observe(videoElement.value!);
-
-            if (!props.autoPlay) {
-                // Firefox fires the native play event directly from its
-                // controls without first dispatching a click on the video
-                // element. We listen here so those browsers are also handled.
-                videoElement.value!.addEventListener(
-                    'play',
-                    () => initAndPlay(),
-                    { once: true }
-                );
+    async function start() {
+        const element = videoElement.value;
+        if (!element || starting.value) return;
+        starting.value = true;
+        try {
+            if (!ready) ready = await stream.load(element, props.video);
+            if (ready && element === videoElement.value) await element.play();
+        } catch (error) {
+            needsInteraction.value = true;
+            if (
+                !(
+                    error instanceof DOMException &&
+                    error.name === 'NotAllowedError'
+                )
+            ) {
+                console.error('Could not play stream:', error);
             }
+        } finally {
+            starting.value = false;
         }
+    }
+
+    onMounted(() => {
+        if (!props.autoPlay) return;
+        observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    observer?.disconnect();
+                    void start();
+                }
+            },
+            { rootMargin: '200px' }
+        );
+        observer.observe(videoElement.value!);
     });
+    onBeforeUnmount(() => observer?.disconnect());
 </script>

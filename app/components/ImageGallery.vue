@@ -5,6 +5,7 @@
                 parent-class="pointer-events-none relative z-0 cursor-default"
                 class="aspect-vertical h-dvh w-full object-cover object-center"
                 :file="items[selectedItem]!.fileInfo"
+                is-lazy
                 sizes="2xl:1000px xl:768px lg:640px md:512px sm:384px 320px"
                 :with-sound-control="false"
             />

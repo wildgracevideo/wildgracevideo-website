@@ -32,9 +32,12 @@
                     :file="stamp"
                     class="absolute -top-12 -right-12 float-right h-40 w-40 opacity-30 md:-top-28 md:h-60 md:w-60"
                     sizes="md:240px 160px"
+                    is-lazy
                 />
                 <FileOrVideo
                     :file="fileConfig"
+                    sizes="xs:75vw 412:78vw sm:85vw md:88vw lg:43vw xl:44vw 2xl:45vw"
+                    is-lazy
                     class="aspect-photo mx-auto mb-12 h-[80dvh] object-cover object-center lg:mb-0"
                 />
             </div>
