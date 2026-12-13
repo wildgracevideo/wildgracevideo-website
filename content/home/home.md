@@ -100,7 +100,7 @@ aboutMe:
       passionate visual storyteller and adventure enthusiast dedicated to
       bringing your vision to life. Learn more about my journey!
     thumbnailImage: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-02.png
-  ctaText: READ MORE
+  ctaText: Meet Carly
   stamp:
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-19.png
     seoTitle: Logo for Wild Grace Productions
