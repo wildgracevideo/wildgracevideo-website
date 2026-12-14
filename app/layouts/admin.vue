@@ -16,6 +16,5 @@
 </script>
 
 <style>
-    @import '~/assets/css/main.css';
     @import '~/assets/css/admin.css';
 </style>

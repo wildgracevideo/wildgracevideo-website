@@ -69,7 +69,6 @@
         props.thumbnailImage && posterWidth.value
             ? img(props.thumbnailImage, {
                   width: posterWidth.value,
-                  format: 'webp',
               })
             : undefined
     );

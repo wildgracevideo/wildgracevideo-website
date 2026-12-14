@@ -8,24 +8,7 @@ import type {
     VideoEntry,
 } from '#sitemap/types';
 
-// CMS collections aren't necessarily named after their public routes.
-const publicPaths: Record<string, string> = {
-    'case-study-2': 'case-study',
-    'case-study': 'case-studies',
-    product: 'products',
-    'service-landing-page': 'service-overview',
-    'custom-portfolio': 'portfolio',
-};
-
-function pagePath(stem: string) {
-    const [collection, slug] = stem.split('/');
-    if (!collection || !slug) return `/${stem}`;
-    if (collection === slug)
-        return collection === 'home' ? '/' : `/${collection}`;
-    return publicPaths[collection]
-        ? `/${publicPaths[collection]}/${slug}`
-        : `/${stem}`;
-}
+import { pagePath } from '~~/shared/lib/content-routes';
 
 interface SitemapConfig {
     lastmod: string;

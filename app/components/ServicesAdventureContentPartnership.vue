@@ -27,7 +27,7 @@
                     class="object-fit h-full w-full object-center"
                     :file="config.titleBackgroundImage"
                     decorative
-                    sizes="2xl:800px xl:615px lg:512px 410px"
+                    sizes="xs:90vw 412:90vw sm:90vw md:90vw lg:800px xl:800px 2xl:800px"
                     :with-sound-control="false"
                 />
                 <div class="relative z-20 mt-24 w-full text-center">

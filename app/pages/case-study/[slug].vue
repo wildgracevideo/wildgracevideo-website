@@ -17,6 +17,8 @@
                 :title="overviewVideo.seoTitle"
                 :description="overviewVideo.seoDescription"
                 :thumbnail-image="overviewVideo.thumbnailImage"
+                eager-poster
+                sizes="xs:90vw 412:90vw sm:90vw md:70vw lg:70vw xl:70vw 2xl:70vw"
                 :publication-date="overviewVideo.publicationDate"
                 :video="overviewVideo.video"
                 :with-sound-control="false"
@@ -34,7 +36,8 @@
                 parent-class="relative z-0 cursor-default h-64"
                 class="h-full w-full object-cover object-center"
                 :file="file"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                :fallback-width="800"
+                sizes="xs:96vw 412:96vw sm:98vw md:32vw lg:32vw xl:33vw 2xl:33vw"
                 :with-sound-control="false"
                 :auto-play="false"
             />
@@ -69,7 +72,12 @@
                 }`"
                 class="h-full w-full object-cover object-center"
                 :file="file"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                :fallback-width="800"
+                :sizes="
+                    file.isVertical
+                        ? 'xs:50vw 412:50vw sm:50vw md:25vw lg:25vw xl:25vw 2xl:25vw'
+                        : 'xs:75vw 412:75vw sm:75vw md:38vw lg:38vw xl:38vw 2xl:38vw'
+                "
                 :with-sound-control="false"
                 :show-controls="true"
                 :auto-play="false"

@@ -85,7 +85,7 @@
         <ImagePreviewLazyVideo
             :video="video.videoInfo"
             class="text-website-off-white"
-            sizes="lg:1300px md:1024px 768px"
+            sizes="xs:80vw 412:85vw sm:90vw md:46vw lg:47vw xl:48vw 2xl:48vw"
             :full-screen-click="false"
         />
         <p class="mx-8 mt-4 md:mt-0">{{ video.videoDescription }}</p>

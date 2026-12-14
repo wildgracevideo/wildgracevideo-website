@@ -1,4 +1,23 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import type { NitroConfig } from 'nitropack';
+import { readdirSync } from 'node:fs';
+import { optimizePage } from './build/optimize-page';
+import { contentRoutes, pagePath } from './shared/lib/content-routes';
+
+const publicPages = [
+    '/',
+    '/about',
+    '/services',
+    '/portfolio',
+    '/shop',
+    '/privacy-policy',
+    '/terms',
+    ...Object.keys(contentRoutes).flatMap((collection) =>
+        readdirSync(new URL(`./content/${collection}/`, import.meta.url))
+            .filter((name) => name.endsWith('.md'))
+            .map((name) => pagePath(`${collection}/${name.slice(0, -3)}`))
+    ),
+];
 
 const SITE_URL = process.env.URL || 'https://www.wildgracevideo.com';
 const CLOUDFRONT_URL = 'https://content.wildgracevideo.com';
@@ -153,6 +172,26 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const config = {
+    css: ['~/assets/css/main.css'],
+    features: { inlineStyles: true },
+    // Keep data in the document: Nuxt 3's extracted payload cache uses "/"
+    // as a storage key for the homepage, which unstorage rejects.
+    experimental: { payloadExtraction: false },
+    nitro: {
+        prerender: {
+            routes: publicPages,
+            crawlLinks: false,
+            failOnError: true,
+        },
+        hooks: {
+            // Netlify writes to dist, but Nitro's prerender server can serve stale
+            // HTML from a previous local .output build instead of rendering it.
+            'prerender:config': (renderer: NitroConfig) => {
+                renderer.serveStatic = false;
+            },
+            'prerender:generate': optimizePage,
+        },
+    },
     runtimeConfig: {
         awsAccessKeyId: process.env.AWS_ACCESS_KEY_ID_WGV,
         awsSecret: process.env.AWS_SECRET_KEY_ID_WGV,
@@ -283,6 +322,9 @@ const config = {
     },
     routeRules: {
         '/**': { isr: true }, // Build once and cache
+        ...Object.fromEntries(
+            publicPages.map((path) => [path, { isr: false, prerender: true }])
+        ),
         '/get-started': { ssr: false },
         '/admin/**': { isr: false },
         '/admin/media': { ssr: false },

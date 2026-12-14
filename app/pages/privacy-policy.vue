@@ -6,7 +6,7 @@
     <Meta name="robots" content="noindex,nofollow" />
     <div class="mx-8">
         <div
-            class="[overflow-wrap:anywhere] [&_a]:underline [&_table]:table-fixed"
+            class="[font-family:Arial,sans-serif] [overflow-wrap:anywhere] [&_a]:underline [&_table]:table-fixed"
             v-html="rawHtml"
         ></div>
     </div>

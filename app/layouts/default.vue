@@ -12,7 +12,3 @@
 <script setup lang="ts">
     const openMenu = ref(false);
 </script>
-
-<style>
-    @import '~/assets/css/main.css';
-</style>

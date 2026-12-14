@@ -12,7 +12,8 @@
             >{{ videoTitle }}</span
         >
         <PlayIcon v-else class="play-button absolute z-10 h-10 w-10" />
-        <NuxtImg
+        <ResponsiveImage
+            :fallback-width="960"
             :src="thumbnailImageResolved"
             :alt="video.seoDescription"
             class="w-full brightness-50 duration-300 ease-linear hover:brightness-100"

@@ -39,6 +39,7 @@
                 parent-class="pointer-events-none relative z-0 cursor-default aspect-photo bg-website-secondary lg:mx-24 mx-auto flex-1 lg:mb-0 mb-12 lg:max-w-full sm:max-w-[60%]"
                 class="aspect-photo h-full translate-x-1/20 translate-y-1/20 object-cover object-center"
                 :file="problemFile"
+                :fallback-width="768"
                 sizes="xs:100vw 412:100vw sm:60vw md:60vw lg:40vw xl:40vw 2xl:40vw"
                 :with-sound-control="false"
             />
@@ -105,6 +106,8 @@
                 parent-class="pointer-events-none relative z-0 cursor-default mx-auto w-28 h-28 my-16"
                 class="h-full object-cover object-center"
                 :file="servicesData.solution.solutionOverviewFile"
+                :width="94"
+                :height="112"
                 decorative
                 sizes="112px"
                 :with-sound-control="false"
@@ -119,6 +122,8 @@
                 parent-class="pointer-events-none z-0 cursor-default md:w-1/3 w-1/2 aspect-square absolute ml-auto z-0 opacity-10 lg:top-1/2 top-16 lg:-translate-y-1/2 left-full -translate-x-full"
                 class="h-full object-cover object-center"
                 :file="servicesData.solution.actionFile"
+                :width="512"
+                :height="512"
                 decorative
                 sizes="xs:50vw 412:50vw sm:50vw md:33vw lg:33vw xl:33vw 2xl:33vw"
                 :with-sound-control="false"
@@ -217,7 +222,7 @@
                 parent-class="pointer-events-none relative z-0 cursor-default lg:w-2/3 w-4/5 aspect-video lg:mx-12 mx-auto lg:mb-0 mb-8"
                 class="aspect-video w-full object-cover object-center"
                 :file="servicesData.results.file"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                sizes="xs:80vw 412:80vw sm:80vw md:80vw lg:67vw xl:67vw 2xl:67vw"
                 :with-sound-control="false"
             />
         </div>
@@ -253,7 +258,7 @@
                 }`"
                 class="h-full object-cover object-center"
                 :file="item.file"
-                sizes="2xl:800px xl:615px lg:512px 410px"
+                sizes="xs:68vw 412:68vw sm:72vw md:74vw lg:38vw xl:38vw 2xl:38vw"
                 :with-sound-control="false"
             />
         </div>

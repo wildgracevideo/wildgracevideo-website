@@ -21,8 +21,9 @@
                     class="text-website-off-white absolute top-1/2 left-1/2 z-10 -translate-x-1/2 text-center font-bold opacity-100 group-hover:opacity-0"
                     >{{ item.title }}</span
                 >
-                <NuxtImg
+                <ResponsiveImage
                     v-if="item.videoInfo"
+                    :fallback-width="960"
                     :src="item.videoInfo.thumbnailImage"
                     :alt="item.videoInfo.seoDescription"
                     class="aspect-video h-full w-full object-cover object-center brightness-50 duration-300 ease-linear hover:brightness-100"

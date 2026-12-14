@@ -37,6 +37,7 @@
             class="h-full w-full -translate-x-1/20 translate-y-1/20 object-cover object-center"
             :file="aboutMeFile"
             priority
+            :fallback-width="768"
             sizes="xs:80vw 412:80vw sm:80vw md:80vw lg:40vw xl:40vw 2xl:40vw"
             :with-sound-control="false"
         />

@@ -12,14 +12,22 @@ export const getImage: ProviderGetImage = (
             url: src,
         };
     }
-    const srcWithoutQuery = src.split('?')[0];
+    const srcWithoutQuery = src.replace(/\?.*$/, '');
     const operations = operationsGenerator(modifiers);
     let operationsArray: string[] = [];
     if (operations) {
         operationsArray = operations.split('/');
     }
-    if (!operationsArray.some((it) => /^format=.*/g.test(it))) {
-        operationsArray.push('format=webp');
+    if (!operationsArray.some((it) => /^format=/.test(it))) {
+        // CloudFront rewrites auto to a format-specific key before lookup.
+        // Preserve transparency for artwork even on clients advertising only JPEG.
+        operationsArray.push(
+            // Large on-demand AVIF conversions can exceed the CDN timeout.
+            Number(modifiers.width) <= 1600 &&
+                /\.(jpe?g|avif)$/i.test(srcWithoutQuery)
+                ? 'format=auto'
+                : 'format=webp'
+        );
     }
     const transformedUrl = srcWithoutQuery + '?' + operationsArray.join('&');
     return {

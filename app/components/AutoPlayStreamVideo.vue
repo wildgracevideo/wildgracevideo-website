@@ -22,9 +22,10 @@
                 :thumbnail-url="thumbnail"
             />
         </video>
-        <NuxtImg
+        <ResponsiveImage
             v-if="!hasPlayed"
             :src="thumbnail"
+            :fallback-width="fallbackWidth"
             alt=""
             :sizes="sizes"
             :loading="eagerPoster ? 'eager' : 'lazy'"
@@ -88,9 +89,11 @@
             autoPlay?: boolean;
             eagerPoster?: boolean;
             sizes?: string;
+            fallbackWidth?: number;
         }>(),
         {
             thumbnailImage: undefined,
+            fallbackWidth: undefined,
             videoId: undefined,
             soundControlBottomClass: 'bottom-12',
             textColorClass: 'text-website-off-white',

@@ -1,6 +1,25 @@
 @import 'tailwindcss';
+@import './markdown.css';
 
 @config '../../../tailwind.config.js';
+
+.three-bar-wrapper > .one {
+    animation-delay: 0.1s;
+}
+.three-bar-wrapper > .one,
+.three-bar-wrapper > .two {
+    transition: all 0.3s;
+}
+.three-bar-wrapper.active > .one,
+.three-bar-wrapper.active > .two {
+    top: 25%;
+    left: 0%;
+    transform: rotate(45deg);
+    background-color: rgb(var(--color-website-off-white));
+}
+.three-bar-wrapper.active > .two {
+    transform: rotate(-45deg);
+}
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,

@@ -18,6 +18,7 @@
             v-else-if="file.file.endsWith('mpd')"
             :key="file.file"
             :sizes="sizes"
+            :fallback-width="fallbackWidth"
             :eager-poster="priority"
             :video="file.file"
             :description="file.seoDescription"
@@ -32,7 +33,10 @@
             :auto-play="autoPlay"
         />
         <template v-else>
-            <NuxtImg
+            <ResponsiveImage
+                :fallback-width="fallbackWidth"
+                :width="width"
+                :height="height"
                 :class="`cursor-default ${$attrs.class as string}`"
                 :src="file.file"
                 :alt="decorative ? '' : file.seoDescription"
@@ -56,6 +60,9 @@
     export type FileConfig = {
         file: FileInfo;
         sizes?: string;
+        fallbackWidth?: number;
+        width?: number;
+        height?: number;
         isLazy?: boolean;
         priority?: boolean;
         decorative?: boolean;
@@ -66,6 +73,9 @@
     };
     withDefaults(defineProps<FileConfig>(), {
         isLazy: true,
+        width: undefined,
+        height: undefined,
+        fallbackWidth: undefined,
         sizes: undefined,
         parentClass: undefined,
     });

@@ -196,6 +196,8 @@
             parent-class="pointer-events-none relative z-0 cursor-default"
             class="aspect-photo mx-auto mb-16 object-cover object-bottom md:mx-0"
             :file="freebie.file"
+            :width="64"
+            :height="70"
             sizes="64px"
             is-lazy
             :with-sound-control="false"

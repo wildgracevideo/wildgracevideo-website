@@ -17,7 +17,8 @@
                     class="aspect-photo mx-auto w-full object-cover object-bottom md:mx-0"
                     :file="caseStudy.file"
                     is-lazy
-                    sizes="2xl:800px xl:615px lg:512px 410px"
+                    :fallback-width="800"
+                    sizes="xs:100vw 412:100vw sm:100vw md:25vw lg:25vw xl:25vw 2xl:25vw"
                     :with-sound-control="false"
                 />
                 <h3

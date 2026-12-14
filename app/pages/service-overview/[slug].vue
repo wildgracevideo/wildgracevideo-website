@@ -31,7 +31,7 @@
             parent-class="p-4"
             :file="overviewFile"
             :is-lazy="true"
-            sizes="lg:650px md:512px 380px"
+            sizes="xs:90vw 412:92vw sm:95vw md:96vw lg:48vw xl:48vw 2xl:48vw"
             :with-sound-control="false"
         />
         <div
@@ -51,7 +51,7 @@
             :key="file.seoTitle"
             :file="file"
             :with-sound-control="false"
-            sizes="lg:430px 340px"
+            sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:33vw xl:33vw 2xl:33vw"
             :parent-class="`service-overview-observable opacity-0 translate-y-1/2 delay-${
                 i * 200
             }`"
@@ -106,7 +106,7 @@
             } ${index % 2 === 0 ? 'lg:-ml-8 lg:mr-8' : 'lg:ml-8'}`"
             :file="callToAction.fileInfo"
             :is-lazy="true"
-            sizes="lg:650px md:512px 380px"
+            sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:50vw xl:50vw 2xl:50vw"
             :with-sound-control="false"
         />
     </section>
@@ -128,7 +128,7 @@
                     parent-class="lg:px-0.5 lg:py-0.5 p-0 py-0.5"
                     :file="socialMediaFile"
                     :is-lazy="true"
-                    sizes="lg:650px md:512px 380px"
+                    sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:33vw xl:33vw 2xl:33vw"
                     :with-sound-control="false"
                 />
                 <div

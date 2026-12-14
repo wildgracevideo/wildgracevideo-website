@@ -33,28 +33,3 @@
         },
     });
 </script>
-
-<style scoped>
-    .one {
-        animation-delay: 0.1s;
-    }
-    .one,
-    .two {
-        transition: all 0.3s;
-    }
-    .three-bar-wrapper:hover .three-bar-wrapper.active {
-        animation: none;
-    }
-    .active .one {
-        top: 25%;
-        left: 0%;
-        transform: rotate(45deg);
-        background-color: rgb(var(--color-website-off-white));
-    }
-    .active .two {
-        top: 25%;
-        left: 0%;
-        transform: rotate(-45deg);
-        background-color: rgb(var(--color-website-off-white));
-    }
-</style>
