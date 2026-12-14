@@ -34,63 +34,29 @@ process.env['NEXTAUTH_URL'] = process.env.DEPLOY_PRIME_URL;
 let securityConfig = {};
 if (process.env.NODE_ENV === 'production') {
     securityConfig = {
+        nonce: true,
+        sri: true,
+        ssg: { hashScripts: true },
         headers: {
-            crossOriginEmbedderPolicy: 'unsafe-none', // TODO: Look into this
+            crossOriginEmbedderPolicy: 'unsafe-none',
             contentSecurityPolicy: {
-                'default-src': ["'self'", 'https:', '*.wildgracevideo.com'],
-                'connect-src': [
-                    "'self'",
-                    'https:',
-                    '*.wildgracevideo.com',
-                    'fonts.googleapis.com',
-                    'connect.facebook.net',
-                    'fonts.gstatic.com',
-                    'github.com',
-                    'api.github.com',
-                    'www.googletagmanager.com',
-                ],
-                'style-src': [
-                    "'self'",
-                    "'unsafe-inline'",
-                    'https:',
-                    '*.wildgracevideo.com',
-                    'fonts.googleapis.com',
-                    'data:',
-                ],
+                'default-src': ["'self'", 'https:'],
+                'connect-src': ["'self'", 'https:', 'blob:'],
+                'style-src': ["'self'", "'unsafe-inline'", 'https:', 'data:'],
+                // Nuxt Security substitutes a request nonce for SSR and
+                // generates hashes instead for prerendered documents.
                 'script-src': [
                     "'self'",
-                    "'unsafe-inline'",
-                    "'unsafe-eval'",
-                    'https:',
-                    '*.wildgracevideo.com',
-                    'connect.facebook.net',
-                    'blob:',
-                    'https://*.wildgracevideo.com',
-                    'https://www.googletagmanager.com',
+                    "'strict-dynamic'",
+                    "'nonce-{{nonce}}'",
+                    "'wasm-unsafe-eval'",
                 ],
-                'script-src-attr': ["'unsafe-inline'"],
-                'font-src': [
-                    "'self'",
-                    'data:',
-                    'https:',
-                    '*.wildgracevideo.com',
-                    'fonts.gstatic.com',
-                ],
-                'img-src': [
-                    "'self'",
-                    'data:',
-                    'https:',
-                    '*.wildgracevideo.com',
-                    'www.googletagmanager.com',
-                ],
-                'object-src': ["'self'", 'https:', '*.wildgracevideo.com'],
-                'media-src': [
-                    "'self'",
-                    'https:',
-                    '*.wildgracevideo.com',
-                    'blob:',
-                    '*.wildgracevideo.com',
-                ],
+                'script-src-attr': ["'none'"],
+                'worker-src': ["'self'", 'blob:'],
+                'font-src': ["'self'", 'data:', 'https:'],
+                'img-src': ["'self'", 'data:', 'https:', 'blob:'],
+                'object-src': ["'none'"],
+                'media-src': ["'self'", 'https:', 'blob:'],
             },
             permissionsPolicy: {
                 fullscreen: ['self'],
@@ -256,7 +222,7 @@ const config = {
     },
     app: {
         head: {
-            title: 'Wild Grace Videography',
+            title: 'Wild Grace Productions',
             meta: [
                 {
                     name: 'viewport',
@@ -321,7 +287,8 @@ const config = {
         excludeAppSources: true as const,
     },
     routeRules: {
-        '/**': { isr: true }, // Build once and cache
+        // Never cache HTML containing a per-request nonce.
+        '/**': { isr: false },
         ...Object.fromEntries(
             publicPages.map((path) => [path, { isr: false, prerender: true }])
         ),

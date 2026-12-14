@@ -1,7 +1,7 @@
 <template>
     <OgMeta
         title="WGV Admin | CMS"
-        description="Wild Grace Videography Admin CMS dashboard."
+        description="Wild Grace Productions Admin CMS dashboard."
     />
     <div id="nc-root" class="h-dvh w-full"></div>
 </template>

@@ -4,8 +4,8 @@ sitemap:
   lastmod: 2025-04-15
   loc: /about
   changefreq: monthly
-title: Denver Video Production Company | Wild Grace Video About
-description: Wild Grace Video Productions is a top Denver-based video production
+title: Denver Video Production Company | Wild Grace Productions About
+description: Wild Grace Productions is a top Denver-based video production
   company specializing in hotel video production, outdoor product videos and
   adventure company videos. We're here to help you bring your brand to life and
   help you better connect with your audience.
@@ -15,9 +15,9 @@ aboutMe:
     publicationDate: 2024-04-30T16:13:00.000Z
     file: https://content.wildgracevideo.com/videos/BehindTheScenes/SMM+-+Granite+Gear/SMM
       - Granite Gear.mpd
-    seoTitle: Denver Video Production Company | Wild Grace Video Owner
-    seoDescription: Video of Wild Grace Video owner, Carly Kreiger.
-    thumbnailImage: https://content.wildgracevideo.com/images/Website-Main/logo1.webp
+    seoTitle: Denver Video Production Company | Wild Grace Productions Owner
+    seoDescription: Video of Wild Grace Productions owner, Carly Kreiger.
+    thumbnailImage: /carly-headshot.webp
   title: YOUR NEXT CREATIVE PARTNER
   description: I help you go from scattered and overwhelmed to strategic and
     sales-driven—without feeling salesy. Together, we’ll create stunning visuals
@@ -39,7 +39,7 @@ gaps:
   backgroundImage:
     file: https://content.wildgracevideo.com/images/Website-Adventure/Signup_Background.jpg
     seoTitle: Forested shoreline
-    seoDescription: Waves meet a rocky beach beneath a forested hillside in this coastal landscape from Wild Grace Videography.
+    seoDescription: Waves meet a rocky beach beneath a forested hillside in this coastal landscape from Wild Grace Productions.
     publicationDate: 2025-04-16T13:33:00.000Z
   items:
     - title: "GAP #1"

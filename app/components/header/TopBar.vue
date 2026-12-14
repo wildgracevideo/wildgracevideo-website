@@ -16,8 +16,8 @@
                     }
                 "
             >
-                <span class="sr-only">Wild Grace Videography</span>
-                <NuxtImg
+                <span class="sr-only">Wild Grace Productions</span>
+                <ResponsiveImage
                     class="text-0 my-4 mr-10 ml-8"
                     width="140"
                     height="90"
@@ -58,7 +58,7 @@
 
     const runtimeConfig = useRuntimeConfig();
 
-    const imageAlt = 'Wild Grace Videography company logo.';
+    const imageAlt = 'Wild Grace Productions company logo.';
 
     export interface HeaderItemConfig {
         name: string;

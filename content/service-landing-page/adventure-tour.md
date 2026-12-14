@@ -33,8 +33,8 @@ callsToAction:
     fileInfo:
       file: https://content.wildgracevideo.com/videos/Website-Adventure/Iceland_adventure/Iceland_adventure.mpd
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Adventure/icelandphoto1.jpg
-      seoTitle: Showcase of Iceland Adventure Tour in Vik, Iceland | Wild Grace Video
-      seoDescription: Discover how Wild Grace Video elevates adventure tour companies
+      seoTitle: Showcase of Iceland Adventure Tour in Vik, Iceland | Wild Grace Productions
+      seoDescription: Discover how Wild Grace Productions elevates adventure tour companies
         through captivating video marketing. Showcase your unique product and
         attract more customers effortlessly.
       publicationDate: 2024-11-05T22:25:00.000Z
@@ -48,19 +48,19 @@ callsToAction:
     callToActionText: INQUIRE FOR PRICING
     fileInfo:
       file: https://content.wildgracevideo.com/images/Website-Adventure/PIC04815.jpg
-      seoTitle: Showcase of Wild Grace Video behind the scenes, filming and adventure
-        tour in Colorado | Wild Grace Video
-      seoDescription: Discover how Wild Grace Video elevates adventure tour companies
+      seoTitle: Showcase of Wild Grace Productions behind the scenes, filming and adventure
+        tour in Colorado | Wild Grace Productions
+      seoDescription: Discover how Wild Grace Productions elevates adventure tour companies
         through captivating video marketing. Showcase your unique product and
         attract more customers effortlessly.
       publicationDate: 2024-11-05T22:31:00.000Z
 videoInfo:
   video: https://content.wildgracevideo.com/videos/Website-Adventure/AdventureBrandsThumbnailV2/AdventureBrandsThumbnailV2.mpd
   thumbnailImage: https://content.wildgracevideo.com/images/Website-Adventure/icelandphoto1.jpg
-  seoTitle: Wild Grace Video specializes in professional video marketing for
+  seoTitle: Wild Grace Productions specializes in professional video marketing for
     adventure tour companies, helping them showcase their tours and attract more
     customers and increased sales.
-  seoDescription: Wild Grace Video specializes in professional video marketing for
+  seoDescription: Wild Grace Productions specializes in professional video marketing for
     adventure tour companies, helping them showcase their tours and attract more
     customers and increased sales.
   publicationDate: 2024-11-05T21:04:00.000Z
@@ -85,26 +85,26 @@ overview:
     thumbnailImage: https://content.wildgracevideo.com/images/Website-Adventure/adventure_thumbnail.png
     seoTitle: "Showcase of Bio Bio Expeditions: An Adventure Tour Company | Wild
       Grace Video"
-    seoDescription: Discover how Wild Grace Video elevates adventure tour company
+    seoDescription: Discover how Wild Grace Productions elevates adventure tour company
       through captivating video marketing. Showcase your unique tours and
       attract more customers effortlessly.
     publicationDate: 2024-11-05T21:50:00.000Z
 files:
   - file: https://content.wildgracevideo.com/images/Website-Adventure/Moabimage.jpg
-    seoTitle: Showcase of Moab Adventure exploring Utah | Wild Grace Video
-    seoDescription: Discover how Wild Grace Video elevates adventure tour companies
+    seoTitle: Showcase of Moab Adventure exploring Utah | Wild Grace Productions
+    seoDescription: Discover how Wild Grace Productions elevates adventure tour companies
       through captivating video marketing. Showcase your unique product and
       attract more customers effortlessly.
     publicationDate: 2024-11-05T21:59:00.000Z
   - file: https://content.wildgracevideo.com/images/Website-Adventure/icelandphoto1.jpg
-    seoTitle: Showcase of Iceland Adventure Tour in Vik, Iceland | Wild Grace Video
-    seoDescription: Discover how Wild Grace Video elevates adventure tour companies
+    seoTitle: Showcase of Iceland Adventure Tour in Vik, Iceland | Wild Grace Productions
+    seoDescription: Discover how Wild Grace Productions elevates adventure tour companies
       through captivating video marketing. Showcase your unique product and
       attract more customers effortlessly.
     publicationDate: 2024-11-05T22:01:00.000Z
   - file: https://content.wildgracevideo.com/images/Website-Adventure/oliviaski.jpg
-    seoTitle: Showcase of Ski Tour in Leadville, Colorado | Wild Grace Video
-    seoDescription: Discover how Wild Grace Video elevates adventure tour companies
+    seoTitle: Showcase of Ski Tour in Leadville, Colorado | Wild Grace Productions
+    seoDescription: Discover how Wild Grace Productions elevates adventure tour companies
       through captivating video marketing. Showcase your unique product and
       attract more customers effortlessly.
     publicationDate: 2024-11-05T22:10:00.000Z

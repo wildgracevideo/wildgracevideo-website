@@ -2,9 +2,9 @@
     <OgMeta :title="linksData!.title" :description="linksData!.description" />
     <SchemaOrgWebPage :name="linksData!.title" />
     <NuxtLink to="/">
-        <NuxtImg
+        <ResponsiveImage
             :src="runtimeConfig.public.websiteIcon"
-            alt="Wild Grace Videography company logo."
+            alt="Wild Grace Productions company logo."
             class="mx-auto mt-8 mb-12 cursor-pointer"
             width="140"
             height="90"

@@ -3,14 +3,14 @@ sitemap:
   changefreq: monthly
   include: true
   lastmod: 2025-04-12
-title: Wild Grace Videography | 30-Day Video Transformation
+title: Wild Grace Productions | 30-Day Video Transformation
 description: Boost Your Social Media Presence with 37 Engaging Reel Ideas and a
   Content Planner. Share Your Journey, Build Trust, and Watch Your Audience Grow
   in 30 Days.
 path: 30-day-video-transformation
 productImage: https://content.wildgracevideo.com/images/Website-Products/37-reel-ideas.webp
 publishedDate: 2023-12-14T19:31:12.040Z
-imageDescription: Image of the Wild Grace Videography 30-Day Video Transformation product.
+imageDescription: Image of the Wild Grace Productions 30-Day Video Transformation product.
 ogImage: https://content.wildgracevideo.com/images/Website-Products/37-reel-ideas-og.webp
 topBackgroundImage: https://content.wildgracevideo.com/images/Website-Products/37-reel-ideas-cover.webp
 callToActionBackgroundImage: https://content.wildgracevideo.com/images/Website-Products/37-reel-ideas-banner.webp

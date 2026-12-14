@@ -1,6 +1,6 @@
 ---
-title: Denver Video Production Company | Wild Grace Video Links
-description: "Wild Grace Video is a top Denver-based video production company
+title: Denver Video Production Company | Wild Grace Productions Links
+description: "Wild Grace Productions is a top Denver-based video production company
   specializing in hotel video production, outdoor product videos and adventure
   tour videos. "
 links:

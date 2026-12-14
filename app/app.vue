@@ -1,7 +1,7 @@
 <template>
     <Html lang="en">
         <SchemaOrgOrganization
-            name="Wild Grace Videography" :logo="runtimeConfig.public.websiteIcon" :same-as="[
+            name="Wild Grace Productions" :logo="runtimeConfig.public.websiteIcon" :same-as="[
             'https://www.instagram.com/wildgracevideo/',
             'https://www.facebook.com/wildgracevideo/',
             'https://www.linkedin.com/company/wild-grace-videography/about/',
@@ -9,8 +9,8 @@
             'https://www.youtube.com/@carlykreiger4352',
         ]" />
         <SchemaOrgWebSite
-    name="Wild Grace Videography" :url="siteUrl"
-            description="Wild Grace Videography is a Denver, Colorado-based video production company that produces creative and memorable video content to make your business stand out." />
+    name="Wild Grace Productions" :url="siteUrl"
+            description="Wild Grace Productions is a Denver, Colorado-based video production company that produces creative and memorable video content to make your business stand out." />
         <NuxtLayout>
             <NuxtPage />
         </NuxtLayout>

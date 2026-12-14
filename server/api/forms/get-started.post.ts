@@ -1,6 +1,6 @@
 import { sendEmail } from '~~/shared/lib/send-email';
 import {
-    GetStartedSubmitRequest,
+    type GetStartedSubmitRequest,
     RecaptchaType,
 } from '~~/shared/types/form-requests';
 import { validateRecaptcha } from '~~/shared/lib/validate-recaptcha';
@@ -48,7 +48,7 @@ export default defineEventHandler(async (event): Promise<void> => {
         </body>
     </html>`;
 
-    const subject = 'Wild Grace Videography Get Started Form';
+    const subject = 'Wild Grace Productions Get Started Form';
     const responseData = await sendEmail(
         htmlBody,
         runtimeConfig.formsToEmail,

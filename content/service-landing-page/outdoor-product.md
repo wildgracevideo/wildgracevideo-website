@@ -33,8 +33,8 @@ callsToAction:
     fileInfo:
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Outdoor/Kama.jpg
       seoTitle: "Showcase of Kama Surface: An Outdoor Brand in Colorado | Wild Grace
-        Video"
-      seoDescription: Discover how Wild Grace Video elevates outdoor brands through
+        Productions"
+      seoDescription: Discover how Wild Grace Productions elevates outdoor brands through
         captivating video marketing. Showcase your unique product and attract
         more customers effortlessly.
       file: https://content.wildgracevideo.com/videos/Website-Outdoor/OutdoorGear_kama/OutdoorGear_kama.mpd
@@ -48,18 +48,18 @@ callsToAction:
         * Social Media Management & Strategy Sessions
     callToActionText: INQUIRE FOR PRICING
     fileInfo:
-      seoDescription: Discover how Wild Grace Video elevates outdoor brands through
+      seoDescription: Discover how Wild Grace Productions elevates outdoor brands through
         captivating video marketing. Showcase your unique product and attract
         more customers effortlessly.
       file: https://content.wildgracevideo.com/images/Website-Outdoor/PIC04489.jpg
-      seoTitle: Showcase of Wild Grace Video behind the scenes, filming and outdoor
-        brand in Colorado | Wild Grace Video
+      seoTitle: Showcase of Wild Grace Productions behind the scenes, filming and outdoor
+        brand in Colorado | Wild Grace Productions
       publicationDate: 2024-10-28T20:16:00.000Z
 videoInfo:
-  seoTitle: Wild Grace Video specializes in professional video marketing for
+  seoTitle: Wild Grace Productions specializes in professional video marketing for
     outdoor product companies, helping them showcase their gear and attract more
     customers and increased sales.
-  seoDescription: Wild Grace Video specializes in professional video marketing for
+  seoDescription: Wild Grace Productions specializes in professional video marketing for
     outdoor product companies, helping them showcase their products and attract
     more customers and increased sales.
   video: https://content.wildgracevideo.com/Website-Home-Page/Outdoor Brands
@@ -86,28 +86,28 @@ overview:
     file: https://content.wildgracevideo.com/videos/Website-Outdoor/OutdoorGear_GraniteGear/OutdoorGear_GraniteGear.mpd
     thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/GraniteGear/GGThumbnail.png
     seoTitle: "Showcase of Granite Gear: A Backpacking Outdoor Product Company |
-      Wild Grace Video"
-    seoDescription: Discover how Wild Grace Video elevates outdoor product brands
+      Wild Grace Productions"
+    seoDescription: Discover how Wild Grace Productions elevates outdoor product brands
       through captivating video marketing. Showcase your unique product and
       attract more customers effortlessly.
     publicationDate: 2024-10-28T19:43:00.000Z
 files:
   - file: https://content.wildgracevideo.com/images/Website-Outdoor/WebSize_AbodeOutside29.jpg
-    seoTitle: "Showcase of Abode Outside: An Outdoor Apparel Brand | Wild Grace Video"
-    seoDescription: Discover how Wild Grace Video elevates outdoor brands through
+    seoTitle: "Showcase of Abode Outside: An Outdoor Apparel Brand | Wild Grace Productions"
+    seoDescription: Discover how Wild Grace Productions elevates outdoor brands through
       captivating video marketing. Showcase your unique product and attract more
       customers effortlessly.
     publicationDate: 2024-10-28T20:14:00.000Z
   - file: https://content.wildgracevideo.com/images/Website-Outdoor/Kama.jpg
-    seoTitle: "Showcase of Kama Mat: An Outdoor Gear Brand | Wild Grace Video"
-    seoDescription: Discover how Wild Grace Video elevates outdoor brands through
+    seoTitle: "Showcase of Kama Mat: An Outdoor Gear Brand | Wild Grace Productions"
+    seoDescription: Discover how Wild Grace Productions elevates outdoor brands through
       captivating video marketing. Showcase your unique product and attract more
       customers effortlessly.
     publicationDate: 2024-10-28T20:14:00.000Z
   - file: https://content.wildgracevideo.com/images/Website-Outdoor/Alaska.jpg
     seoTitle: "Showcase of Outdoor Product in Alaska: Outdoor Gear Brand | Wild
       Grace Video"
-    seoDescription: Discover how Wild Grace Video elevates outdoor brands through
+    seoDescription: Discover how Wild Grace Productions elevates outdoor brands through
       captivating video marketing. Showcase your unique product and attract more
       customers effortlessly.
     publicationDate: 2024-10-28T20:14:00.000Z

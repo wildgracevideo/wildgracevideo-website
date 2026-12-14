@@ -14,7 +14,7 @@ sitemap:
   lastmod: 2024-09-14
   loc: /
   changefreq: monthly
-title: Denver Video Production Company | Wild Grace Video
+title: Denver Video Production Company | Wild Grace Productions
 description: Wild Grace Productions is a top Denver-based video production
   company specializing in hotel video production, outdoor product videos and
   adventure company videos. We're here to help you bring your brand to life and
@@ -89,7 +89,7 @@ aboutMe:
 
     I love to travel, ski, and go to Red Rocks concerts, but there’s some more I’d love to share about myself behind the scenes...
   image: https://content.wildgracevideo.com/images/Website-Home-Page/carly-headshot.webp
-  imageName: Carly from Wild Grace Videography
+  imageName: Carly from Wild Grace Productions
   altText: Carly holding a camera outdoors.
   file:
     publicationDate: 2024-02-27T19:50:09.711Z
@@ -182,7 +182,7 @@ howTo:
         seoDescription: In the delivery step I will send over the ready-to-use content
           for the client's social media, website, or other marketing use.
         publicationDate: 2025-03-17T22:31:00.000Z
-  seoTitle: How to create a video with Wild Grace Video
+  seoTitle: How to create a video with Wild Grace Productions
 thumbnailImage: https://content.wildgracevideo.com/images/Website-Main/WildGraceVideo-logo.webp
 aboutMeAltText: Carly holding a camera outdoors.
 aboutMeTitle: MEET YOUR **ADVENTURE-LOVING VIDEOGRAPHER**
@@ -301,7 +301,7 @@ aboutMeDescription: >-
 
 
 
-  At Wild Grace Video Productions, I am focused on providing detailed and personalized videos to match your brand and relay your message in a professional, yet exciting style.
+  At Wild Grace Productions, I am focused on providing detailed and personalized videos to match your brand and relay your message in a professional, yet exciting style.
 
 
 
@@ -329,6 +329,6 @@ adventureContentPartnership:
 
     A video package that will help you boost engagement during the “off-season,” build brand awareness effortlessly, and drive direct sales through your website.
   callToAction: How it works
-videoTitle: Video reel showcasing the work of Wild Grace Videography.
+videoTitle: Video reel showcasing the work of Wild Grace Productions.
 videoHighlightTitle: MAINTAIN CONSISTENT BRANDING **AT SCALE.**
 ---

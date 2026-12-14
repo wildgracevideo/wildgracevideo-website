@@ -1,10 +1,10 @@
 ---
-title: Denver Video Production Company | Wild Grace Video Services
+title: Denver Video Production Company | Wild Grace Productions Services
 problemOverview:
   pageTagline: TURN YOUR CONTENT STRESS INTO SEAMLESS SALES
   problemFile:
     file: https://content.wildgracevideo.com/images/Website-Services/ServiceHeadshot.jpg
-    seoTitle: Carly from Wild Grace Videography
+    seoTitle: Carly from Wild Grace Productions
     seoDescription: Carly standing on a rocky trail.
     publicationDate: 2025-03-31T20:52:00.000Z
   problemOverview1: LET ME GUESS....
@@ -251,10 +251,10 @@ notReady:
       callToAction: Ask about Roadmapping
 problemFile:
   file: https://content.wildgracevideo.com/images/Website-Services/ServiceHeadshot.jpg
-  seoTitle: Carly from Wild Grace Videography
+  seoTitle: Carly from Wild Grace Productions
   seoDescription: Carly standing on a rocky trail.
   publicationDate: 2025-03-31T20:26:00.000Z
-description: Wild Grace Video Productions is a top Denver-based video production
+description: Wild Grace Productions is a top Denver-based video production
   company specializing in hotel video production, outdoor product videos and
   adventure company videos. We're here to help you bring your brand to life and
   help you better connect with your audience.

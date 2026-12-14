@@ -1,6 +1,6 @@
-# Wild Grace Video Website
+# Wild Grace Productions Website
 
-Nuxt application for the business [website](https://www.wildgracevideo.com/) of Wild Grace Videography, a Denver-based video production company.
+Nuxt application for the business [website](https://www.wildgracevideo.com/) of Wild Grace Productions, a Denver-based video production company.
 There are two main sections of the website the public-facing section setup to give an overview of the business and acquire new clients, and the
 admin section (all /admin/\* paths) setup for admins to manage the website.
 

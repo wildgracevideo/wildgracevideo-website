@@ -1,7 +1,7 @@
 <template>
     <OgMeta
-        title="Wild Grace Videography | Shop"
-        description="Check out new video idea products from Wild Grace Videography, that will help you Share Your Journey, Build Trust, and Watch Your Audience Grow in 30 Days."
+        title="Wild Grace Productions | Shop"
+        description="Check out new video idea products from Wild Grace Productions, that will help you Share Your Journey, Build Trust, and Watch Your Audience Grow in 30 Days."
     />
     <div
         class="bg-img mb-16 flex w-full flex-col items-center justify-center gap-8"
@@ -26,7 +26,7 @@
                 :aria-label="shopItem.title"
                 class="shadow-floating relative mx-auto mb-8 block max-h-96 w-fit overflow-hidden rounded-xl bg-cover bg-no-repeat"
             >
-                <NuxtImg
+                <ResponsiveImage
                     :src="shopItem.productImage"
                     class="aspect-square h-auto w-full max-w-96 object-contain"
                     width="384"

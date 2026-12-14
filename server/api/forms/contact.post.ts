@@ -2,7 +2,7 @@ import { db } from '~~/shared/lib/db';
 import { messages } from '~~/shared/drizzle/schema';
 import { sendEmail } from '~~/shared/lib/send-email';
 import {
-    ContactSubmitRequest,
+    type ContactSubmitRequest,
     RecaptchaType,
 } from '~~/shared/types/form-requests';
 import { validateRecaptcha } from '~~/shared/lib/validate-recaptcha';
@@ -38,7 +38,7 @@ export default defineEventHandler(async (event): Promise<void> => {
       </body>
     </html>`;
 
-    const subject = 'Wild Grace Videography Contact Form';
+    const subject = 'Wild Grace Productions Contact Form';
     const message = {
         email: body.email,
         firstname: body.firstname,

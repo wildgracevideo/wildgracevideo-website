@@ -5,9 +5,9 @@ sitemap:
   changefreq: monthly
   include: true
   lastmod: 2025-04-12
-mainReelAlt: Video reel showcasing the work of Wild Grace Videography.
-title: Denver Video Production Company | Wild Grace Video Portfolio
-description: "Wild Grace Video is a top Denver-based video production company
+mainReelAlt: Video reel showcasing the work of Wild Grace Productions.
+title: Denver Video Production Company | Wild Grace Productions Portfolio
+description: "Wild Grace Productions is a top Denver-based video production company
   specializing in hotel video production, outdoor product videos and adventure
   tour videos. "
 videos:
@@ -110,29 +110,29 @@ youtubeVideos:
   - title: The Curtis Hotel
     description: Teaser/Promo Video
     youtubeId: ieRb3ZCgPwk
-    alt: Promotion video created by Wild Grace Videography for the Curtis Hotel.
+    alt: Promotion video created by Wild Grace Productions for the Curtis Hotel.
   - title: Genesee Nutrition
     description: Website Video
     youtubeId: ZVYOhYmYn3w
-    alt: Website video created by Wild Grace Videography Genesee Nutrition.
+    alt: Website video created by Wild Grace Productions Genesee Nutrition.
   - title: Madlom Real Estate
     description: Staff Recruitment Video
     youtubeId: jXGrsa0MZWo
-    alt: A staff recruitment video created by Wild Grace Videography Madlom Real
+    alt: A staff recruitment video created by Wild Grace Productions Madlom Real
       Estate
   - title: KB Digital Designs
     description: Creative Promotional Video
     youtubeId: mzGrOYT7viE
-    alt: A promotional video created by Wild Grace Videography KB Digital Designs.
+    alt: A promotional video created by Wild Grace Productions KB Digital Designs.
   - title: Nordica Spec Ad
     description: Creative Commercial
     youtubeId: FEHxRKq0220
-    alt: A spec ad created by Wild Grace Videography highlighting Nordica ski
+    alt: A spec ad created by Wild Grace Productions highlighting Nordica ski
       equipment.
   - title: Big Island, Hawaii
     description: Travel & Tourism Video
     youtubeId: -9b9t_bAEz8
-    alt: A travel video created by Wild Grace Videography showcasing the Big Island
+    alt: A travel video created by Wild Grace Productions showcasing the Big Island
       of Hawaii.
 mainReelName: Video Production Portfolio
 ---

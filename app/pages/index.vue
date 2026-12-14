@@ -80,8 +80,9 @@
                     width: '40dvw',
                 }"
             />
-            <NuxtImg
+            <ResponsiveImage
                 v-else
+                :fallback-width="256"
                 :src="logo.image"
                 :alt="logo.altText"
                 class="mx-auto my-0 block aspect-video w-full object-contain p-2"

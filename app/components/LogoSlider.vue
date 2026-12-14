@@ -26,7 +26,7 @@
                         '--icon-width': `${logo.width}px`,
                     }"
                 />
-                <NuxtImg
+                <ResponsiveImage
                     v-else
                     :src="logo.image"
                     :alt="logo.altText"

@@ -2,9 +2,9 @@
     <main
         class="mx-auto flex min-h-dvh max-w-3xl flex-col items-center justify-center gap-8 px-6 py-12 text-center"
     >
-        <NuxtImg
+        <ResponsiveImage
             :src="config.public.websiteIcon"
-            alt="Wild Grace Videography"
+            alt="Wild Grace Productions"
             width="140"
             height="90"
         />
@@ -44,7 +44,7 @@
         missing.value ? 'This page is out of frame' : 'Something went wrong'
     );
     useSeoMeta({
-        title: () => `${title.value} | Wild Grace Videography`,
+        title: () => `${title.value} | Wild Grace Productions`,
         robots: 'noindex',
     });
     useHead({ htmlAttrs: { lang: 'en' } });

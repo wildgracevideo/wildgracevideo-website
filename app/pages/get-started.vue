@@ -198,9 +198,9 @@
     import RequiredSelect from '../components/form/RequiredSelect.vue';
     import RequiredDropdownSelect from '../components/form/RequiredDropdownSelect.vue';
 
-    const pageTitle = 'Wild Grace Videography | Get Started';
+    const pageTitle = 'Wild Grace Productions | Get Started';
     const description =
-        'Get started with Wild Grace Videography, a Denver, Colorado-based video production company, to create a new video to make your business stand out.';
+        'Get started with Wild Grace Productions, a Denver, Colorado-based video production company, to create a new video to make your business stand out.';
 
     definePageMeta({
         layout: 'no-contact',

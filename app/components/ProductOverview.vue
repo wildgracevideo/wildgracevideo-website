@@ -30,7 +30,7 @@
             <div
                 class="text-0 image-box-shadow max-height-488 mt-4 mr-4 mb-12 ml-4 h-auto w-auto max-w-sm object-contain object-center xl:-mt-16 xl:mr-0 xl:mb-0 xl:ml-10"
             >
-                <NuxtImg
+                <ResponsiveImage
                     :src="imageSrc"
                     class="aspect-square h-auto w-full object-contain"
                     width="384"

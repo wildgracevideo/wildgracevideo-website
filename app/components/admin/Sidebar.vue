@@ -2,9 +2,9 @@
     <header
         class="bg-website-secondary text-website-off-black hidden min-h-dvh w-60 lg:block"
     >
-        <span class="sr-only">Wild Grace Videography</span>
+        <span class="sr-only">Wild Grace Productions</span>
         <NuxtLink to="/admin">
-            <NuxtImg
+            <ResponsiveImage
                 class="text-0 mt-4 mr-10 mb-8 ml-4"
                 width="140"
                 height="90"
@@ -25,9 +25,9 @@
     <header
         class="bg-website-secondary text-website-off-white flex h-16 w-full justify-between lg:hidden"
     >
-        <span class="sr-only">Wild Grace Videography</span>
+        <span class="sr-only">Wild Grace Productions</span>
         <NuxtLink to="/admin">
-            <NuxtImg
+            <ResponsiveImage
                 class="text-0 my-2 mr-10 mb-8 ml-4"
                 width="140"
                 height="90"
@@ -82,7 +82,7 @@
         },
     });
 
-    const imageAlt = 'Wild Grace Videography company logo.';
+    const imageAlt = 'Wild Grace Productions company logo.';
     const elements = [
         {
             icon: InboxIcon,

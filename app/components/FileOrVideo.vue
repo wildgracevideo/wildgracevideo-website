@@ -72,6 +72,7 @@
         autoPlay?: boolean;
     };
     withDefaults(defineProps<FileConfig>(), {
+        autoPlay: true,
         isLazy: true,
         width: undefined,
         height: undefined,
