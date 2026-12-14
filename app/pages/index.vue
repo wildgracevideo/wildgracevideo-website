@@ -33,7 +33,7 @@
             />
             <DefaultButton
                 title="Visit Portfolio"
-                to="portfolio"
+                to="/portfolio"
                 class="mx-auto md:mx-16"
             />
         </div>

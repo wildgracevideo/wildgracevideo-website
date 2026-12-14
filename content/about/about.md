@@ -1,14 +1,12 @@
 ---
 sitemap:
   include: true
-  lastmod: 2025-04-15
+  lastmod: 2026-12-13
   loc: /about
   changefreq: monthly
-title: Denver Video Production Company | Wild Grace Productions About
-description: Wild Grace Productions is a top Denver-based video production
-  company specializing in hotel video production, outdoor product videos and
-  adventure company videos. We're here to help you bring your brand to life and
-  help you better connect with your audience.
+title: Carly Kreiger – Denver Videographer | Wild Grace Productions
+description: Meet Carly Kreiger, the Denver videographer behind Wild Grace Productions.
+  Go behind the scenes of her work with outdoor, travel and hospitality brands.
 pageTitle: YOUR NEXT CREATIVE PARTNER
 aboutMe:
   file:
@@ -156,7 +154,7 @@ faq:
     - question: Do you offer packages or custom pricing?
       answer: >-
         Yes, both. I offer [quarterly content
-        packages](https://www.wildgracevideo.com/services) for
+        packages](https://www.wildgracevideo.com/services/) for
         brands that want to put out ongoing social content, seasonal campaigns,
         or regular product launches. I offer custom proposals for one-off
         projects like brand films, commercials, or larger campaigns.
@@ -189,7 +187,7 @@ faq:
         deliver a proposal for your review within 24-48 hours.
 
 
-        You can inquire through my website [Contact Form](https://www.wildgracevideo.com/get-started) to get started.
+        You can inquire through my website [Contact Form](https://www.wildgracevideo.com/get-started/) to get started.
 background:
   - title: SPRING 2019
     description: Graduated from the University of Vermont with a degree in

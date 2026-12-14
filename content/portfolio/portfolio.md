@@ -4,12 +4,11 @@ mainReelYoutubeId: yWjmuJ_6mkA
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2025-04-12
+  lastmod: 2026-12-13
 mainReelAlt: Video reel showcasing the work of Wild Grace Productions.
-title: Denver Video Production Company | Wild Grace Productions Portfolio
-description: "Wild Grace Productions is a top Denver-based video production company
-  specializing in hotel video production, outdoor product videos and adventure
-  tour videos. "
+title: Outdoor, Travel & Hotel Video Portfolio | Wild Grace
+description: Watch brand films, product demos and hotel videos for Whiteduck Outdoors,
+  VanEssential, Hotel Teatro and more. Explore the stories behind each shoot.
 videos:
   - title: EXPNTL ATHLETICS
     videoInfo:

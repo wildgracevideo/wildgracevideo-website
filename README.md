@@ -38,6 +38,15 @@ Build the application for production:
 npm run build
 ```
 
+`npm run build` and `npm run generate` run `npm run video:metadata` before
+Nuxt starts. This scans CMS video fields on the Wild Grace CDN, reads DASH,
+MP4 and WebM durations, and checks for matching HLS playlists. The server
+uses `.cache/video-metadata.json` for both the sitemap and structured data.
+Netlify restores and saves `.cache/video-probes.json` to revalidate unchanged
+files without reading them again. Transient failures reuse cached values when
+available. To refresh metadata locally, run `npm run video:metadata` and
+restart the dev server.
+
 Locally preview production build:
 
 ```bash

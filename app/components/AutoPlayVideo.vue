@@ -4,19 +4,16 @@
         ref="videoElement"
         :class="`${$attrs.class as string}`"
         :muted="autoPlay"
+        preload="none"
         loop
         disablePictureInPicture
         playsinline
         :poster="poster"
         :title="title"
     >
-        <SchemaOrgVideo
-            :name="title"
-            :url="video"
-            :content-url="video"
-            :upload-date="publicationDate"
-            :description="description"
-            :thumbnail-url="thumbnailImage"
+        <source
+            :src="video"
+            :type="video.endsWith('.webm') ? 'video/webm' : 'video/mp4'"
         />
     </video>
     <button
@@ -62,6 +59,7 @@
         }
     );
 
+    useVideoSchema(props);
     const muted = ref(props.autoPlay);
     const img = useImage();
     const posterWidth = ref(props.lazyPoster ? 0 : 1280);
@@ -92,13 +90,6 @@
                                 (size) => size >= width
                             ) ?? 832;
                     }
-                    const videoSource: HTMLSourceElement =
-                        document.createElement('source');
-                    videoSource.type = props.video.endsWith('.webm')
-                        ? 'video/webm'
-                        : 'video/mp4';
-                    videoSource.src = props.video;
-                    videoElement.value!.appendChild(videoSource);
                     if (props.autoPlay) {
                         videoElement.value!.play();
                     }

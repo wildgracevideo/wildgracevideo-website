@@ -1,5 +1,5 @@
 ---
-title: Denver Video Production Company | Wild Grace Productions Services
+title: Video Production Services & Packages in Denver
 problemOverview:
   pageTagline: TURN YOUR CONTENT STRESS INTO SEAMLESS SALES
   problemFile:
@@ -74,7 +74,7 @@ solution:
 howItWorks:
   title: STEP INTO WHAT'S POSSIBLE
   items:
-    - description: You’re a boutique hotel, fully booked with high-paying guests who
+    - description: You’re a [boutique hotel](/service-overview/hotels/), fully booked with high-paying guests who
         love their stay, leave glowing reviews, and return regularly.
       file:
         file: https://content.wildgracevideo.com/videos/Website-Adventure/BoutiqueHotelsThumbnail/BoutiqueHotelsThumbnail.mpd
@@ -86,7 +86,7 @@ howItWorks:
         seoTitle: Wild Grace accent
         seoDescription: Wild Grace’s diamond-shaped trail marker highlights boutique hotel videography and guest experiences.
         publicationDate: 2025-04-21T23:44:00.000Z
-    - description: Or you’re an Outdoor product brand that has become the go-to option
+    - description: Or you’re an [Outdoor product brand](/service-overview/outdoor-product/) that has become the go-to option
         in your category, driving massive sales and strong brand loyalty.
       file:
         file: https://content.wildgracevideo.com/videos/Website-Adventure/OutdoorBrandsThumbnail/OutdoorBrandsThumbnail.mpd
@@ -98,7 +98,7 @@ howItWorks:
         seoTitle: Wild Grace accent
         seoDescription: Wild Grace’s diamond-shaped trail marker highlights outdoor product videos showing gear in use.
         publicationDate: 2025-04-21T23:48:00.000Z
-    - description: Or you’re an Adventure Tour Company that is thriving with fully
+    - description: Or you’re an [Adventure Tour Company](/service-overview/adventure-tour/) that is thriving with fully
         booked tours, happy customers, and a reputation as the best adventure
         provider in their niche
       file:
@@ -201,7 +201,7 @@ packages:
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2025-03-31
+  lastmod: 2026-12-13
   loc: /services
 results:
   file:
@@ -254,10 +254,8 @@ problemFile:
   seoTitle: Carly from Wild Grace Productions
   seoDescription: Carly standing on a rocky trail.
   publicationDate: 2025-03-31T20:26:00.000Z
-description: Wild Grace Productions is a top Denver-based video production
-  company specializing in hotel video production, outdoor product videos and
-  adventure company videos. We're here to help you bring your brand to life and
-  help you better connect with your audience.
+description: Explore Denver video production packages, from one-time brand films
+  to quarterly content partnerships. See deliverables, pricing and client work.
 headingFile:
   file: https://content.wildgracevideo.com/images/Website-Services/Servicesbanner.jpg
   seoTitle: Wild Grace on location

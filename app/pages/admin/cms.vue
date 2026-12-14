@@ -30,6 +30,19 @@
             'src',
             'https://unpkg.com/decap-cms@^3.6.2/dist/decap-cms.js'
         );
+        decapCMSScript.onload = () => {
+            window.CMS.registerEventListener({
+                name: 'preSave',
+                handler: ({ entry }) => {
+                    const data = entry.get('data');
+                    if (!data.has('sitemap')) return data;
+                    return data.setIn(
+                        ['sitemap', 'lastmod'],
+                        new Date().toISOString().slice(0, 10)
+                    );
+                },
+            });
+        };
         document.head.appendChild(decapCMSScript);
     });
 </script>

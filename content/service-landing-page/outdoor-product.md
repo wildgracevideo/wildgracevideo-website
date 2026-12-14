@@ -2,14 +2,14 @@
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2024-10-28
+  lastmod: 2026-12-13
   loc: /service-overview/{{slug}}
 ogImage: https://content.wildgracevideo.com/images/Website-Portfolio/GraniteGear/GGThumbnail.png
 path: outdoor-product
-title: Video Marketing Solutions for Outdoor Product Companies to Increase Sales
-description: Enhance your outdoor product company's visibility and attract more
-  sales with tailored video marketing strategies. Engage your audience and boost
-  sales with high-quality content.
+title: Outdoor Brand Video Production in Colorado | Wild Grace
+description: Colorado-based video production for outdoor brands. Explore product
+  demonstrations, lifestyle campaigns and brand films for companies like
+  VanEssential and Whiteduck.
 fileInfo:
   file: https://content.wildgracevideo.com/videos/Website-Outdoor/OutdoorBrandsThumbnail/OutdoorBrandsThumbnail.mpd
   thumbnailImage: https://content.wildgracevideo.com/images/Website-Outdoor/thumbnailimage.png
@@ -116,5 +116,5 @@ testimonials:
     - text: Carly is super easy to work with! She's organized, has a calm energy about
         her on shoot days and brought creativity and vision to the revision
         process. I'd highly recommend her!
-      author: Abby, VanEssential
+      author: Abby, [VanEssential](/case-studies/van-essential/)
 ---

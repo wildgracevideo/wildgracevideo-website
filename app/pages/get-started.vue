@@ -8,9 +8,8 @@
     <div
         class="[&_input]:placeholder-website-secondary [&_textarea]:placeholder-website-secondary"
     >
-        <RecaptchaLoader />
         <OgMeta :title="pageTitle" :description="description" />
-        <SchemaOrgWebPage :name="pageTitle" />
+        <SchemaOrgWebPage type="ContactPage" :name="pageTitle" />
         <div class="bg-website-tertiary text-website-off-white -mt-10 py-40">
             <Markdown
                 :markdown-string="`# CONTACT`"
@@ -198,9 +197,9 @@
     import RequiredSelect from '../components/form/RequiredSelect.vue';
     import RequiredDropdownSelect from '../components/form/RequiredDropdownSelect.vue';
 
-    const pageTitle = 'Wild Grace Productions | Get Started';
+    const pageTitle = 'Hire a Denver Videographer | Wild Grace Productions';
     const description =
-        'Get started with Wild Grace Productions, a Denver, Colorado-based video production company, to create a new video to make your business stand out.';
+        'Tell Carly about your video project, budget and timeline. Start with a 30-minute discovery call and get a proposal within 24–48 hours.';
 
     definePageMeta({
         layout: 'no-contact',
@@ -250,7 +249,9 @@
 
     const isRequired = ref(false);
 
+    useRecaptchaLoader();
     const { $submitRecaptcha } = useNuxtApp();
+    const { gtag } = useGtag();
 
     const validatePhone = () => {
         if (sendingForm.value) {
@@ -305,6 +306,7 @@
                         method: 'POST',
                         body: getStartedRequest,
                     });
+                    gtag('event', 'discovery_call_request');
                     showForm.value = false;
                     sendingForm.value = false;
                     window.scrollTo({ top: 0, behavior: 'smooth' });

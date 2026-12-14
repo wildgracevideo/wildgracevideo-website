@@ -250,7 +250,7 @@
             />
             <Markdown
                 :markdown-string="`${item.description}`"
-                component-class="text-center order-2"
+                component-class="text-center order-2 inline-links"
             />
             <FileOrVideo
                 :parent-class="`pointer-events-none z-0 cursor-default aspect-video lg:w-5/12 w-4/5 shrink-0 order-3 ${

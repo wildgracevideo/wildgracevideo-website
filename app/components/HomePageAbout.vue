@@ -16,7 +16,7 @@
             />
             <DefaultButton
                 :title="aboutMeCta"
-                to="about"
+                to="/about"
                 class="mx-auto mt-16 lg:mx-0"
             />
         </div>

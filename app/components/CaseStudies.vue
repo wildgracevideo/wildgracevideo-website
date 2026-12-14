@@ -34,7 +34,7 @@
         </div>
         <DefaultButton
             title="Visit Portfolio"
-            to="portfolio"
+            to="/portfolio"
             class="mx-auto mt-12"
             :dark="!lightButton"
         />

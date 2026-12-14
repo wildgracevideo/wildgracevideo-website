@@ -24,25 +24,17 @@
         />
     </button>
     <video
-        v-else
+        v-show="videoPlaying"
         ref="videoElement"
         class="w-full cursor-pointer"
         :class="`${aspectRatio} ${videoClass}`"
         loop
         playsinline
         controls
-        autoplay
+        preload="none"
         :title="video.seoTitle"
-    >
-        <SchemaOrgVideo
-            :name="video.seoTitle"
-            :url="video.video"
-            :content-url="video.video"
-            :upload-date="video.publicationDate"
-            :description="video.seoDescription"
-            :thumbnail-url="thumbnailImageResolved"
-        />
-    </video>
+        @playing.once="trackPlay"
+    />
 </template>
 
 <script setup lang="ts">
@@ -69,7 +61,21 @@
         }
     );
 
+    useVideoSchema({
+        video: props.video.video,
+        title: props.video.seoTitle,
+        description: props.video.seoDescription,
+        publicationDate: props.video.publicationDate,
+        thumbnailImage: props.video.thumbnailImage,
+    });
     const videoPlaying = ref(false);
+    const { gtag } = useGtag();
+    function trackPlay() {
+        if (props.videoTitle)
+            gtag('event', 'portfolio_video_play', {
+                video_title: props.videoTitle,
+            });
+    }
 
     const videoElement = ref<
         HTMLVideoElement & { webkitEnterFullscreen?: () => void }

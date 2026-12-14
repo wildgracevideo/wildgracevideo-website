@@ -21,7 +21,7 @@
     );
     let portfolio: CmsCustomPortfolio | null = null;
     if (!data || !data.value) {
-        await navigateTo('/portfolio');
+        await navigateTo('/portfolio/');
     } else {
         portfolio = data!.value!.meta as unknown as CmsCustomPortfolio;
     }

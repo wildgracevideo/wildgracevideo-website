@@ -1,6 +1,6 @@
 <template>
     <OgMeta :title="pageTitle" :description="description" />
-    <SchemaOrgWebPage type="AboutPage" :name="pageTitle" />
+    <Meta name="robots" content="noindex" />
     <section class="mx-auto w-fit text-center">
         <h1 class="mb-6 text-4xl">{{ heading }}</h1>
         <h3 class="max-w-4xl text-center text-lg">

@@ -5,13 +5,13 @@ description: "Wild Grace Productions is a top Denver-based video production comp
   tour videos. "
 links:
   - name: PORTFOLIO
-    destination: https://www.wildgracevideo.com/portfolio
+    destination: https://www.wildgracevideo.com/portfolio/
   - name: BOUTIQUE HOTELS
-    destination: https://www.wildgracevideo.com/service-overview/hotels
+    destination: https://www.wildgracevideo.com/service-overview/hotels/
   - name: OUTDOOR PRODUCT BRANDS
-    destination: https://www.wildgracevideo.com/service-overview/outdoor-product
+    destination: https://www.wildgracevideo.com/service-overview/outdoor-product/
   - name: ADVENTURE TOUR COMPANIES
-    destination: https://www.wildgracevideo.com/service-overview/adventure-tour
+    destination: https://www.wildgracevideo.com/service-overview/adventure-tour/
   - name: CONTACT
-    destination: https://www.wildgracevideo.com/get-started
+    destination: https://www.wildgracevideo.com/get-started/
 ---

@@ -89,12 +89,12 @@
                 class="mx-16 mb-8 inline-block text-left [&>li]:break-all"
             />
             <div class="mt-8 ml-8 gap-8 pb-8 text-xl">
-                <button
-                    class="border-website-primary bg-website-primary text-website-off-white hover:bg-website-off-white hover:text-website-primary mt-2 min-w-40 rounded-xl border-2 p-4 text-center text-xl"
-                    @click="toGetStarted"
+                <NuxtLink
+                    class="border-website-primary bg-website-primary text-website-off-white hover:bg-website-off-white hover:text-website-primary mt-2 inline-block min-w-40 rounded-xl border-2 p-4 text-center text-xl"
+                    to="/get-started"
                 >
                     {{ callToAction.callToActionText }}
-                </button>
+                </NuxtLink>
             </div>
         </div>
         <FileOrVideo
@@ -169,11 +169,16 @@
 
     const testimonials = serviceData.testimonials;
 
-    const router = useRouter();
-
-    const toGetStarted = () => {
-        router.push({ path: '/get-started' });
-    };
+    useSchemaOrg([
+        {
+            '@type': 'Service',
+            name: serviceData.pageTitle,
+            description,
+            provider: {
+                '@id': `${useRuntimeConfig().public.siteUrl}/#identity`,
+            },
+        },
+    ]);
 
     onMounted(async () => {
         const observer = new IntersectionObserver((entries) => {

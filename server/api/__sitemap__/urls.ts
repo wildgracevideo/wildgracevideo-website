@@ -9,6 +9,11 @@ import type {
 } from '#sitemap/types';
 
 import { pagePath } from '~~/shared/lib/content-routes';
+import {
+    seoImageUrl,
+    type VideoIndex,
+    videoMetadata,
+} from '~~/shared/lib/seo-media';
 
 interface SitemapConfig {
     lastmod: string;
@@ -22,24 +27,28 @@ function isImage(
     return (sitemapFile as ImageEntry).loc !== undefined;
 }
 
-function parseImageOrVideo(file: {
-    file: string;
-    seoDescription: string;
-    seoTitle: string;
-    thumbnailImage?: string;
-    publicationDate?: string;
-}): ImageEntry | VideoEntry | null {
+function parseImageOrVideo(
+    file: FileDescription,
+    siteUrl: string,
+    videoIndex: VideoIndex
+): ImageEntry | VideoEntry | null {
     let data;
     if (/\.(mp4|mpd|webm)(?:\?|$)/i.test(file.file)) {
-        const thumbnailLoc = getThumbnailLoc(file.thumbnailImage);
-        if (!thumbnailLoc) {
+        const { contentUrl, thumbnailUrl, duration } = videoMetadata(
+            file.file,
+            file.thumbnailImage,
+            siteUrl,
+            videoIndex
+        );
+        if (!thumbnailUrl) {
             return null;
         }
         data = {
             title: file.seoTitle,
-            thumbnail_loc: thumbnailLoc,
+            thumbnail_loc: thumbnailUrl,
             description: file.seoDescription,
-            content_loc: file.file,
+            content_loc: contentUrl,
+            duration,
             requires_subscription: false,
             live: false,
             publication_date: file.publicationDate,
@@ -49,7 +58,7 @@ function parseImageOrVideo(file: {
         /\.(avif|gif|jpe?g|png|svg|webp)(?:\?|$)/i.test(file.file)
     ) {
         data = {
-            loc: file.file,
+            loc: seoImageUrl(file.file, siteUrl),
             title: file.seoTitle,
             caption: file.seoDescription,
         };
@@ -66,7 +75,7 @@ export default defineSitemapEventHandler(async (e) => {
         .filter((it) => !!it.meta.sitemap)
         .filter((it) => (it.meta.sitemap as SitemapConfig)?.include)
         .map((it) => {
-            const loc = pagePath(it.stem);
+            const loc = pagePath(it.stem).replace(/\/?$/, '/');
             const sitemap = it.meta.sitemap as SitemapConfig;
             const lastModDate = new Date(sitemap.lastmod);
             const additionalImages: ImageEntry[] = [];
@@ -74,7 +83,13 @@ export default defineSitemapEventHandler(async (e) => {
             const files = findImagesAndVideos(it);
             const uniqueFiles = new Map(files.map((item) => [item.file, item]));
             Array.from(uniqueFiles.values())
-                .map(parseImageOrVideo)
+                .map((file) =>
+                    parseImageOrVideo(
+                        file,
+                        runtimeConfig.public.siteUrl,
+                        runtimeConfig.videoIndex
+                    )
+                )
                 .filter((it) => it != null)
                 .forEach((imageOrVideo) => {
                     if (isImage(imageOrVideo)) {
@@ -94,19 +109,12 @@ export default defineSitemapEventHandler(async (e) => {
             };
         });
     sitemapUrls.push({
-        loc: `${runtimeConfig.public.siteUrl}/shop`,
-        lastmod: '2024-02-28T22:13:00.000Z',
+        loc: `${runtimeConfig.public.siteUrl}/shop/`,
         changefreq: 'monthly',
     });
+    sitemapUrls.push({ loc: `${runtimeConfig.public.siteUrl}/get-started/` });
     return sitemapUrls satisfies SitemapUrlInput[];
 });
-
-function getThumbnailLoc(
-    thumbnailImage: string | undefined
-): string | undefined {
-    if (!thumbnailImage) return;
-    return new URL(thumbnailImage, useRuntimeConfig().public.siteUrl).href;
-}
 
 interface FileDescription {
     seoDescription: string;
@@ -121,6 +129,14 @@ function findImagesAndVideos(data: ContentCollectionItem): FileDescription[] {
 
     function recursiveSearch(obj: unknown) {
         if (typeof obj === 'object' && obj !== null) {
+            // Portfolio links display only the poster; the film belongs to
+            // the linked case study, not the gallery.
+            if ('pagePath' in obj && obj.pagePath && 'videoInfo' in obj) {
+                const info = obj.videoInfo as FileDescription | undefined;
+                if (info?.thumbnailImage)
+                    results.push({ ...info, file: info.thumbnailImage });
+                return;
+            }
             // Check if the object has all the required fields
             if (
                 'seoTitle' in obj &&
@@ -157,6 +173,11 @@ function findImagesAndVideos(data: ContentCollectionItem): FileDescription[] {
         }
     }
 
-    recursiveSearch(data.meta);
+    // Legacy service videoInfo is not displayed by the service template.
+    if (data.stem.startsWith('service-landing-page/')) {
+        recursiveSearch({ ...data.meta, videoInfo: undefined });
+    } else {
+        recursiveSearch(data.meta);
+    }
     return results;
 }

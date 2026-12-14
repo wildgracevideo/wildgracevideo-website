@@ -11,14 +11,13 @@ reelVideo:
 path: home
 sitemap:
   include: true
-  lastmod: 2024-09-14
+  lastmod: 2026-12-13
   loc: /
   changefreq: monthly
 title: Denver Video Production Company | Wild Grace Productions
-description: Wild Grace Productions is a top Denver-based video production
-  company specializing in hotel video production, outdoor product videos and
-  adventure company videos. We're here to help you bring your brand to life and
-  help you better connect with your audience.
+description: Denver video production for outdoor brands, boutique hotels and
+  adventure companies. Explore cinematic brand films, product videos and
+  campaigns by Wild Grace.
 pageTitle: VIDEO MARKETING FOR OUTDOOR BRANDS, TOURISM COMPANIES, AND BOUTIQUE
   HOTELS THAT WANT TO SELL THE EXPERIENCE.
 pageTagline: Wild Grace Productions is a Denver-based video production company
@@ -254,7 +253,7 @@ faq:
     - question: Do you offer packages or custom pricing?
       answer: >-
         Yes, both. I offer [quarterly content
-        packages](https://www.wildgracevideo.com/services) for brands that want
+        packages](https://www.wildgracevideo.com/services/) for brands that want
         to put out ongoing social content, seasonal campaigns, or regular
         product launches. I offer custom proposals for one-off projects like
         brand films, commercials, or larger campaigns.
@@ -287,7 +286,7 @@ faq:
         deliver a proposal for your review within 24-48 hours.
 
 
-        You can inquire through my website [Contact Form](https://www.wildgracevideo.com/get-started) to get started.
+        You can inquire through my website [Contact Form](https://www.wildgracevideo.com/get-started/) to get started.
 aboutMeDescription: >-
   I'm Carly, and creating videos is my thing. After graduating from the
   University of Vermont (Go Catamounts!) I made the decision to pack my bags and

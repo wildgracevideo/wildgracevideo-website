@@ -27,7 +27,7 @@
             <a class="rounded-xl border-2 border-current px-5 py-2" href="/"
                 >Back home</a
             >
-            <a class="px-2 py-2 underline underline-offset-4" href="/portfolio"
+            <a class="px-2 py-2 underline underline-offset-4" href="/portfolio/"
                 >View portfolio</a
             >
         </div>

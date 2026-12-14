@@ -5,7 +5,6 @@
         :type="notification.type"
         :message="notification.message"
     />
-    <RecaptchaLoader />
     <div
         class="bg-website-off-black [&_input]:placeholder-website-secondary relative z-50 py-16"
     >
@@ -126,7 +125,9 @@
 
     const formError = ref(false);
 
+    useRecaptchaLoader();
     const { $submitRecaptcha } = useNuxtApp();
+    const { gtag } = useGtag();
 
     const notifications: Ref<NotificationConfig[]> = ref([]);
     const removeFirstNotification = () => {
@@ -156,6 +157,7 @@
                         method: 'POST',
                         body: contactSubmitRequest,
                     });
+                    gtag('event', 'generate_lead', { form_name: 'contact' });
                     firstName.value = '';
                     lastName.value = '';
                     email.value = '';

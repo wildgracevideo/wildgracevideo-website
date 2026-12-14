@@ -27,7 +27,7 @@
                     <span class="inline"> - </span>
                     <Markdown
                         :markdown-string="`${clientTestimonial.author}`"
-                        component-class="inline [&_>p]:inline text-lg"
+                        component-class="inline [&_>p]:inline text-lg inline-links"
                     />
                 </p>
             </div>

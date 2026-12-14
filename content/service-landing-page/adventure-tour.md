@@ -2,14 +2,14 @@
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2024-11-05
+  lastmod: 2026-12-13
   loc: /service-overview/{{slug}}
 ogImage: https://content.wildgracevideo.com/images/Website-Adventure/icelandphoto1.jpg
 path: adventure-tour
-title: "Video Marketing for Adventure Tour Companies "
-description: Enhance your adventure tour company's visibility and reliability
-  through video content to attract more sales and stand out from your
-  competition. Engage your audience and boost sales with high-quality content.
+title: Adventure Videography Services | Colorado & Worldwide
+description: Adventure videography for tour operators, travel brands and retreats.
+  Based in Denver and available worldwide for cinematic destination and
+  experience videos.
 fileInfo:
   thumbnailImage: https://content.wildgracevideo.com/images/Website-Adventure/icelandphoto1.jpg
   seoTitle: "Video Marketing for Adventure Tour Companies "

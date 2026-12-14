@@ -27,7 +27,7 @@
     list-style-type: decimal;
 }
 
-.markdown:not(.no-default-format) a {
+.markdown:not(.no-default-format, .inline-links) a {
     text-decoration: underline;
     color: rgb(var(--color-website-primary));
 }

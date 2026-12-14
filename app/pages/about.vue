@@ -1,6 +1,13 @@
 <template>
     <OgMeta :title="seoTitle" :description="seoDescription" />
     <SchemaOrgWebPage type="AboutPage" :name="seoTitle" />
+    <SchemaOrgPerson
+        :id="`${siteUrl}/about/#carly-kreiger`"
+        :url="`${siteUrl}/about/`"
+        name="Carly Kreiger"
+        :works-for="{ '@id': `${siteUrl}/#identity` }"
+        :same-as="['https://www.linkedin.com/in/carly-kreiger-a391a8133/']"
+    />
     <div class="bg-website-tertiary text-website-off-white -mt-10 py-40">
         <Markdown
             :markdown-string="`# ${pageTitle}`"
@@ -221,6 +228,7 @@
     );
 
     const behindTheScenesData = data!.value!.meta as unknown as CmsAbout;
+    const { siteUrl } = useRuntimeConfig().public;
     const seoTitle = behindTheScenesData.title;
     const seoDescription = behindTheScenesData.description;
 

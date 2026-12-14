@@ -12,16 +12,7 @@
             :controls="controlsVisible"
             :title="title"
             @playing="hasPlayed = true"
-        >
-            <SchemaOrgVideo
-                :name="title"
-                :url="video"
-                :content-url="video"
-                :upload-date="publicationDate"
-                :description="description"
-                :thumbnail-url="thumbnail"
-            />
-        </video>
+        />
         <ResponsiveImage
             v-if="!hasPlayed"
             :src="thumbnail"
@@ -102,6 +93,7 @@
         }
     );
 
+    useVideoSchema(props);
     const thumbnail = computed(
         () =>
             props.thumbnailImage ||

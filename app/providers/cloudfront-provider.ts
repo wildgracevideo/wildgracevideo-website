@@ -12,7 +12,7 @@ export const getImage: ProviderGetImage = (
             url: src,
         };
     }
-    const srcWithoutQuery = src.replace(/\?.*$/, '');
+    const srcWithoutQuery = src.replace(/\?.*$/, '').replaceAll(' ', '%20');
     const operations = operationsGenerator(modifiers);
     let operationsArray: string[] = [];
     if (operations) {

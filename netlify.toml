@@ -9,6 +9,9 @@
 [functions."canary"]
   schedule = "@hourly"
 
+[[plugins]]
+  package = "./netlify/plugins/video-cache"
+
 [[headers]]
   for = "/*"
     [headers.values]

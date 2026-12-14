@@ -2,14 +2,14 @@
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2024-09-14
+  lastmod: 2026-12-13
   loc: /service-overview/hotels
 ogImage: https://content.wildgracevideo.com/images/Website-Hotel/WildGraceVideo_BoutiqueHotels.png
 path: hotels
-title: Video Marketing Solutions for Boutique Hotels to Increase Bookings
-description: Enhance your boutique hotel's visibility and attract more guests
-  with tailored video marketing strategies. Engage your audience and boost
-  bookings with high-quality content.
+title: Boutique Hotel Video Production & Marketing | Wild Grace
+description: Boutique hotel video production in Denver and beyond. Explore
+  hospitality films, room tours and website videos for Hotel Teatro, The Curtis
+  and Surf Hotel.
 fileInfo:
   file: https://content.wildgracevideo.com/videos/Website-Hotel/Boutique+Hotels+Thumbnail/Boutique
     Hotels Thumbnail.mpd

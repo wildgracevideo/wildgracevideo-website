@@ -1,13 +1,21 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import type { NitroConfig } from 'nitropack';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { optimizePage } from './build/optimize-page';
 import { contentRoutes, pagePath } from './shared/lib/content-routes';
+import type { VideoIndex } from './shared/lib/seo-media';
+
+// A clean checkout can run nuxt prepare/dev without contacting the CDN.
+const metadataFile = new URL('./.cache/video-metadata.json', import.meta.url);
+const videoIndex: VideoIndex = existsSync(metadataFile)
+    ? JSON.parse(readFileSync(metadataFile, 'utf8'))
+    : {};
 
 const publicPages = [
     '/',
     '/about',
     '/services',
+    '/get-started',
     '/portfolio',
     '/shop',
     '/privacy-policy',
@@ -19,7 +27,10 @@ const publicPages = [
     ),
 ];
 
-const SITE_URL = process.env.URL || 'https://www.wildgracevideo.com';
+const SITE_URL = (process.env.URL || 'https://www.wildgracevideo.com').replace(
+    /\/+$/,
+    ''
+);
 const CLOUDFRONT_URL = 'https://content.wildgracevideo.com';
 const APP_ICON =
     CLOUDFRONT_URL + '/Website-Main/WildGraceProductionsAppIcon.png';
@@ -142,7 +153,10 @@ const config = {
     features: { inlineStyles: true },
     // Keep data in the document: Nuxt 3's extracted payload cache uses "/"
     // as a storage key for the homepage, which unstorage rejects.
-    experimental: { payloadExtraction: false },
+    experimental: {
+        payloadExtraction: false,
+        defaults: { nuxtLink: { trailingSlash: 'append' as const } },
+    },
     nitro: {
         prerender: {
             routes: publicPages,
@@ -159,6 +173,7 @@ const config = {
         },
     },
     runtimeConfig: {
+        videoIndex,
         awsAccessKeyId: process.env.AWS_ACCESS_KEY_ID_WGV,
         awsSecret: process.env.AWS_SECRET_KEY_ID_WGV,
         awsRegion: process.env.AWS_REGION_WGV,
@@ -219,6 +234,9 @@ const config = {
     },
     site: {
         url: SITE_URL,
+        name: 'Wild Grace Productions',
+        trailingSlash: true,
+        defaultLocale: 'en-US',
     },
     app: {
         head: {
@@ -272,7 +290,6 @@ const config = {
     sitemap: {
         xslTips: process.env.NODE_ENV !== 'production',
         exclude: [
-            '/get-started',
             '/privacy-policy',
             '/terms',
             '/purchase-success',
@@ -292,7 +309,6 @@ const config = {
         ...Object.fromEntries(
             publicPages.map((path) => [path, { isr: false, prerender: true }])
         ),
-        '/get-started': { ssr: false },
         '/admin/**': { isr: false },
         '/admin/media': { ssr: false },
         '/api/**': { isr: false },
