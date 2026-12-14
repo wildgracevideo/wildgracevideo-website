@@ -37,7 +37,7 @@ for (const file of globSync(`${process.argv[2]}/**/index.html`)) {
             if (!src?.startsWith('https://content.wildgracevideo.com/images/'))
                 continue;
             const url = new URL(src.replaceAll('&amp;', '&'));
-            if (url.searchParams.get('format') === 'auto') urls.add(url.href);
+            if (url.searchParams.get('format') === 'webp') urls.add(url.href);
         }
     }
 }
@@ -48,14 +48,14 @@ async function warm() {
         const { url, retry } = queue.shift();
         try {
             const response = await fetch(url, {
-                headers: { Accept: 'image/avif,image/webp,*/*' },
+                headers: { Accept: 'image/webp' },
                 redirect: 'error',
                 signal: AbortSignal.timeout(25000),
             });
             await response.arrayBuffer();
             if (
                 !response.ok ||
-                response.headers.get('content-type') !== 'image/avif'
+                response.headers.get('content-type') !== 'image/webp'
             )
                 throw new Error(
                     `Unexpected response: ${
@@ -69,5 +69,5 @@ async function warm() {
         }
     }
 }
-console.log(`Warming ${urls.size} critical AVIF variants`);
+console.log(`Warming ${urls.size} critical WebP variants`);
 await Promise.all([warm(), warm(), warm()]);
