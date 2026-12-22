@@ -17,7 +17,6 @@ const publicPages = [
     '/services',
     '/get-started',
     '/portfolio',
-    '/shop',
     '/privacy-policy',
     '/terms',
     ...Object.keys(contentRoutes).flatMap((collection) =>
@@ -217,12 +216,6 @@ const config = {
             websiteIcon: WEBSITE_ICON,
             recaptchaSiteKey: '6Ld2tkcpAAAAAK052jkIsYcC5L12ih2pumxlA3e8',
             cloudfrontUrl: CLOUDFRONT_URL,
-            reelVideo: {
-                mp4Uri: '/wgv-reel-2024-h264.mp4',
-                mpegDashFolder: 'wgv-reel-2024-mpeg-dash',
-                mpegDashManifestFileName: 'wgv-reel-2024-h264_dash.mpd',
-                hlsUri: '/wgv-reel-2024-hls/wgv-reel-2024.m3u8',
-            },
         },
     },
     compatibilityDate: '2025-04-11' as const,
@@ -318,35 +311,14 @@ const config = {
         '/case-study/van-essential': {
             redirect: { to: '/case-studies/van-essential', statusCode: 301 },
         },
-        '/product/**': {
-            redirect: { to: '/products/**', statusCode: 301 },
-        },
         '/service-landing-page/**': {
             redirect: { to: '/service-overview/**', statusCode: 301 },
         },
-        '/30-day-video-transformation': {
-            redirect: {
-                to: '/products/30-day-video-transformation',
-                statusCode: 301,
-            },
-        },
-        '/video-transformation-for-interior-designers': {
-            redirect: {
-                to: '/products/video-transformation-for-interior-designers',
-                statusCode: 301,
-            },
-        },
         '/video-content-that-converts': {
-            redirect: {
-                to: '/services/video-content-that-converts',
-                statusCode: 301,
-            },
+            redirect: { to: '/services/', statusCode: 301 },
         },
         '/social-media-packages': {
-            redirect: {
-                to: '/services/social-media-packages',
-                statusCode: 301,
-            },
+            redirect: { to: '/services/', statusCode: 301 },
         },
         '/who-we-are': {
             redirect: {

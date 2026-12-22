@@ -72,6 +72,8 @@ export default defineSitemapEventHandler(async (e) => {
     const runtimeConfig = useRuntimeConfig(e);
     const content = await queryCollection(e, 'content').all();
     const sitemapUrls: SitemapUrl[] = content
+        // Product records are retained for order fulfillment only.
+        .filter((it) => !it.stem.startsWith('product/'))
         .filter((it) => !!it.meta.sitemap)
         .filter((it) => (it.meta.sitemap as SitemapConfig)?.include)
         .map((it) => {
@@ -108,10 +110,6 @@ export default defineSitemapEventHandler(async (e) => {
                 videos: additionalVideos,
             };
         });
-    sitemapUrls.push({
-        loc: `${runtimeConfig.public.siteUrl}/shop/`,
-        changefreq: 'monthly',
-    });
     sitemapUrls.push({ loc: `${runtimeConfig.public.siteUrl}/get-started/` });
     return sitemapUrls satisfies SitemapUrlInput[];
 });

@@ -2,7 +2,6 @@
 export const contentRoutes: Record<string, string> = {
     'case-study-2': 'case-study',
     'case-study': 'case-studies',
-    product: 'products',
     'service-landing-page': 'service-overview',
     'custom-portfolio': 'portfolio',
 };

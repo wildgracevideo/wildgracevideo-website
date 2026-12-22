@@ -128,7 +128,6 @@ collections:
       folder: 'content/freebie'
       format: 'frontmatter'
       create: true
-      preview_path: '/shop'
       identifier_field: 'productName'
       slug: '{{slug}}'
       editor:
@@ -138,7 +137,7 @@ collections:
           - { label: 'File Name', name: 'fileName', widget: 'string' }
           - { label: 'URL', name: 'fileURL', widget: 'string' }
           - {
-                label: 'Published Date (This affects ordering in Shop page)',
+                label: 'Published Date',
                 name: 'publishedDate',
                 widget: 'datetime',
             }
@@ -159,7 +158,6 @@ collections:
       create: true
       identifier_field: 'path'
       slug: '{{slug}}'
-      preview_path: 'products/{{slug}}'
       editor:
           preview: false
       fields:
@@ -186,7 +184,7 @@ collections:
                 allow_multiple: false,
             }
           - {
-                label: 'Published Date (This affects ordering in Shop page)',
+                label: 'Published Date',
                 name: 'publishedDate',
                 widget: 'datetime',
             }

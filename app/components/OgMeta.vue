@@ -36,8 +36,6 @@
             return { name: 'Services', item: `${siteUrl}/services/` };
         if (/^\/case-stud(y|ies)\//.test(route.path))
             return { name: 'Portfolio', item: `${siteUrl}/portfolio/` };
-        if (route.path.startsWith('/products/'))
-            return { name: 'Shop', item: `${siteUrl}/shop/` };
     });
     const props = defineProps<{
         description: string;

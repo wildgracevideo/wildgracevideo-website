@@ -9,7 +9,6 @@ export default async function (req: Request): Promise<void> {
         `${process.env.URL}/services`,
         `${process.env.URL}/portfolio`,
         `${process.env.URL}/about`,
-        `${process.env.URL}/shop`,
         `${process.env.URL}/get-started`,
     ];
     await Promise.all(
