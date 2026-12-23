@@ -307,6 +307,26 @@ collections:
           - { label: 'SEO Title', name: 'title', widget: 'string' }
           - { label: 'SEO Description', name: 'description', widget: 'text' }
           - { label: 'Page Title', name: 'heading', widget: 'string' }
+          - label: 'Portfolio Filter Labels'
+            name: 'categoryLabels'
+            widget: 'object'
+            hint: 'Change the public filter names here. The category choices in the editor stay the same.'
+            fields:
+                - {
+                      label: 'Outdoor & Adventure',
+                      name: 'outdoor',
+                      widget: 'string',
+                  }
+                - {
+                      label: 'Hospitality & Travel',
+                      name: 'hospitality',
+                      widget: 'string',
+                  }
+                - {
+                      label: 'Fitness & Wellness',
+                      name: 'fitness',
+                      widget: 'string',
+                  }
           - label: 'Videos'
             name: 'videos'
             widget: 'list'
@@ -314,6 +334,15 @@ collections:
             preview:
             fields:
                 - { label: 'Video Title', name: 'title', widget: 'string' }
+                - label: 'Categories'
+                  name: 'categories'
+                  widget: 'select'
+                  multiple: true
+                  min: 1
+                  options:
+                      - { label: 'Outdoor & Adventure', value: 'outdoor' }
+                      - { label: 'Hospitality & Travel', value: 'hospitality' }
+                      - { label: 'Fitness & Wellness', value: 'fitness' }
                 - label: 'Video Info (If linking to another page, fill out Page Path and set Video to http://localhost.)'
                   name: 'videoInfo'
                   widget: 'object'

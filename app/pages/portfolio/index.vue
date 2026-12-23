@@ -4,6 +4,7 @@
         :page-title="portfolio.title"
         :description="portfolio.description"
         :heading="portfolio.heading"
+        :category-labels="portfolio.categoryLabels"
         :videos="portfolio.videos"
     />
 </template>

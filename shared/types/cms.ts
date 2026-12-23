@@ -116,6 +116,7 @@ export interface CmsPortfolio {
   title: string;
   description: string;
   heading: string;
+  categoryLabels: CmsPortfolioCategoryLabels;
   videos: CmsPortfolioVideosItem[];
 }
 
@@ -171,6 +172,12 @@ export interface CmsProductWhatsInsideComponentsItem {
   text: string;
 }
 
+export interface CmsPortfolioCategoryLabels {
+  outdoor: string;
+  hospitality: string;
+  fitness: string;
+}
+
 export interface VideoInfo {
   video: string;
   thumbnailImage: string;
@@ -181,6 +188,7 @@ export interface VideoInfo {
 
 export interface CmsPortfolioVideosItem {
   title: string;
+  categories: string[];
   videoInfo?: VideoInfo;
   pagePath?: string;
 }

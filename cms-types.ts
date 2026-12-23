@@ -144,6 +144,8 @@ function generateInterface(
                     anchors
                 )
             );
+        } else if (widget === 'select' && field.multiple) {
+            lines.push(`  ${name}${isOptional ? '?' : ''}: string[];`);
         } else {
             lines.push(
                 `  ${name}${isOptional ? '?' : ''}: ${widgetToType(widget)};`

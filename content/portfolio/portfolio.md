@@ -9,8 +9,13 @@ mainReelAlt: Video reel showcasing the work of Wild Grace Productions.
 title: Outdoor, Travel & Hotel Video Portfolio | Wild Grace
 description: Watch brand films, product demos and hotel videos for Whiteduck Outdoors,
   VanEssential, Hotel Teatro and more. Explore the stories behind each shoot.
+categoryLabels:
+  outdoor: Outdoor & Adventure
+  hospitality: Hospitality & Travel
+  fitness: Fitness & Wellness
 videos:
   - title: EXPNTL ATHLETICS
+    categories: [fitness]
     videoInfo:
       video: https://content.wildgracevideo.com/videos/Website-Portfolio/Expntl/Expntl_Doc_Commercial_V1/Expntl_Doc_Commercial_V1.mpd
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/Expntl/EXPNTL_thumbnail.jpg
@@ -19,6 +24,7 @@ videos:
       publicationDate: 2026-03-05T09:43:00.000-07:00
     pagePath: /case-study/expntl-athletics
   - title: SNOOZE
+    categories: [hospitality]
     pagePath: /case-study/snooze
     videoInfo:
       video: http://localhost.
@@ -36,6 +42,7 @@ videos:
       video: https://content.wildgracevideo.com/videos/Website-Portfolio/GraniteGear/GGSpecV2/GGSpecV2.mpd
       publicationDate: 2024-10-28T18:47:00.000Z
     title: GRANITE GEAR
+    categories: [outdoor]
   - videoInfo:
       publicationDate: 2024-04-11T15:08:00.000Z
       seoDescription: Explore our dynamic video portfolio, customized for Colorado's
@@ -44,7 +51,9 @@ videos:
       video: https://content.wildgracevideo.com/videos/Website-Portfolio/SurfHotel/TheSurfHotelWebsiteVideoV2/TheSurfHotelWebsiteVideoV2.mpd
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/SurfHotel/surfthumbnail.webp
     title: SURF HOTEL
+    categories: [outdoor, hospitality]
   - title: HOTEL TEATRO
+    categories: [hospitality]
     videoInfo:
       video: http://localhost.
       publicationDate: 2026-01-12T17:32:00.000-07:00
@@ -62,7 +71,9 @@ videos:
         outdoor product brands, highlighting Kama Surface.
       seoTitle: "Kama Surface: Outdoor Product Brand in Colorado | Video Portfolio"
     title: KĀMA SURFACE
+    categories: [outdoor]
   - title: VANESSENTIAL
+    categories: [outdoor]
     videoInfo:
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/VanEssential/VanEssential_thumbnail.png
       seoTitle: "VanEssential: Outdoor Product Brand in Colorado | Video Portfolio"
@@ -72,6 +83,7 @@ videos:
       video: http://localhost
     pagePath: /case-studies/van-essential
   - title: WHITEDUCK OUTDOORS
+    categories: [outdoor]
     videoInfo:
       video: http://localhost.
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/WhiteDuck/WHITEDUCK_Thumbnail.png
@@ -89,7 +101,9 @@ videos:
       seoDescription: Explore our dynamic video portfolio, customized for Denver's
         boutique hotels, highlighting The Curtis Hotel.
     title: THE CURTIS HOTEL
+    categories: [hospitality]
   - title: GENESSEE NUTRITION
+    categories: [fitness]
     videoInfo:
       video: https://content.wildgracevideo.com/videos/Website-Portfolio/GeneseeNutrition/GeneseeFlagshipWebsiteVideo/GeneseeFlagshipWebsiteVideo.mpd
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/GeneseeNutrition/Geneseethumbnail.webp
@@ -99,6 +113,7 @@ videos:
         outdoor brands, highlighting Genesee Nutrition's protein bars.
       publicationDate: 2024-04-11T15:04:00.000Z
   - title: ADVENTURE TRAVEL TRADE ASSOCIATION
+    categories: [outdoor, hospitality]
     videoInfo:
       video: https://content.wildgracevideo.com/videos/Website-Portfolio/ATTA/ATTA_Elevate_Denver_Promo_V2/ATTA_Elevate_Denver_Promo_V2.mpd
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/ATTA/ATTA_Thumbnail.png
