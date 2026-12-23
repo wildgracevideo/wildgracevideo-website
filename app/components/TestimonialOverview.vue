@@ -23,7 +23,9 @@
 </template>
 
 <script lang="ts" setup>
+    import type { CmsAboutTestimonial } from '~~/shared/types/cms';
+
     defineProps<{
-        testimonial: CmsServicesTestimonial | CmsAboutTestimonial;
+        testimonial: CmsAboutTestimonial;
     }>();
 </script>

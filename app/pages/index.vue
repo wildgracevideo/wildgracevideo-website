@@ -98,14 +98,14 @@
         class="bg-website-primary text-website-off-white relative mb-12 py-12 lg:mb-24 lg:py-24"
     >
         <Markdown
-            :markdown-string="`## ${adventureContentTitle}`"
+            :markdown-string="`## ${servicesIntro.title}`"
             component-class="px-4 heading-font no-default-format text-3xl tracking-wider heading-font text-center lg:hidden block mb-8"
         />
         <div class="flex flex-col justify-center lg:flex-row lg:justify-normal">
             <FileOrVideo
                 parent-class="pointer-events-none lg:mx-16 mx-auto shrink-0 lg:w-1/3 w-2/3 lg:mb-0 mb-16 aspect-photo-long"
                 class="h-full w-full object-cover object-center"
-                :file="adventureContentFileInfo"
+                :file="servicesIntro.fileInfo"
                 sizes="xs:67vw 412:67vw sm:67vw md:67vw lg:33vw xl:33vw 2xl:33vw 2560:33vw"
                 is-lazy
                 :with-sound-control="false"
@@ -113,7 +113,7 @@
             <FileOrVideo
                 parent-class="pointer-events-none h-36 w-36 aspect-square top-16 lg:static absolute left-[80%] lg:-translate-y-[30%] translate-y-[30%] -ml-32 mr-16 translate-x-0 lg:-translate-x-1/2"
                 class="mx-16 h-full w-full object-cover object-center"
-                :file="adventureContentAccentFile"
+                :file="servicesIntro.accentFile"
                 decorative
                 sizes="138px"
                 is-lazy
@@ -126,15 +126,15 @@
                 class="flex shrink flex-col items-center justify-center gap-16"
             >
                 <Markdown
-                    :markdown-string="`## ${adventureContentTitle}`"
+                    :markdown-string="`## ${servicesIntro.title}`"
                     component-class="lg:text-5xl lg:px-16 px-4 heading-font no-default-format text-3xl tracking-wider heading-font lg:text-left text-center lg:block hidden"
                 />
                 <Markdown
-                    :markdown-string="adventureContentDescription"
+                    :markdown-string="servicesIntro.description"
                     component-class="px-16"
                 />
                 <DefaultButton
-                    :title="adventureContentCallToAction"
+                    :title="servicesIntro.callToAction"
                     to="/services"
                     class="mx-auto"
                     :light="true"
@@ -194,8 +194,8 @@
             />
         </div>
         <FileOrVideo
-            parent-class="pointer-events-none relative z-0 cursor-default"
-            class="aspect-photo mx-auto mb-16 object-cover object-bottom md:mx-0"
+            parent-class="pointer-events-none shrink-0"
+            class="mx-auto mb-16 h-auto w-16 object-contain md:mx-0"
             :file="freebie.file"
             :width="64"
             :height="70"
@@ -261,13 +261,7 @@
         CmsHomeTrustedBrandLogosItem,
     } from '~~/shared/types/cms';
 
-    const { data } = await useAsyncData('home', () => {
-        return queryCollection('content')
-            .where('stem', '=', 'home/home')
-            .first();
-    });
-
-    const homeData = data!.value!.meta as unknown as CmsHome;
+    const homeData = await useCmsPage<CmsHome>('home/home');
     const title = homeData.title;
     const pageTagline = homeData.pageTagline;
     const description = homeData.description;
@@ -294,15 +288,7 @@
     const videoHighlight = homeData.videoHighlight;
     const videoHighlightVideos = videoHighlight.videos;
 
-    const adventureContentTitle = homeData.adventureContentPartnership.title;
-    const adventureContentDescription =
-        homeData.adventureContentPartnership.description;
-    const adventureContentCallToAction =
-        homeData.adventureContentPartnership.callToAction;
-    const adventureContentFileInfo =
-        homeData.adventureContentPartnership.fileInfo;
-    const adventureContentAccentFile =
-        homeData.adventureContentPartnership.accentFile;
+    const servicesIntro = homeData.servicesIntro;
 
     const howTo = homeData.howTo;
 

@@ -1,389 +1,346 @@
 <template>
-    <OgMeta :title="title" :description="description" />
-    <div class="relative mb-16">
-        <div
-            class="bg-website-secondary/30 absolute inset-0 -top-[36px] z-10 h-[60dvh]"
-        ></div>
-        <h1
-            class="text-website-off-white absolute top-[30dvh] left-0 z-20 mx-auto w-full translate-x-0 -translate-y-full lg:top-24 lg:left-1/2 lg:w-4/5 lg:-translate-x-1/2 lg:translate-y-0"
+    <OgMeta
+        :title="page.title"
+        :description="page.description"
+        :icon="hero.image"
+    />
+    <div class="services-page text-website-tertiary -mt-8">
+        <section class="hero backdrop flex items-center">
+            <ResponsiveImage
+                :src="hero.image"
+                alt=""
+                class="object-[50%_62%]"
+                :sizes="backgroundSizes"
+                fetchpriority="high"
+            />
+            <div>
+                <h1>
+                    <span class="uppercase">{{ hero.heading }}</span>
+                    <em v-if="hero.accent" class="block">{{ hero.accent }}</em>
+                </h1>
+                <p class="max-w-[32em] text-pretty">{{ hero.description }}</p>
+                <NuxtLink class="project-button" :to="projectButton.path">
+                    {{ projectButton.label }} <ArrowUpRightIcon />
+                </NuxtLink>
+            </div>
+        </section>
+
+        <section
+            class="work grid items-baseline gap-y-8 md:grid-cols-[1fr_auto]"
         >
-            <div class="mx-auto flex w-fit flex-col px-4">
-                <span
-                    class="heading-font block w-fit pb-2 text-2xl tracking-widest lg:text-6xl"
-                    >A NEW CONTENT APPROACH FOR</span
+            <h2>
+                {{ services.heading }}
+                <em v-if="services.accent">{{ services.accent }}</em>
+            </h2>
+            <NuxtLink
+                :to="services.portfolioPath"
+                class="portfolio-link order-last mx-auto md:order-none md:mx-0"
+            >
+                {{ services.portfolioLabel }} <ArrowUpRightIcon />
+            </NuxtLink>
+            <div
+                class="col-span-full grid gap-x-[3.6vw] gap-y-12 md:grid-cols-2 lg:gap-y-[4.7vw]"
+            >
+                <NuxtLink
+                    v-for="item in services.items"
+                    :key="item.pagePath"
+                    :to="item.pagePath"
+                    :aria-label="item.linkLabel"
+                    class="group flex flex-col items-start"
                 >
-                <div class="flex shrink flex-row items-center">
-                    <div class="bg-website-off-white h-[1px] grow" />
-                    <span class="subheading-font ml-8 text-2xl lg:text-4xl"
-                        >ADVENTURE BRANDS</span
+                    <div
+                        class="mb-5 aspect-video w-full overflow-hidden md:mb-6 md:aspect-[1.92]"
                     >
-                </div>
-            </div>
-        </h1>
-        <FileOrVideo
-            parent-class="pointer-events-none relative z-0 cursor-default -top-[36px]"
-            class="h-[60dvh] w-full object-cover object-top brightness-50"
-            :file="headingFile"
-            priority
-            sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
-            :with-sound-control="false"
-        />
-    </div>
-    <article>
-        <Markdown
-            :markdown-string="`## ${servicesData.problemOverview.pageTagline}`"
-            component-class="no-default-format lg:mx-32 mx-12 -mt-16 mb-10 lg:mb-20 text-center text-3xl lg:text-6xl heading-font max-w-8xl strong:font-semibold tracking-widest leading-normal"
-        />
-        <div class="mb-24 flex flex-col lg:flex-row">
-            <FileOrVideo
-                parent-class="pointer-events-none relative z-0 cursor-default aspect-photo bg-website-secondary lg:mx-24 mx-auto flex-1 lg:mb-0 mb-12 lg:max-w-full sm:max-w-[60%]"
-                class="aspect-photo h-full translate-x-1/20 translate-y-1/20 object-cover object-center"
-                :file="problemFile"
-                :fallback-width="768"
-                sizes="xs:100vw 412:100vw sm:60vw md:60vw lg:40vw xl:40vw 2xl:40vw"
-                :with-sound-control="false"
-            />
-            <div class="hidden flex-col lg:flex">
-                <div class="bg-website-tertiary -mb-48 w-0.25 grow"></div>
-            </div>
-            <div class="mx-16 flex-1 lg:mx-24">
-                <Markdown
-                    :markdown-string="`### ${servicesData.problemOverview.problemOverview1}`"
-                    component-class="no-default-format text-left text-lg lg:text-3xl subheading-font strong:font-semibold -ml-8"
-                />
-                <ul class="mt-8 -ml-8 list-none">
-                    <li
-                        v-for="(item, i) in servicesData.problemOverview
-                            .problemItems1"
-                        :key="`${i}-problemItems1-list-item`"
-                        class="mb-8"
-                    >
-                        <div class="flex flex-row">
-                            <XCircleIcon
-                                class="text-website-primary mr-2 h-8 w-8 shrink-0"
-                            />
-                            <p>
-                                {{ item.description }}
-                            </p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="bg-website-secondary text-website-tertiary">
-            <div class="mx-8 max-w-[90%] lg:mx-24 lg:max-w-[50%]">
-                <Markdown
-                    :markdown-string="`### ${servicesData.problemOverview.problemOverview2}`"
-                    component-class="no-default-format text-left text-lg lg:text-3xl subheading-font strong:font-semibold pt-24"
-                />
-                <ul class="mt-8 list-none pb-16">
-                    <li
-                        v-for="(item, i) in servicesData.problemOverview
-                            .problemItems2"
-                        :key="`${i}-problemItems2-list-item`"
-                        class="pb-8"
-                    >
-                        <div class="flex flex-row">
-                            <XCircleIcon
-                                class="text-website-tertiary/80 mr-2 h-8 w-8 shrink-0"
-                            />
-                            <p>
-                                {{ item.description }}
-                            </p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </article>
-    <article>
-        <div class="mx-8">
-            <Markdown
-                :markdown-string="`## ${servicesData.solution.title}`"
-                component-class="no-default-format text-center text-3xl lg:text-5xl heading-font strong:font-semibold lg:pt-32 pt-16 tracking-widest leading-normal mx-auto"
-            />
-            <FileOrVideo
-                parent-class="pointer-events-none relative z-0 cursor-default mx-auto w-28 h-28 my-16"
-                class="h-full object-cover object-center"
-                :file="servicesData.solution.solutionOverviewFile"
-                :width="94"
-                :height="112"
-                decorative
-                sizes="112px"
-                :with-sound-control="false"
-            />
-            <Markdown
-                :markdown-string="`### ${servicesData.solution.description}`"
-                component-class="no-default-format text-center strong:font-semibold mx-auto max-w-4xl pb-32 mx-auto"
-            />
-        </div>
-        <div class="bg-website-tertiary text-website-off-white relative pb-16">
-            <FileOrVideo
-                parent-class="pointer-events-none z-0 cursor-default md:w-1/3 w-1/2 aspect-square absolute ml-auto z-0 opacity-10 lg:top-1/2 top-16 lg:-translate-y-1/2 left-full -translate-x-full"
-                class="h-full object-cover object-center"
-                :file="servicesData.solution.actionFile"
-                :width="512"
-                :height="512"
-                decorative
-                sizes="xs:50vw 412:50vw sm:50vw md:33vw lg:33vw xl:33vw 2xl:33vw"
-                :with-sound-control="false"
-            />
-            <MarkdownHeaderWithLine
-                :header-markdown="`### ${servicesData.solution.action}`"
-                class="pt-12 pb-32 pl-12"
-            />
-            <Markdown
-                :markdown-string="`${servicesData.solution.actionOverview}`"
-                component-class="text-center strong:font-semibold lg:w-7/12 w-11/12 lg:mr-72 lg:ml-24 mr-8 ml-4 lg:text-left text-center pb-16 z-10"
-            />
-            <DefaultButton
-                :title="servicesData.solution.actionCta"
-                class="mx-auto"
-                to="/get-started"
-                :light="true"
-            />
-        </div>
-        <div>
-            <Markdown
-                :markdown-string="`### ${servicesData.solution.nextStepsHeading}`"
-                component-class="no-default-format text-center strong:font-semibold lg:mx-auto mx-4 lg:pt-32 pt-16 subheading-font lg:text-3xl text-xl"
-            />
-            <ul class="mx-auto w-3/4 list-none py-12 lg:w-1/2 lg:py-24">
-                <li
-                    v-for="(item, i) in servicesData.solution.nextSteps"
-                    :key="`${i}-next-steps-list-item`"
-                    class="mb-4"
-                >
-                    <div class="flex flex-row items-center">
-                        <XCircleIcon
-                            class="text-website-primary mr-2 h-8 w-8 shrink-0"
+                        <ResponsiveImage
+                            :src="item.image"
+                            :alt="item.alt"
+                            sizes="xs:88vw sm:88vw md:42vw lg:42vw xl:42vw 2xl:660px"
+                            :fallback-width="832"
+                            loading="lazy"
+                            class="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                         />
-                        <p>
-                            {{ item.title }}
-                        </p>
                     </div>
-                </li>
-            </ul>
-            <Markdown
-                :markdown-string="`#### ${servicesData.solution.nextStepsSubheading}`"
-                component-class="no-default-format text-center strong:font-semibold mx-auto pb-16 subheading-font lg:text-3xl text-xl max-w-4xl"
-            />
-        </div>
-    </article>
-    <ServicesAdventureContentPartnership
-        :config="servicesData.adventureContentPartnership"
-    />
-    <section>
-        <TestimonialOverview
-            :testimonial="servicesData.testimonial"
-            class="!bg-website-off-white !text-website-tertiary"
-        />
-    </section>
-    <article
-        class="responsive-background text-website-off-white bg-black/40 bg-cover bg-fixed bg-center bg-no-repeat px-12 py-16 pb-36 bg-blend-color lg:py-36 lg:pb-72"
-        :style="responsiveBackground(servicesData.ready.backgroundImage.file)"
-    >
-        <Markdown
-            :markdown-string="`## ${servicesData.ready.title}`"
-            component-class="no-default-format mx-4 text-center lg:text-5xl text-3xl heading-font"
-        />
-        <Markdown
-            :markdown-string="`${servicesData.ready.content}`"
-            component-class="mx-auto text-center lg:py-12 py-8 w-fit lg:text-3xl text-xl subheading-font"
-        />
-        <DefaultButton
-            :title="servicesData.ready.callToAction"
-            class="mx-auto"
-            to="/get-started"
-            :light="false"
-        />
-    </article>
-    <article class="bg-website-tertiary text-website-off-white lg:pb-16">
-        <MarkdownHeaderWithLine
-            :header-markdown="servicesData.results.title"
-            class="pt-12 pb-8 pl-4 lg:pl-12"
-        />
-        <div
-            class="flex flex-col-reverse pb-8 text-center lg:flex-row lg:pb-12 lg:text-left"
-        >
-            <div class="mr-4 ml-4 lg:mr-0 lg:ml-20">
-                <Markdown
-                    :markdown-string="servicesData.results.description"
-                    component-class="tall-p-margin"
-                />
-                <DefaultButton
-                    :title="servicesData.results.callToAction"
-                    class="mx-auto mb-0 lg:mx-0 lg:mb-8"
-                    to="/get-started"
-                    :light="false"
-                />
+                    <h3>{{ item.title }}</h3>
+                    <p class="mt-3 mb-4 max-w-[56ch] text-pretty">
+                        {{ item.description }}
+                    </p>
+                    <span class="case-link mt-auto group-hover:border-current"
+                        >{{ item.linkLabel }} <ArrowUpRightIcon
+                    /></span>
+                </NuxtLink>
             </div>
-            <FileOrVideo
-                parent-class="pointer-events-none relative z-0 cursor-default lg:w-2/3 w-4/5 aspect-video lg:mx-12 mx-auto lg:mb-0 mb-8"
-                class="aspect-video w-full object-cover object-center"
-                :file="servicesData.results.file"
-                sizes="xs:80vw 412:80vw sm:80vw md:80vw lg:67vw xl:67vw 2xl:67vw"
-                :with-sound-control="false"
-            />
-        </div>
-    </article>
-    <section class="bg-website-primary text-website-off-white pb-6 lg:pb-12">
-        <Markdown
-            :markdown-string="`## ${servicesData.howItWorks.title}`"
-            component-class="text-center mx-auto no-default-format heading-font lg:py-16 py-8 lg:text-6xl text-3xl"
-        />
-        <div class="bg-website-accent mb-8 h-0.25 w-full lg:mb-16" />
-        <div
-            v-for="(item, index) in servicesData.howItWorks.items"
-            :key="`how-it-works-item-${index}`"
-            class="mb-6 flex flex-col items-center gap-8 px-8 lg:mb-12 lg:flex-row lg:gap-16 lg:px-16"
-        >
-            <FileOrVideo
-                :parent-class="`pointer-events-none z-0 cursor-default aspect-photo w-24 lg:block hidden ${
-                    index % 2 === 0 ? 'order-3' : 'order-1'
-                }`"
-                class="h-full w-full object-contain object-center"
-                :file="item.accentFile"
-                decorative
-                sizes="96px"
-                :with-sound-control="false"
-            />
-            <Markdown
-                :markdown-string="`${item.description}`"
-                component-class="text-center order-2 inline-links"
-            />
-            <FileOrVideo
-                :parent-class="`pointer-events-none z-0 cursor-default aspect-video lg:w-5/12 w-4/5 shrink-0 order-3 ${
-                    index % 2 === 0 ? 'lg:order-1' : 'lg:order-3'
-                }`"
-                class="h-full object-cover object-center"
-                :file="item.file"
-                sizes="xs:68vw 412:68vw sm:72vw md:74vw lg:38vw xl:38vw 2xl:38vw"
-                :with-sound-control="false"
-            />
-        </div>
-    </section>
-    <article class="bg-website-off-white text-website-tertiary pt-8 lg:pt-16">
-        <div
-            class="flex w-full flex-col justify-between gap-8 py-16 py-32 lg:flex-row lg:gap-0"
-        >
-            <div class="grow-1">
-                <Markdown
-                    :markdown-string="`### ${servicesData.urgency.title}`"
-                    component-class="no-default-format mx-auto text-center lg:text-4xl text-2xl subheading-font"
-                />
-                <Markdown
-                    :markdown-string="`${servicesData.urgency.startingAt}`"
-                    component-class="mx-auto text-center accent-font lg:text-2xl text-xl"
-                />
-            </div>
-            <div class="-mt-64 -mb-64 hidden grow-1 self-stretch lg:block">
-                <div class="border-website-accent h-full border-r"></div>
-            </div>
-            <div class="ml-4 flex grow-1 flex-row text-left text-lg text-xl">
-                <Markdown
-                    :markdown-string="`${servicesData.urgency.limitingFactor}`"
-                    component-class="mx-auto text-center"
-                />
-            </div>
-        </div>
-        <div
-            class="responsive-background text-website-off-white bg-black/40 bg-cover bg-fixed bg-center bg-no-repeat py-20 bg-blend-color"
-            :style="
-                responsiveBackground(servicesData.urgency.backgroundImage.file)
-            "
+        </section>
+
+        <section
+            class="process bg-website-tertiary grid items-center gap-12 lg:grid-cols-[0.82fr_1fr] lg:gap-[9%]"
         >
             <div
-                class="bg-website-tertiary/60 mx-auto w-3/4 px-12 py-8 lg:px-32 lg:py-20"
+                class="relative aspect-[1.08] w-[93%] sm:aspect-[1.55] lg:aspect-[4/5] lg:w-full"
             >
-                <Markdown
-                    :markdown-string="`### ${servicesData.urgency.subtitle}`"
-                    component-class="no-default-format mx-auto text-center lg:text-4xl text-2xl subheading-font lg:mb-20 mb-8"
+                <ResponsiveImage
+                    :src="process.image"
+                    :alt="process.alt"
+                    sizes="xs:82vw sm:82vw md:82vw lg:36vw xl:36vw 2xl:560px"
+                    loading="lazy"
+                    class="absolute inset-0 size-full object-cover object-[50%_47%]"
                 />
-                <div
-                    v-for="(item, index) in servicesData.urgency
-                        .descriptionItems"
-                    :key="`urgency-item-${index}`"
+                <ResponsiveImage
+                    :src="process.stamp"
+                    alt=""
+                    sizes="xs:20vw sm:20vw md:20vw lg:10vw xl:10vw 2xl:150px"
+                    loading="lazy"
+                    class="bg-website-background absolute -right-[7%] bottom-[7.5%] aspect-square w-[26%] -rotate-10 rounded-full object-contain p-[1%] lg:-right-[11%]"
+                />
+            </div>
+            <div>
+                <h2 class="mb-5">
+                    {{ process.heading }}
+                    <em v-if="process.accent">{{ process.accent }}</em>
+                </h2>
+                <p>{{ process.description }}</p>
+                <ol
+                    class="divide-website-off-white/30 border-website-off-white/30 mt-8 divide-y border-t"
                 >
-                    <Markdown
-                        :markdown-string="`${item.title}`"
-                        component-class="no-default-format mx-auto text-center accent-font lg:text-4xl text-2xl"
-                    />
-                    <Markdown
-                        :markdown-string="`${item.description}`"
-                        component-class="no-default-format mx-auto text-center lg:mb-20 mb-8"
-                    />
-                </div>
-                <Markdown
-                    :markdown-string="`${servicesData.urgency.footer}`"
-                    component-class="no-default-format mx-auto text-center lg:text-4xl text-2xl subheading-font"
-                />
+                    <li
+                        v-for="(step, index) in process.steps"
+                        :key="step.title"
+                        class="grid grid-cols-[2.5em_1fr] py-5 last:pb-0 lg:grid-cols-[3em_1fr]"
+                    >
+                        <span aria-hidden="true" class="step-number">{{
+                            String(index + 1).padStart(2, '0')
+                        }}</span>
+                        <div>
+                            <h3 class="mb-2">{{ step.title }}</h3>
+                            <p>{{ step.description }}</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
-            <DefaultButton
-                :title="servicesData.urgency.callToAction"
-                class="mx-auto mt-8 lg:mt-16"
-                to="/get-started"
-                :light="false"
-            />
-        </div>
-    </article>
-    <CaseStudies
-        :case-studies="servicesData.caseStudies"
-        class="bg-website-tertiary text-website-off-white p-16"
-        :light-button="true"
-    />
-    <section
-        class="bg-website-secondary text-website-off-white flex flex-col items-center gap-8 px-8 py-16 lg:flex-row lg:gap-24 lg:px-20 lg:py-32"
-    >
-        <div>
-            <Markdown
-                :markdown-string="`## ${servicesData.notReady.title}`"
-                component-class="no-default-format mx-auto lg:text-left text-center lg:text-5xl text-3xl heading-font mb-8"
-            />
-            <Markdown
-                :markdown-string="`${servicesData.notReady.subtitle}`"
-                component-class="no-default-format mx-auto lg:text-left text-center lg:text-3xl text-xl accent-font mb-8"
-            />
-        </div>
-        <div class="w-10/12 lg:w-7/12">
-            <div
-                v-for="(p, index) in servicesData.notReady.packages"
-                :key="`not-ready-package-${index}`"
-                class="border-website-accent rounded-6xl mb-8 w-full border p-8"
+        </section>
+
+        <figure class="text-center">
+            <svg
+                viewBox="0 0 36 30"
+                class="fill-website-primary mx-auto mb-6 w-8"
+                aria-hidden="true"
             >
-                <Markdown
-                    :markdown-string="`### ${p.title}`"
-                    component-class="no-default-format mx-auto text-center lg:text-3xl text-xl subheading-font mb-8"
+                <path
+                    d="M14 1C5 6 1 13 1 20a7 7 0 1 0 8-7c1-4 3-7 7-10zM33 1C24 6 20 13 20 20a7 7 0 1 0 8-7c1-4 3-7 7-10z"
                 />
-                <Markdown
-                    :markdown-string="`${p.content}`"
-                    component-class="mx-4 text-center"
-                />
-                <DefaultButton
-                    :title="p.callToAction"
-                    class="mx-auto mt-4 h-auto min-h-8 py-1"
-                    to="/get-started"
-                    :light="false"
-                />
-            </div>
-        </div>
-    </section>
+            </svg>
+            <blockquote class="mx-auto max-w-[23em] text-balance">
+                {{ testimonial.comment }}
+            </blockquote>
+            <figcaption
+                class="mt-7 text-[0.68rem] font-semibold tracking-[0.15em] uppercase"
+            >
+                {{ testimonial.author }} <span class="mx-2 opacity-60">/</span>
+                {{ testimonial.company }}
+            </figcaption>
+        </figure>
+
+        <section class="closing backdrop text-center text-balance">
+            <ResponsiveImage
+                :src="closing.image"
+                alt=""
+                :sizes="backgroundSizes"
+                loading="lazy"
+                class="object-[50%_58%]"
+            />
+            <h2>
+                {{ closing.heading }}
+                <em v-if="closing.accent" class="max-md:block">{{
+                    closing.accent
+                }}</em>
+            </h2>
+            <p class="mx-auto mt-6 max-w-[36em]">{{ closing.description }}</p>
+            <NuxtLink class="project-button mx-auto" :to="projectButton.path">
+                {{ projectButton.label }} <ArrowUpRightIcon />
+            </NuxtLink>
+        </section>
+    </div>
 </template>
 
 <script setup lang="ts">
-    import { XCircleIcon } from '@heroicons/vue/24/outline';
+    import { ArrowUpRightIcon } from '@heroicons/vue/24/outline';
     import type { CmsServices } from '~~/shared/types/cms';
 
-    const { data } = await useAsyncData('services', () => {
-        return queryCollection('content')
-            .where('stem', '=', 'services/services')
-            .first();
-    });
+    definePageMeta({ layout: 'no-contact' });
 
-    const servicesData = data!.value!.meta as unknown as CmsServices;
-    const title = servicesData.title;
-    const description = servicesData.description;
-
-    const headingFile = servicesData.headingFile;
-    const problemFile = servicesData.problemOverview.problemFile;
+    const backgroundSizes =
+        'xs:100vw 412:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw 1920:100vw';
+    const page = await useCmsPage<CmsServices>('services/services');
+    const { hero, projectButton, services, process, testimonial, closing } =
+        page;
 </script>
+
+<style scoped>
+    .services-page {
+        --paper: rgb(var(--color-website-background));
+        --moss: #62613b;
+        line-height: 1.68;
+        overflow-wrap: anywhere;
+    }
+    section,
+    figure {
+        padding: clamp(4rem, 7.4vw, 7.75rem) max(6.4vw, (100vw - 1350px) / 2);
+    }
+    h1,
+    h2,
+    h3 {
+        font:
+            200 clamp(2.5rem, 5.2vw, 5.3rem) / 1.08 'Stylish Aesthetic',
+            serif;
+        letter-spacing: -0.018em;
+    }
+    em,
+    blockquote,
+    .step-number {
+        font:
+            italic 430 1.12em/0.98 'Cormorant Garamond',
+            serif;
+        letter-spacing: -0.026em;
+    }
+    .backdrop {
+        position: relative;
+        isolation: isolate;
+        background: rgb(var(--color-website-tertiary));
+        color: var(--paper);
+        font-size: clamp(0.94rem, 1.15vw, 1.125rem);
+    }
+    .backdrop > img,
+    .backdrop::before {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .backdrop::before {
+        content: '';
+        z-index: -1;
+        background: linear-gradient(
+                90deg,
+                #101409bd,
+                #15180d82 34%,
+                #0d0f0414 76%
+            ),
+            linear-gradient(0deg, #1213087d, transparent 40%);
+    }
+    .hero {
+        min-height: clamp(520px, min(70svh, 49vw), 755px);
+        padding-block: clamp(62px, 6vw, 105px);
+    }
+    h1 {
+        font-size: clamp(3.8rem, 6.65vw, 6.625rem);
+        line-height: 1;
+        letter-spacing: 0.006em;
+        margin-bottom: 1.7rem;
+    }
+    .project-button,
+    .portfolio-link,
+    .case-link {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        gap: 0.8rem;
+        font:
+            600 0.72rem/1.5 Montserrat,
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.105em;
+    }
+    a svg {
+        width: 1.1rem;
+        flex-shrink: 0;
+    }
+    .project-button {
+        margin-top: 2rem;
+        padding: 1rem 1.5rem;
+        gap: 1.4rem;
+        border-radius: 9px;
+        background: var(--paper);
+        color: rgb(var(--color-website-tertiary));
+    }
+    .project-button:hover {
+        background: rgb(var(--color-website-accent));
+    }
+    .work {
+        padding-top: clamp(3.25rem, 5.7vw, 6rem);
+    }
+    .work em,
+    .portfolio-link,
+    .case-link,
+    figcaption {
+        color: var(--moss);
+    }
+    .portfolio-link,
+    .case-link {
+        padding-bottom: 0.25rem;
+        border-bottom: 1px solid currentColor;
+    }
+    .case-link {
+        font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+        font-weight: 550;
+        text-transform: none;
+        letter-spacing: normal;
+        gap: 0.5rem;
+        border-color: #76744a80;
+    }
+    .work h3 {
+        font-size: clamp(1.95rem, 3vw, 3.125rem);
+    }
+    .work p,
+    .process p {
+        font-size: clamp(0.93rem, 1.06vw, 1.0625rem);
+    }
+    .process {
+        color: var(--paper);
+    }
+    .process h2 {
+        font-size: clamp(2.6rem, 4.65vw, 4.875rem);
+    }
+    .process h3 {
+        font-size: clamp(1.625rem, 2vw, 2.125rem);
+    }
+    .process p {
+        color: #e5e0cd;
+        text-wrap: pretty;
+    }
+    .step-number {
+        color: rgb(var(--color-website-off-white));
+        font-size: 1.55rem;
+    }
+    blockquote {
+        font-size: clamp(1.7rem, 3.1vw, 3.0625rem);
+        line-height: 1.18;
+    }
+    .closing {
+        padding-block: clamp(86px, 9.25vw, 175px);
+    }
+    .closing::before {
+        background: linear-gradient(#19190f69, #1516089e);
+    }
+    @media (width < 48rem) {
+        .hero {
+            min-height: clamp(416px, 58svh, 530px);
+            padding-block: 55px;
+        }
+        .hero::before {
+            background: linear-gradient(90deg, #121709b8, #1c1d1473);
+        }
+        .hero > img {
+            object-position: 58% 50%;
+        }
+        h1 {
+            font-size: 10.95vw;
+            margin-bottom: 1.4rem;
+        }
+        .project-button {
+            padding: 0.9rem 1.1rem;
+            font-size: 0.66rem;
+            gap: 0.9rem;
+        }
+    }
+</style>

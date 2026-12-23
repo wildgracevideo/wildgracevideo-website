@@ -11,7 +11,7 @@ reelVideo:
 path: home
 sitemap:
   include: true
-  lastmod: 2026-12-13
+  lastmod: 2026-12-23
   loc: /
   changefreq: monthly
 title: Denver Video Production Company | Wild Grace Productions
@@ -250,16 +250,12 @@ faq:
 
         In our initial Discovery Call, I'll ask you specific questions about your business and goals. From there, I can recommend the right video types and strategy to help you achieve those goals
       question: How do I know what kind of video I need?
-    - question: Do you offer packages or custom pricing?
+    - question: Can you tailor a project to my business?
       answer: >-
-        Yes, both. I offer [quarterly content
-        packages](https://www.wildgracevideo.com/services/) for brands that want
-        to put out ongoing social content, seasonal campaigns, or regular
-        product launches. I offer custom proposals for one-off projects like
-        brand films, commercials, or larger campaigns.
-
-
-        If you’re not sure which is right, I’ll help you choose the most effective option for your budget and goals.
+        Yes. We’ll talk through your audience, where you plan to share the
+        finished work and what you want it to accomplish. I’ll put together a
+        proposal for your project. You can [explore my services](/services/)
+        to see examples.
     - question: How much does professional video typically cost?
       answer: >-
         Professional video production pricing varies based on deliverables,
@@ -306,28 +302,26 @@ aboutMeDescription: >-
 
 
   I feel beyond fortunate that I have been able to combine my love for creativity and video into my own business and I’m excited to share that same energy and excitement with you.
-adventureContentPartnership:
+servicesIntro:
   accentFile:
     publicationDate: 2025-04-01T20:55:00.000Z
     file: https://content.wildgracevideo.com/images/Website-Main/Logos/WGP_Logos-21.png
     seoTitle: Wild Grace stamp
-    seoDescription: A circular Wild Grace monogram marks the Adventure Content Partnership for outdoor and travel brands.
+    seoDescription: A circular Wild Grace monogram.
   fileInfo:
     publicationDate: 2025-04-01T20:55:00.000Z
     file: https://content.wildgracevideo.com/images/HomePage/WildGraceVideo_3.jpg
     seoTitle: Filming outdoors
     seoDescription: Carly filming with a camera stabilizer beside the water.
-  title: THE ADVENTURE CONTENT PARTNERSHIP
+  title: WHAT CAN WE CREATE TOGETHER?
   description: >-
-    After collaborating with a variety of brands and recognizing the demand for
-    higher-quality content in the outdoor and adventure industry, I developed a
-    solution to help brands like yours stay ahead.
+    Maybe you want guests to picture a morning at your hotel, or customers to see
+    how your gear holds up on the trail. I’ll help you decide what to film and
+    where to share it.
 
 
-
-
-    A video package that will help you boost engagement during the “off-season,” build brand awareness effortlessly, and drive direct sales through your website.
-  callToAction: How it works
+    Take a look at the brand films, product videos and social campaigns I’ve created for other businesses.
+  callToAction: View services
 videoTitle: Video reel showcasing the work of Wild Grace Productions.
 videoHighlightTitle: MAINTAIN CONSISTENT BRANDING **AT SCALE.**
 ---

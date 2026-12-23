@@ -42,11 +42,11 @@
 </template>
 
 <script setup lang="ts">
+    import type { CmsHomeCaseStudiesItem } from '~~/shared/types/cms';
+
     withDefaults(
         defineProps<{
-            caseStudies:
-                | CmsHomeCaseStudiesItem[]
-                | CmsServicesCaseStudiesItem[];
+            caseStudies: CmsHomeCaseStudiesItem[];
             lightButton?: boolean | null;
         }>(),
         {

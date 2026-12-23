@@ -51,24 +51,19 @@ export interface CmsHome {
   trustedBrandLogos: CmsHomeTrustedBrandLogosItem[];
   howTo: CmsHomeHowTo;
   faq: CmsHomeFaq;
-  adventureContentPartnership: CmsHomeAdventureContentPartnership;
+  servicesIntro: CmsHomeServicesIntro;
 }
 
 export interface CmsServices {
   sitemap: Sitemap;
   title: string;
   description: string;
-  headingFile: FileInfo;
-  problemOverview: CmsServicesProblemOverview;
-  solution: CmsServicesSolution;
-  adventureContentPartnership: CmsServicesAdventureContentPartnership;
-  howItWorks: CmsServicesHowItWorks;
-  results: CmsServicesResults;
+  hero: CmsServicesHero;
+  projectButton: CmsServicesProjectButton;
+  services: CmsServicesServices;
+  process: CmsServicesProcess;
   testimonial: CmsServicesTestimonial;
-  ready: CmsServicesReady;
-  urgency: CmsServicesUrgency;
-  caseStudies: CmsServicesCaseStudiesItem[];
-  notReady: CmsServicesNotReady;
+  closing: CmsServicesClosing;
 }
 
 export interface CmsServiceLandingPage {
@@ -300,138 +295,61 @@ export interface CmsServiceLandingPageTestimonials {
   clientTestimonials: CmsServiceLandingPageTestimonialsClientTestimonialsItem[];
 }
 
-export interface CmsServicesProblemOverviewProblemItems1Item {
+export interface CmsServicesHero {
+  heading: string;
+  accent?: string;
   description: string;
+  image: string;
 }
 
-export interface CmsServicesProblemOverviewProblemItems2Item {
-  description: string;
+export interface CmsServicesProjectButton {
+  label: string;
+  path: string;
 }
 
-export interface CmsServicesProblemOverview {
-  pageTagline: string;
-  problemFile: FileInfo;
-  problemOverview1: string;
-  problemItems1: CmsServicesProblemOverviewProblemItems1Item[];
-  problemOverview2: string;
-  problemItems2: CmsServicesProblemOverviewProblemItems2Item[];
-}
-
-export interface CmsServicesSolutionNextStepsItem {
-  title: string;
-}
-
-export interface CmsServicesSolution {
-  title: string;
-  solutionOverviewFile: FileInfo;
-  description: string;
-  action: string;
-  actionOverview: string;
-  actionCta: string;
-  actionFile: FileInfo;
-  nextStepsHeading: string;
-  nextSteps: CmsServicesSolutionNextStepsItem[];
-  nextStepsSubheading: string;
-}
-
-export interface CmsServicesAdventureContentPartnershipStepsItemItemsItem {
-  title: string;
-}
-
-export interface CmsServicesAdventureContentPartnershipStepsItem {
-  title: string;
-  value: string;
-  items: CmsServicesAdventureContentPartnershipStepsItemItemsItem[];
-  description: string;
-}
-
-export interface CmsServicesAdventureContentPartnershipDetails {
-  whatYouGetTitle: string;
-  whatYouGetDescription: string;
-  whatYouPayTitle: string;
-  whatYouPayDescription: string;
-  footer: string;
-  callToAction: string;
-}
-
-export interface CmsServicesAdventureContentPartnership {
-  overview: string;
-  overviewFile: FileInfo;
-  title: string;
-  titleBackgroundImage: FileInfo;
-  description: string;
-  actionCta: string;
-  stepsTitle: string;
-  stepsBackgroundImage: FileInfo;
-  stepsAccentImage: FileInfo;
-  steps: CmsServicesAdventureContentPartnershipStepsItem[];
-  details: CmsServicesAdventureContentPartnershipDetails;
-}
-
-export interface CmsServicesHowItWorksItemsItem {
-  description: string;
-  file: FileInfo;
-  accentFile: FileInfo;
-}
-
-export interface CmsServicesHowItWorks {
-  title: string;
-  items: CmsServicesHowItWorksItemsItem[];
-}
-
-export interface CmsServicesResults {
+export interface CmsServicesServicesItemsItem {
   title: string;
   description: string;
-  callToAction: string;
-  file: FileInfo;
+  image: string;
+  alt: string;
+  linkLabel: string;
+  pagePath: string;
+}
+
+export interface CmsServicesServices {
+  heading: string;
+  accent?: string;
+  portfolioLabel: string;
+  portfolioPath: string;
+  items: CmsServicesServicesItemsItem[];
+}
+
+export interface CmsServicesProcessStepsItem {
+  title: string;
+  description: string;
+}
+
+export interface CmsServicesProcess {
+  heading: string;
+  accent?: string;
+  description: string;
+  image: string;
+  alt: string;
+  stamp: string;
+  steps: CmsServicesProcessStepsItem[];
 }
 
 export interface CmsServicesTestimonial {
-  author: string;
   comment: string;
-  file: FileInfo;
+  author: string;
+  company: string;
 }
 
-export interface CmsServicesReady {
-  backgroundImage: FileInfo;
-  title: string;
-  content: string;
-  callToAction: string;
-}
-
-export interface CmsServicesUrgencyDescriptionItemsItem {
-  title: string;
+export interface CmsServicesClosing {
+  heading: string;
+  accent?: string;
   description: string;
-}
-
-export interface CmsServicesUrgency {
-  title: string;
-  startingAt: string;
-  limitingFactor: string;
-  subtitle: string;
-  descriptionItems: CmsServicesUrgencyDescriptionItemsItem[];
-  footer: string;
-  callToAction: string;
-  backgroundImage: FileInfo;
-}
-
-export interface CmsServicesCaseStudiesItem {
-  title: string;
-  description: string;
-  file: FileInfo;
-  pagePath?: string;
-}
-
-export interface CmsServicesNotReadyPackagesItem {
-  title: string;
-  content: string;
-  callToAction: string;
-}
-
-export interface CmsServicesNotReady {
-  title: string;
-  subtitle: string;
-  packages: CmsServicesNotReadyPackagesItem[];
+  image: string;
 }
 
 export interface CmsHomeReelVideo {
@@ -526,7 +444,7 @@ export interface CmsHomeFaq {
   questions: CmsHomeFaqQuestionsItem[];
 }
 
-export interface CmsHomeAdventureContentPartnership {
+export interface CmsHomeServicesIntro {
   title: string;
   description: string;
   callToAction: string;

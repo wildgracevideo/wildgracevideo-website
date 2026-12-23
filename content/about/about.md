@@ -1,7 +1,7 @@
 ---
 sitemap:
   include: true
-  lastmod: 2026-12-13
+  lastmod: 2026-12-23
   loc: /about
   changefreq: monthly
 title: Carly Kreiger – Denver Videographer | Wild Grace Productions
@@ -151,16 +151,12 @@ faq:
 
 
         In our initial Discovery Call, I'll ask you specific questions about your business and goals. From there, I can recommend the right video types and strategy to help you achieve those goals
-    - question: Do you offer packages or custom pricing?
+    - question: Can you tailor a project to my business?
       answer: >-
-        Yes, both. I offer [quarterly content
-        packages](https://www.wildgracevideo.com/services/) for
-        brands that want to put out ongoing social content, seasonal campaigns,
-        or regular product launches. I offer custom proposals for one-off
-        projects like brand films, commercials, or larger campaigns.
-
-
-        If you’re not sure which is right, I’ll help you choose the most effective option for your budget and goals.
+        Yes. We’ll talk through your audience, where you plan to share the
+        finished work and what you want it to accomplish. I’ll put together a
+        proposal for your project. You can [explore my services](/services/)
+        to see examples.
     - question: How much does professional video typically cost?
       answer: >-
         Professional video production pricing varies based on deliverables,
