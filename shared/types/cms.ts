@@ -120,31 +120,6 @@ export interface CmsPortfolio {
   videos: CmsPortfolioVideosItem[];
 }
 
-export interface CmsProduct {
-  sitemap: Sitemap;
-  title: string;
-  description: string;
-  path: string;
-  productImage: string;
-  publishedDate: string;
-  imageDescription: string;
-  ogImage: string;
-  topBackgroundImage: string;
-  callToActionBackgroundImage: string;
-  productName: string;
-  productTagline: string;
-  shortDescription: string;
-  productDescription: string;
-  priceDollars: number;
-  originalPriceDollars: number;
-  stripePriceId: string;
-  sendGridTemplateId: string;
-  omnisendTag: string;
-  whatsInsideComponents: CmsProductWhatsInsideComponentsItem[];
-  callToActionTitle: string;
-  callToActionSubheading: string;
-}
-
 export interface CmsFreebie {
   productName: string;
   fileName: string;
@@ -166,10 +141,6 @@ export interface Sitemap {
   changefreq: string;
   include: boolean;
   lastmod: string;
-}
-
-export interface CmsProductWhatsInsideComponentsItem {
-  text: string;
 }
 
 export interface CmsPortfolioCategoryLabels {

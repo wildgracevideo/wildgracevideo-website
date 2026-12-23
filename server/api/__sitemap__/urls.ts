@@ -72,8 +72,6 @@ export default defineSitemapEventHandler(async (e) => {
     const runtimeConfig = useRuntimeConfig(e);
     const content = await queryCollection(e, 'content').all();
     const sitemapUrls: SitemapUrl[] = content
-        // Product records are retained for order fulfillment only.
-        .filter((it) => !it.stem.startsWith('product/'))
         .filter((it) => !!it.meta.sitemap)
         .filter((it) => (it.meta.sitemap as SitemapConfig)?.include)
         .map((it) => {

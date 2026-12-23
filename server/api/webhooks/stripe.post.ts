@@ -1,4 +1,3 @@
-import type { EventHandlerRequest, H3Event } from 'h3';
 import { eq, InferSelectModel, sql } from 'drizzle-orm';
 import {
     createContact,
@@ -6,12 +5,26 @@ import {
 } from '~~/shared/lib/create-contact';
 import { sendTemplatedEmail } from '~~/shared/lib/send-template-email';
 import { stripe } from '~~/shared/lib/stripe';
-import {
-    getProductByPriceId,
-    ProductBackendProperties,
-} from '~~/server/utils/get-product';
 import { purchaseAudits, sendGridMessagesMap } from '~~/shared/drizzle/schema';
 import { db } from '~~/shared/lib/db';
+
+// Keep delayed orders and retries deliverable after retiring the CMS catalog.
+const legacyFulfillment = new Map([
+    [
+        'price_1O7UBbGpIWOgrOUDKyeCPRFs',
+        {
+            sendGridTemplateId: 'd-b0aa742d33ad42f9b9ff210d89a079a8',
+            omnisendTag: '30-day-video-transformation-buy',
+        },
+    ],
+    [
+        'price_1OFOSXGpIWOgrOUDr2vUzNJN',
+        {
+            sendGridTemplateId: 'd-9b8917512c1b43ca91796f6ff1b1aca0',
+            omnisendTag: 'interior-designer-30-day-video-transformation-buy',
+        },
+    ],
+]);
 
 export default defineEventHandler(async (event): Promise<void> => {
     const webhookBody = await readBody(event);
@@ -20,25 +33,15 @@ export default defineEventHandler(async (event): Promise<void> => {
         const session = await stripe.checkout.sessions.retrieve(sessionId);
         const lineItems =
             await stripe.checkout.sessions.listLineItems(sessionId);
-        console.log(lineItems);
-        let priceId: string | undefined;
-        if (lineItems.data) {
-            console.log(lineItems.data[0].price);
-            priceId = lineItems.data[0].price?.id;
-        }
-
-        let product: ProductBackendProperties;
+        const priceId = lineItems.data[0]?.price?.id;
         if (!priceId) {
-            const message = `Line items for the session, ${sessionId}, were not found`;
-            console.error(message);
-            throw createError({ statusMessage: message, statusCode: 500 });
-        } else {
-            product = await getProduct(event, priceId!);
-            console.log(
-                `Checkout session, ${sessionId}, for product, ${product.omnisendTag}`
-            );
+            throw createError({
+                statusCode: 500,
+                statusMessage: 'Missing checkout price',
+            });
         }
-        console.log('User opted in to emails.');
+        const product = legacyFulfillment.get(priceId);
+        if (!product) return;
         const toEmail =
             session.customer_details?.email || session.customer_email;
         if (!toEmail) {
@@ -84,13 +87,6 @@ export default defineEventHandler(async (event): Promise<void> => {
         await createContact(createContactRequest);
     }
 });
-
-async function getProduct(
-    event: H3Event<EventHandlerRequest>,
-    priceId: string
-): Promise<ProductBackendProperties> {
-    return await getProductByPriceId(event, priceId);
-}
 
 async function getPurchaseAuditFromDB(
     request: CreateContactRequest

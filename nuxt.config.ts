@@ -182,12 +182,6 @@ const config = {
         formsFromEmail: 'carly@wildgracevideo.com',
         formsToEmail: 'carly@wildgracevideo.com',
         stripeSecretKey: process.env.STRIPE_SECRET_KEY,
-        // This is needed as nuxt content is storing a live price
-        stripePriceOverride:
-            process.env.NODE_ENV !== 'production'
-                ? process.env.STRIPE_PRICE_ID
-                : '',
-        stripeReelIdeasPriceId: process.env.STRIPE_REEL_IDEAS_PRICE_ID,
         sendGridApiKey: process.env.SENDGRID_API_KEY,
         omnisendApiKey: process.env.OMNISEND_API_KEY,
         sendgridWebhookSigningKey: process.env.SENDGRID_WEBHOOK_SIGNING_KEY,
