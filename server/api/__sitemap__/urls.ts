@@ -9,6 +9,7 @@ import type {
 } from '#sitemap/types';
 
 import { pagePath } from '~~/shared/lib/content-routes';
+import { placementKey } from '~~/shared/lib/playback.mjs';
 import {
     seoImageUrl,
     type VideoIndex,
@@ -59,8 +60,6 @@ function parseImageOrVideo(
     ) {
         data = {
             loc: seoImageUrl(file.file, siteUrl),
-            title: file.seoTitle,
-            caption: file.seoDescription,
         };
     } else {
         return null;
@@ -80,7 +79,10 @@ export default defineSitemapEventHandler(async (e) => {
             const lastModDate = new Date(sitemap.lastmod);
             const additionalImages: ImageEntry[] = [];
             const additionalVideos: VideoEntry[] = [];
-            const files = findImagesAndVideos(it);
+            const files = findImagesAndVideos(
+                it,
+                runtimeConfig.public.videoChoices
+            );
             const uniqueFiles = new Map(files.map((item) => [item.file, item]));
             Array.from(uniqueFiles.values())
                 .map((file) =>
@@ -120,7 +122,10 @@ interface FileDescription {
     thumbnailImage: string | undefined;
 }
 
-function findImagesAndVideos(data: ContentCollectionItem): FileDescription[] {
+function findImagesAndVideos(
+    data: ContentCollectionItem,
+    choices: Record<string, string>
+): FileDescription[] {
     const results: FileDescription[] = [];
 
     function recursiveSearch(obj: unknown) {
@@ -156,12 +161,23 @@ function findImagesAndVideos(data: ContentCollectionItem): FileDescription[] {
                         typeof src === 'string' && /^(https:\/\/|\/)/.test(src)
                 );
                 if (media) {
+                    const selected =
+                        'file' in obj &&
+                        /^(service-landing-page|home|about)\//.test(data.stem)
+                            ? choices[placementKey(obj)]
+                            : undefined;
                     results.push({
                         seoTitle: obj.seoTitle as string,
                         seoDescription: obj.seoDescription as string,
                         publicationDate: obj.publicationDate as string,
-                        file: media,
-                        thumbnailImage,
+                        file: selected || media,
+                        thumbnailImage:
+                            thumbnailImage ||
+                            (selected
+                                ? media
+                                      .replace('/videos/', '/images/')
+                                      .replace('.mpd', '.0000000.jpg')
+                                : undefined),
                     });
                 }
             }

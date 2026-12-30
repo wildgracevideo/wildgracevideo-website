@@ -52,9 +52,7 @@
             :file="file"
             :with-sound-control="false"
             sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:33vw xl:33vw 2xl:33vw"
-            :parent-class="`service-overview-observable opacity-0 translate-y-1/2 delay-${
-                i * 200
-            }`"
+            :parent-class="`service-overview-observable delay-${i * 200}`"
             class="h-full w-full object-cover object-center p-0 py-0.5 lg:px-0.5 lg:py-0.5"
         />
     </section>
@@ -91,7 +89,7 @@
             <div class="mt-8 ml-8 gap-8 pb-8 text-xl">
                 <NuxtLink
                     class="border-website-primary bg-website-primary text-website-off-white hover:bg-website-off-white hover:text-website-primary mt-2 inline-block min-w-40 rounded-xl border-2 p-4 text-center text-xl"
-                    to="/get-started"
+                    to="/get-started/"
                 >
                     {{ callToAction.callToActionText }}
                 </NuxtLink>
@@ -109,6 +107,17 @@
             sizes="xs:100vw 412:100vw sm:100vw md:100vw lg:50vw xl:50vw 2xl:50vw"
             :with-sound-control="false"
         />
+    </section>
+    <section
+        v-if="serviceData.questions?.length"
+        class="mx-auto my-32 max-w-5xl px-6"
+    >
+        <FaqItems title="Planning your shoot" :items="serviceData.questions" />
+        <NuxtLink
+            class="mt-10 block text-center underline underline-offset-4"
+            to="/get-started/"
+            >Tell us about your project</NuxtLink
+        >
     </section>
     <section>
         <TestimonialCarousel
@@ -180,8 +189,9 @@
         },
     ]);
 
-    onMounted(async () => {
-        const observer = new IntersectionObserver((entries) => {
+    let observer: IntersectionObserver;
+    onMounted(() => {
+        observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     const delayClass = Array.from(
@@ -190,9 +200,11 @@
                         return it.startsWith('delay');
                     });
                     entry.target.classList.remove('opacity-0');
-                    if (entry.target.classList.contains('translate-y-1/2')) {
-                        entry.target.classList.remove('translate-y-1/2');
-                        entry.target.classList.add('animate-slide-up');
+                    if (delayClass.length) {
+                        entry.target.classList.add(
+                            'animate-slide-up',
+                            'animation-' + delayClass[0]
+                        );
                     }
                     if (entry.target.classList.contains('translate-x-1/20')) {
                         entry.target.classList.remove('translate-x-1/20');
@@ -201,11 +213,6 @@
                     if (entry.target.classList.contains('-translate-x-1/20')) {
                         entry.target.classList.remove('-translate-x-1/20');
                         entry.target.classList.add('animate-slide-right');
-                    }
-                    if (delayClass) {
-                        entry.target.classList.add(
-                            'animation-' + delayClass[0]
-                        );
                     }
                     observer.unobserve(entry.target);
                 }
@@ -217,4 +224,5 @@
         );
         animatableElements.forEach((element) => observer.observe(element));
     });
+    onBeforeUnmount(() => observer?.disconnect());
 </script>

@@ -30,6 +30,12 @@
     >
         <section
             v-for="(item, index) in filteredVideos"
+            :id="
+                categoryLabels &&
+                item.videoInfo?.video?.includes('/ATTA_Elevate_Denver_Promo_')
+                    ? 'elevate-denver'
+                    : undefined
+            "
             :key="item.pagePath || item.videoInfo?.video || item.title"
             class="w-full"
             :class="{ 'portfolio-item': categoryLabels }"

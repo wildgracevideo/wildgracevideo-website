@@ -10,6 +10,10 @@
             >
             | Denver, CO
         </address>
+        <IndustryLinks
+            v-if="!$route.path.match(/^\/portfolio\/.+/)"
+            class="mt-6 text-sm"
+        />
         <div class="mx-auto mt-4 w-fit text-xs">
             <NuxtLink class="mr-4" to="/privacy-policy"
                 >Privacy Policy</NuxtLink

@@ -3,6 +3,7 @@ export interface CmsCaseStudy2 {
   seoTitle: string;
   seoDescription: string;
   path: string;
+  relatedIndustries?: string[];
   webpagePreviewFile?: string;
   pageTitle: string;
   pageSubtitle: string;
@@ -18,6 +19,7 @@ export interface CmsCaseStudy {
   seoTitle: string;
   seoDescription: string;
   path: string;
+  relatedIndustries?: string[];
   webpagePreviewFile?: string;
   pageTitle: string;
   pageSubtitle: string;
@@ -72,9 +74,13 @@ export interface CmsServiceLandingPage {
   path: string;
   title: string;
   description: string;
+  navigationLabel: string;
+  includeInNavigation: boolean;
+  navigationOrder: number;
   fileInfo: FileInfo;
   pageTitle: string;
   pageDescription: string;
+  questions?: CmsServiceLandingPageQuestionsItem[];
   overview: CmsServiceLandingPageOverview;
   files: CmsServiceLandingPageFilesItem[];
   callsToAction: CmsServiceLandingPageCallsToActionItem[];
@@ -125,6 +131,9 @@ export interface CmsFreebie {
 }
 
 export interface FileInfo {
+  playback?: string;
+  alternateMp4?: string;
+  mobileMp4?: string;
   file: string;
   thumbnailImage?: string;
   seoTitle: string;
@@ -256,6 +265,11 @@ export interface CmsAboutBackgroundItem {
   fileInfo: FileInfo;
 }
 
+export interface CmsServiceLandingPageQuestionsItem {
+  question: string;
+  answer: string;
+}
+
 export interface CmsServiceLandingPageOverview {
   title: string;
   description: string;
@@ -263,6 +277,9 @@ export interface CmsServiceLandingPageOverview {
 }
 
 export interface CmsServiceLandingPageFilesItem {
+  playback?: string;
+  alternateMp4?: string;
+  mobileMp4?: string;
   file: string;
   thumbnailImage?: string;
   seoTitle: string;
@@ -279,6 +296,9 @@ export interface CmsServiceLandingPageCallsToActionItem {
 }
 
 export interface CmsServiceLandingPageSocialMediaFilesItem {
+  playback?: string;
+  alternateMp4?: string;
+  mobileMp4?: string;
   file: string;
   thumbnailImage?: string;
   seoTitle: string;
@@ -486,6 +506,9 @@ export interface CmsCaseStudyTestimonials {
 }
 
 export interface CmsCaseStudyBtsFilesItem {
+  playback?: string;
+  alternateMp4?: string;
+  mobileMp4?: string;
   file: string;
   thumbnailImage?: string;
   seoTitle: string;
@@ -498,6 +521,9 @@ export interface CmsCaseStudyBts {
 }
 
 export interface CmsCaseStudy2BtsFilesItem {
+  playback?: string;
+  alternateMp4?: string;
+  mobileMp4?: string;
   file: string;
   thumbnailImage?: string;
   seoTitle: string;
@@ -528,6 +554,9 @@ export interface CmsCaseStudy2TestimonialSectionItem {
 }
 
 export interface CmsCaseStudy2BtsVideoItem {
+  playback?: string;
+  alternateMp4?: string;
+  mobileMp4?: string;
   file: string;
   thumbnailImage?: string;
   seoTitle: string;

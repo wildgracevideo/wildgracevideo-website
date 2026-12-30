@@ -7,15 +7,15 @@
         @click="videoClick"
     >
         <span
-            v-if="videoTitle"
-            class="play-button text-website-off-white absolute z-10 font-bold opacity-100 group-hover:opacity-0"
-            >{{ videoTitle }}</span
+            class="text-website-off-white absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 px-4 font-bold drop-shadow-md"
         >
-        <PlayIcon v-else class="play-button absolute z-10 h-10 w-10" />
+            <PlayIcon class="h-10 w-10" aria-hidden="true" />
+            {{ videoTitle }}
+        </span>
         <ResponsiveImage
             :fallback-width="960"
             :src="thumbnailImageResolved"
-            :alt="video.seoDescription"
+            alt=""
             class="w-full brightness-50 duration-300 ease-linear hover:brightness-100"
             :class="`${aspectRatio} ${imageClass}`"
             :sizes="sizes"
@@ -34,7 +34,9 @@
         preload="none"
         :title="video.seoTitle"
         @playing.once="trackPlay"
-    />
+    >
+        <StreamSource :video="video.video" />
+    </video>
 </template>
 
 <script setup lang="ts">
@@ -116,11 +118,3 @@
         }
     }
 </script>
-
-<style scoped>
-    .play-button {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
-</style>

@@ -154,9 +154,7 @@
             <div
                 v-for="(video, i) in videoHighlightVideos"
                 :key="`home-highlight-video-${video.title}`"
-                :class="`home-scroll-observable delay-${
-                    i * 200
-                } translate-y-1/2 opacity-0`"
+                :class="`home-scroll-observable delay-${i * 200}`"
             >
                 <NuxtLink :to="video.linkPath">
                     <AutoPlayVideo
@@ -302,21 +300,17 @@
         fileURL: freebie.fileURL,
     });
 
-    onMounted(async () => {
-        const observer = new IntersectionObserver(
+    let observer: IntersectionObserver;
+    onMounted(() => {
+        observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (
-                        entry.isIntersecting &&
-                        entry.target.classList.contains('translate-y-1/2')
-                    ) {
+                    if (entry.isIntersecting) {
                         const delayClass = Array.from(
                             entry.target.classList
                         ).filter((it) => {
                             return it.startsWith('delay');
                         });
-                        entry.target.classList.remove('opacity-0');
-                        entry.target.classList.remove('translate-y-1/2');
                         entry.target.classList.add('animate-slide-up');
                         if (delayClass) {
                             entry.target.classList.add(
@@ -335,6 +329,7 @@
         );
         animatableElements.forEach((element) => observer.observe(element));
     });
+    onBeforeUnmount(() => observer?.disconnect());
 
     function splitListInHalf(arr: CmsHomeTrustedBrandLogosItem[]) {
         const firstHalfLength = Math.ceil(arr.length / 2);

@@ -71,6 +71,7 @@
             </div>
         </section>
 
+        <IndustryLinks class="mb-16" />
         <section
             class="process bg-website-tertiary grid items-center gap-12 lg:grid-cols-[0.82fr_1fr] lg:gap-[9%]"
         >

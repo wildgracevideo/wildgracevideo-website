@@ -32,6 +32,7 @@ function widgetToType(widget: string): string {
         case 'file':
         case 'image':
         case 'select':
+        case 'relation':
             return 'string';
         case 'boolean':
             return 'boolean';
@@ -144,7 +145,7 @@ function generateInterface(
                     anchors
                 )
             );
-        } else if (widget === 'select' && field.multiple) {
+        } else if ((widget === 'select' || widget === 'relation') && field.multiple) {
             lines.push(`  ${name}${isOptional ? '?' : ''}: string[];`);
         } else {
             lines.push(

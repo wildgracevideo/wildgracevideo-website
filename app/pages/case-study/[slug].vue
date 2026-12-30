@@ -118,6 +118,11 @@
             />
         </div>
     </section>
+    <IndustryLinks
+        v-if="caseStudyData.relatedIndustries?.length"
+        :industries="caseStudyData.relatedIndustries"
+        class="my-16"
+    />
 </template>
 
 <script setup lang="ts">

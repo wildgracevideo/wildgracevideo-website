@@ -4,7 +4,7 @@ mainReelYoutubeId: yWjmuJ_6mkA
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2026-12-13
+  lastmod: 2026-12-29
 mainReelAlt: Video reel showcasing the work of Wild Grace Productions.
 title: Outdoor, Travel & Hotel Video Portfolio | Wild Grace
 description: Watch brand films, product demos and hotel videos for Whiteduck Outdoors,

@@ -7,6 +7,7 @@ import type { VideoIndex } from './shared/lib/seo-media';
 
 // A clean checkout can run nuxt prepare/dev without contacting the CDN.
 const metadataFile = new URL('./.cache/video-metadata.json', import.meta.url);
+const choicesFile = new URL('./.cache/video-choices.json', import.meta.url);
 const videoIndex: VideoIndex = existsSync(metadataFile)
     ? JSON.parse(readFileSync(metadataFile, 'utf8'))
     : {};
@@ -206,6 +207,9 @@ const config = {
             '.*wildgracevideo.netlify.app$',
         ],
         public: {
+            videoChoices: (existsSync(choicesFile)
+                ? JSON.parse(readFileSync(choicesFile, 'utf8'))
+                : {}) as Record<string, string>,
             siteUrl: SITE_URL,
             websiteIcon: WEBSITE_ICON,
             recaptchaSiteKey: '6Ld2tkcpAAAAAK052jkIsYcC5L12ih2pumxlA3e8',
@@ -228,6 +232,20 @@ const config = {
     app: {
         head: {
             title: 'Wild Grace Productions',
+            // Stop parser-created autoplay before hydration on constrained devices.
+            script: [
+                {
+                    innerHTML: `if(navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches){
+                    const guard = new MutationObserver(() => {
+                        for(const v of document.querySelectorAll('video[autoplay][data-banner]')){
+                            v.autoplay=false; v.preload='none'; v.pause();
+                        }
+                    });
+                    guard.observe(document,{childList:true,subtree:true});
+                    document.addEventListener('DOMContentLoaded',()=>guard.disconnect(),{once:true});
+                }`,
+                },
+            ],
             meta: [
                 {
                     name: 'viewport',

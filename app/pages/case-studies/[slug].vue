@@ -14,10 +14,10 @@
             :thumbnail-image="overviewVideo.thumbnailImage"
             :publication-date="overviewVideo.publicationDate"
             :video="overviewVideo.video"
-            :with-sound-control="true"
+            :auto-play="false"
+            show-controls
             video-id="overview-video"
             class="mb-4 h-full w-full object-cover object-center"
-            sound-control-bottom-class="bottom-14 md:bottom-16"
         />
     </div>
     <section
@@ -48,11 +48,10 @@
                         :thumbnail-image="stat.videoInfo.thumbnailImage"
                         :publication-date="stat.videoInfo.publicationDate"
                         :video="stat.videoInfo.video"
-                        :with-sound-control="true"
-                        video-id="overview-video"
+                        :auto-play="false"
+                        show-controls
+                        :video-id="`stat-video-${i}`"
                         class="mb-4 h-full w-full object-cover object-center"
-                        sound-control-bottom-class="bottom-14 md:bottom-16"
-                        text-color-class="text-website-off-black"
                     />
                     <div
                         class="flex w-full flex-row justify-center gap-20 pb-8 text-center"
@@ -110,11 +109,15 @@
             />
         </div>
     </section>
+    <IndustryLinks
+        v-if="caseStudyData.relatedIndustries?.length"
+        :industries="caseStudyData.relatedIndustries"
+        class="my-16"
+    />
 </template>
 
 <script setup lang="ts">
     import { CountUp } from 'countup.js';
-    import { handleVideoControls } from '~~/shared/lib/handle-video-controls';
     import type { CmsCaseStudy } from '~~/shared/types/cms';
 
     const route = useRoute();
@@ -132,10 +135,6 @@
     const testimonials = caseStudyData.testimonials;
 
     onMounted(() => {
-        const videoElement = document.getElementById(
-            'overview-video'
-        ) as HTMLVideoElement;
-
         stats.forEach((stat, i) => {
             stat.additionalStats.forEach((additionalStat, j) => {
                 const statNumString = additionalStat.stat.replaceAll(',', '');
@@ -156,6 +155,5 @@
                 });
             });
         });
-        handleVideoControls(videoElement);
     });
 </script>

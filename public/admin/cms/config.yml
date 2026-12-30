@@ -62,6 +62,26 @@ ImageInfo: &imageInfo
 
 FileInfo: &fileInfo
     fields:
+        - label: 'Playback for autoplay streams (Home, About and industry pages)'
+          name: playback
+          widget: select
+          hint: 'Leave on Automatic for most videos. Use Prefer streaming to keep the .mpd stream, or Prefer MP4 to try a verified MP4 even if it exceeds the automatic size or duration limits.'
+          required: false
+          default: auto
+          options:
+              - { label: Automatic, value: auto }
+              - { label: Prefer MP4, value: mp4 }
+              - { label: Prefer streaming, value: stream }
+        - label: 'Alternate MP4 URL (optional)'
+          name: alternateMp4
+          widget: string
+          required: false
+          hint: 'Usually leave this blank. When File is a .mpd stream, the site automatically checks its original MP4. Only paste a URL from https://content.wildgracevideo.com if you uploaded a separate, smaller MP4 of the same edit. Keep the .mpd in File for fallback.'
+        - label: 'Industry banner mobile MP4 URL (optional)'
+          name: mobileMp4
+          widget: string
+          required: false
+          hint: 'Paste the content.wildgracevideo.com URL of a smaller, silent MP4 of the same edit for phones. Clear or replace this URL when changing the banner. Leave blank to use the regular video.'
         - label: 'File'
           name: 'file'
           widget: 'file'
@@ -597,6 +617,22 @@ collections:
             }
           - { label: 'SEO Title', name: 'title', widget: 'string' }
           - { label: 'SEO Description', name: 'description', widget: 'text' }
+          - label: 'Industry navigation label'
+            name: navigationLabel
+            widget: string
+            hint: 'Short link text, for example “Outdoor product videos”.'
+          - label: 'Include in industry navigation'
+            name: includeInNavigation
+            widget: boolean
+            default: true
+            hint: 'Show on Services, the public Portfolio and the footer. Case studies use their own Related Industries selections.'
+          - label: 'Navigation order'
+            name: navigationOrder
+            widget: number
+            value_type: int
+            min: 0
+            default: 100
+            hint: 'Lower numbers appear first. Ties are sorted by label.'
           - label: 'File Info'
             name: 'fileInfo'
             widget: 'object'
@@ -616,6 +652,13 @@ collections:
                 modes: ['rich_text'],
                 minimal: false,
             }
+          - label: 'Industry questions'
+            name: questions
+            widget: list
+            required: false
+            fields:
+                - { label: Question, name: question, widget: string }
+                - { label: Answer, name: answer, widget: markdown }
           - label: 'Overview'
             name: 'overview'
             widget: 'object'
@@ -1286,6 +1329,17 @@ collections:
           - label: 'Path (All lowercase, separate words with -, no starting /) DO NOT CHANGE ONCE CREATED'
             widget: 'string'
             name: 'path'
+          - &relatedIndustries
+            label: 'Related Industries'
+            name: relatedIndustries
+            widget: relation
+            collection: 'service-landing-page'
+            search_fields: ['navigationLabel', 'title', 'path']
+            display_fields: ['navigationLabel']
+            value_field: 'path'
+            multiple: true
+            required: false
+            hint: 'Choose the industry pages to link below this case study. Leave empty to show no related links.'
           - label: 'Webpage Preview File'
             name: 'webpagePreviewFile'
             widget: 'file'
@@ -1443,6 +1497,7 @@ collections:
           - label: 'Path (All lowercase, separate words with -, no starting /) DO NOT CHANGE ONCE CREATED'
             widget: 'string'
             name: 'path'
+          - *relatedIndustries
           - label: 'Webpage Preview File'
             name: 'webpagePreviewFile'
             widget: 'file'

@@ -1,18 +1,21 @@
 <template>
-    <div :class="[$attrs.class, 'relative grid']">
+    <div :class="[$attrs.class, 'relative grid grid-rows-[minmax(0,1fr)]']">
         <video
             :id="videoId"
             ref="videoElement"
             class="col-start-1 row-start-1 h-full w-full object-cover object-center"
             :class="{ 'pointer-events-auto': controlsVisible }"
             :muted="muted"
+            preload="none"
             loop
             disablePictureInPicture
             playsinline
             :controls="controlsVisible"
             :title="title"
             @playing="hasPlayed = true"
-        />
+        >
+            <StreamSource :video="video" />
+        </video>
         <ResponsiveImage
             v-if="!hasPlayed"
             :src="thumbnail"
@@ -29,7 +32,7 @@
             class="pointer-events-auto absolute inset-0 flex items-center justify-center"
             :aria-label="`Play ${title || 'video'}`"
             :disabled="starting"
-            @click="start"
+            @click="start(true)"
         >
             <span
                 class="flex h-16 w-16 items-center justify-center rounded-full bg-black/50"
@@ -104,7 +107,6 @@
     const videoElement = ref<HTMLVideoElement>();
     const muted = ref(props.autoPlay);
     const hasPlayed = ref(false);
-    const needsInteraction = ref(false);
     const starting = ref(false);
     const controlsVisible = computed(
         () =>
@@ -113,16 +115,40 @@
     );
     const stream = useStreamPlayer();
     let ready = false;
-    let observer: IntersectionObserver | undefined;
+    const { blocked: needsInteraction, active } = useLoopVisibility(
+        videoElement,
+        props.autoPlay,
+        () => {
+            if (active() || needsInteraction.value || starting.value || ready)
+                return;
+            void start();
+        },
+        start
+    );
 
-    async function start() {
+    async function start(manual = false) {
         const element = videoElement.value;
         if (!element || starting.value) return;
         starting.value = true;
         try {
             if (!ready) ready = await stream.load(element, props.video);
-            if (ready && element === videoElement.value) await element.play();
+            if (
+                !ready ||
+                element !== videoElement.value ||
+                (!manual && !active())
+            )
+                return;
+            // A viewport exit can interrupt play(). Allow a new play request
+            // on re-entry even while the previous promise is settling.
+            if (!manual) starting.value = false;
+            await element.play();
         } catch (error) {
+            if (
+                ready &&
+                error instanceof DOMException &&
+                error.name === 'AbortError'
+            )
+                return;
             needsInteraction.value = true;
             if (
                 !(
@@ -136,19 +162,4 @@
             starting.value = false;
         }
     }
-
-    onMounted(() => {
-        if (!props.autoPlay) return;
-        observer = new IntersectionObserver(
-            (entries) => {
-                if (entries.some((entry) => entry.isIntersecting)) {
-                    observer?.disconnect();
-                    void start();
-                }
-            },
-            { rootMargin: '200px' }
-        );
-        observer.observe(videoElement.value!);
-    });
-    onBeforeUnmount(() => observer?.disconnect());
 </script>

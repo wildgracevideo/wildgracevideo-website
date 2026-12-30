@@ -1,6 +1,6 @@
 ---
 reelVideo:
-  thumbnailImage: https://content.wildgracevideo.com/images/Website-Home-Page/SEO-Images/Reel%20photo.jpg
+  thumbnailImage: https://content.wildgracevideo.com/images/HomePage/2024WebsiteReel/2024WebsiteReel.0000000.jpg
   seoTitle: Denver Adventure & Travel Video Production | Explore Our Dynamic Portfolio
   seoDescription: Discover our outdoor & travel video production highlight reel,
     showcasing useful outdoor products, thrilling expeditions, breathtaking
@@ -11,7 +11,7 @@ reelVideo:
 path: home
 sitemap:
   include: true
-  lastmod: 2026-12-23
+  lastmod: 2026-12-29
   loc: /
   changefreq: monthly
 title: Denver Video Production Company | Wild Grace Productions
@@ -69,7 +69,7 @@ videoHighlight:
       title: ADVENTURE TOURS & RETREATS
       description: Get sold-out in advance, happy customers, and a reputation as the
         best in the industry.
-      video: https://content.wildgracevideo.com/Website-Home-Page/Adventure%20Brands%20Thumbnail%20V2.mp4
+      video: https://content.wildgracevideo.com/videos/Website-Adventure/AdventureBrandsThumbnailV2.mp4
       thumbnailImage: https://content.wildgracevideo.com/images/Website-Home-Page/SEO-Images/adventure%20excursion%20photo-min.png
       seoTitle: Denver Adventure Video Production | Thrilling Experience Showcase
       seoDescription: Experience our Denver adventure video production, capturing

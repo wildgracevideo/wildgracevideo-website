@@ -2,12 +2,14 @@
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2026-01-12
+  lastmod: 2026-12-29
 seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
 seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
   video production that highlights luxury interiors, design details, and guest
   experience.
 path: hotel-teatro
+relatedIndustries:
+  - hotels
 webpagePreviewFile: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/webpreview_hotelteatro.png
 pageTitle: Hotel Teatro
 pageSubtitle: I helped Hotel Teatro increase website retention and social media
@@ -15,56 +17,40 @@ pageSubtitle: I helped Hotel Teatro increase website retention and social media
 overviewVideo:
   video: https://content.wildgracevideo.com/videos/Website-Portfolio/HotelTeatro/Website-Banner-V2/Website-Banner-V2.mpd
   thumbnailImage: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/thumbnail_hotelteatro.png
-  seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-    video production that highlights luxury interiors, design details, and guest
-    experience.
-  seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
+  seoDescription: Wild Grace Productions filmed Hotel Teatro’s website banner in Denver, capturing the boutique hotel’s sunlit interiors, guest rooms and breakfast in bed.
+  seoTitle: Hotel Teatro Denver | Boutique Hotel Website Banner Video
   publicationDate: 2026-01-12T16:09:00.000-07:00
 btsFiles:
   - file: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/frame1.png
-    seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-      video production that highlights luxury interiors, design details, and
-      guest experience.
-    seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
+    seoDescription: A guest steps out of a car on a downtown Denver street outside Hotel Teatro.
+    seoTitle: Arriving at Hotel Teatro in downtown Denver
     publicationDate: 2026-01-12T16:29:00.000-07:00
-  - seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
-    seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-      video production that highlights luxury interiors, design details, and
-      guest experience.
+  - seoTitle: Hotel Teatro dining room
+    seoDescription: Sunlight falls across wooden tables and upholstered banquettes beside the tall windows at Hotel Teatro.
     publicationDate: 2026-01-12T16:29:00.000-07:00
     file: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/frame2.png
-  - seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-      video production that highlights luxury interiors, design details, and
-      guest experience.
-    seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
+  - seoDescription: A guest sits in a high-backed armchair by a sunlit window in the hotel lounge.
+    seoTitle: Guest seating at Hotel Teatro
     file: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/frame3.png
     publicationDate: 2026-01-12T16:30:00.000-07:00
-  - seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
-    seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-      video production that highlights luxury interiors, design details, and
-      guest experience.
+  - seoTitle: Hotel Teatro guest room in Denver
+    seoDescription: Brass reading lamps flank a bed with white linens and a dark tufted headboard at Hotel Teatro.
     publicationDate: 2026-01-12T16:30:00.000-07:00
     file: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/frame4.png
-  - seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-      video production that highlights luxury interiors, design details, and
-      guest experience.
-    seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
+  - seoDescription: Two guests in white robes share a room service breakfast in bed at Hotel Teatro in Denver.
+    seoTitle: Breakfast in bed at Hotel Teatro
     publicationDate: 2026-01-12T16:31:00.000-07:00
     file: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/frame5.png
-  - seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-      video production that highlights luxury interiors, design details, and
-      guest experience.
-    seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
+  - seoDescription: A server sets down a cheese and charcuterie board beside a glass of white wine.
+    seoTitle: Food and wine at Hotel Teatro
     publicationDate: 2026-01-12T16:32:00.000-07:00
     file: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/frame6.png
 problemProcessResultSection:
   files:
     - isVertical: false
       file: https://content.wildgracevideo.com/images/Website-Portfolio/HotelTeatro/bannerscreenshot.png
-      seoTitle: Hotel Teatro Denver | Boutique Hotel Marketing Video Case Study
-      seoDescription: Hotel Teatro Denver video portfolio featuring boutique hotel
-        video production that highlights luxury interiors, design details, and
-        guest experience.
+      seoTitle: Hotel Teatro homepage with the finished video banner
+      seoDescription: Hotel Teatro’s homepage shows the lounge in the video banner behind the words “Denver’s Original Boutique Hotel.”
       publicationDate: 2026-01-12T16:58:00.000-07:00
   problemText: >-
     Hotel Teatro lacked a website banner video, putting them at a disadvantage

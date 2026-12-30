@@ -199,7 +199,7 @@
 
     const pageTitle = 'Hire a Denver Videographer | Wild Grace Productions';
     const description =
-        'Tell Carly about your video project, budget and timeline. Start with a 30-minute discovery call and get a proposal within 24–48 hours.';
+        'Tell us about your video project, budget and timeline. Start with a 30-minute discovery call and get a proposal within 24–48 hours.';
 
     definePageMeta({
         layout: 'no-contact',

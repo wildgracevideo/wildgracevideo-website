@@ -2,11 +2,13 @@
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2025-04-12
+  lastmod: 2026-12-29
 seoTitle: Denver Video Production Company | VanEssential Case Study
 seoDescription: "Denver video production case study for a results-driven video
   project for a van storage company. "
 path: van-essential
+relatedIndustries:
+  - outdoor-product
 webpagePreviewFile: https://content.wildgracevideo.com/images/Website-Portfolio/VanEssential/VE__WGV_Thumbnail.png
 pageTitle: VANESSENTIAL
 pageSubtitle: Crafted video assets for VanEssential’s Facebook ad campaigns to

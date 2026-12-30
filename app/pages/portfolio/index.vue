@@ -7,6 +7,7 @@
         :category-labels="portfolio.categoryLabels"
         :videos="portfolio.videos"
     />
+    <IndustryLinks class="mb-16" />
 </template>
 
 <script setup lang="ts">

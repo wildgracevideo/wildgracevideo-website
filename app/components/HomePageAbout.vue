@@ -30,6 +30,7 @@
             <div class="relative">
                 <FileOrVideo
                     :file="stamp"
+                    decorative
                     class="absolute -top-12 -right-12 float-right h-40 w-40 opacity-30 md:-top-28 md:h-60 md:w-60"
                     sizes="md:240px 160px"
                     is-lazy

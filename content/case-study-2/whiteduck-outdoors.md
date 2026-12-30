@@ -2,12 +2,14 @@
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2026-01-13
+  lastmod: 2026-12-29
 seoTitle: Whiteduck Outdoors | Outdoor Brand Marketing Video Case Study
 seoDescription: Whiteduck Outdoors video portfolio featuring outdoor brand video
   production that highlights product experience, design details, and product
   features.
 path: whiteduck-outdoors
+relatedIndustries:
+  - outdoor-product
 webpagePreviewFile: https://content.wildgracevideo.com/images/Website-Portfolio/WhiteDuck/WHITEDUCK_Thumbnail.png
 pageTitle: Whiteduck Outdoors
 pageSubtitle: I helped Whiteduck Outdoors improve product understanding and

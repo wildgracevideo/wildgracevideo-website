@@ -1,12 +1,31 @@
 <template>
     <div :key="$.vnode.key || undefined" :class="parentClass">
         <AutoPlayVideo
-            v-if="file.file.endsWith('mp4') || file.file.endsWith('webm')"
-            :key="file.file"
-            :video="file.file"
+            v-if="
+                native ||
+                file.file.endsWith('mp4') ||
+                file.file.endsWith('webm')
+            "
+            :key="native || file.file"
+            :video="native || file.file"
+            :mobile="
+                native && priority
+                    ? choices[`${placementKey(file)}:mobile`]
+                    : undefined
+            "
+            :priority="priority"
+            :fallback="native ? file.file : undefined"
+            :show-controls="showControls"
             :description="file.seoDescription"
             :title="file.seoTitle"
-            :thumbnail-image="file.thumbnailImage"
+            :thumbnail-image="
+                file.thumbnailImage ||
+                (native
+                    ? file.file
+                          .replace('/videos/', '/images/')
+                          .replace('.mpd', '.0000000.jpg')
+                    : undefined)
+            "
             :publication-date="file.publicationDate"
             :class="`pointer-events-none cursor-default ${
                 $attrs.class as string
@@ -45,7 +64,7 @@
                 :fetchpriority="priority ? 'high' : undefined"
             />
             <SchemaOrgImage
-                v-if="file.seoDescription"
+                v-if="!decorative && file.seoDescription"
                 :name="file.seoTitle"
                 :url="file.file"
                 :description="file.seoDescription"
@@ -56,6 +75,7 @@
 
 <script setup lang="ts">
     import type { FileInfo } from '~~/shared/types/cms';
+    import { placementKey } from '~~/shared/lib/playback.mjs';
 
     export type FileConfig = {
         file: FileInfo;
@@ -71,7 +91,7 @@
         parentClass?: string;
         autoPlay?: boolean;
     };
-    withDefaults(defineProps<FileConfig>(), {
+    const props = withDefaults(defineProps<FileConfig>(), {
         autoPlay: true,
         isLazy: true,
         width: undefined,
@@ -80,6 +100,10 @@
         sizes: undefined,
         parentClass: undefined,
     });
+    const choices = useRuntimeConfig().public.videoChoices;
+    const native = computed(
+        () => props.autoPlay && choices[placementKey(props.file)]
+    );
 
     defineOptions({
         inheritAttrs: false,
