@@ -1,6 +1,15 @@
 <template>
     <div>
         <h1 class="my-8 ml-8 text-2xl">Media Library</h1>
+        <div v-if="currentFolder[0] === 'videos'" class="mx-8 mb-4 text-sm">
+            <p>
+                Fast start moves MP4 metadata to the front for earlier playback.
+                Large files need a smaller encode to reduce file size.
+            </p>
+            <p v-for="(message, name) in reports" :key="name" role="status">
+                {{ name }}: {{ message }}
+            </p>
+        </div>
         <div
             class="border-website-tertiary my-8 flex w-full flex-row justify-between pl-8 text-lg"
         >
@@ -159,11 +168,18 @@
             </template>
         </UModal>
 
-        <UModal v-model:open="showShakaModal">
+        <UModal
+            v-model:open="showShakaModal"
+            :ui="{
+                content:
+                    'top-[7dvh] translate-y-0 max-h-[86dvh] overflow-y-auto',
+            }"
+        >
             <template #content>
-                <UCard>
+                <UCard class="max-h-[85dvh] overflow-y-auto">
                     <template #header> Video preview </template>
                     <video
+                        v-if="!copy"
                         ref="videoElement"
                         controls
                         muted
@@ -171,6 +187,47 @@
                         playsinline
                         autoplay
                     ></video>
+                    <div class="mt-4 space-y-2 text-sm break-all">
+                        <p>Stream: {{ selectedVideoFileName }}</p>
+                        <p v-if="direct">
+                            MP4:
+                            <a
+                                class="underline"
+                                :href="direct"
+                                target="_blank"
+                                rel="noopener"
+                                >{{ direct }}</a
+                            >
+                        </p>
+                        <p role="status">{{ inspection }}</p>
+                        <template v-if="original && !copy">
+                            <p>
+                                This video lacks fast start. Create a copy that
+                                starts playing sooner without changing video
+                                quality. New eligible uploads are optimized
+                                automatically.
+                            </p>
+                            <UButton
+                                :loading="optimizing"
+                                label="Optimize existing video for web"
+                                @click="makeCopy"
+                            />
+                        </template>
+                        <template v-if="copy">
+                            <p>{{ copy.name }}</p>
+                            <UButton
+                                label="Queue versioned copy for upload"
+                                @click="queueCopy"
+                            />
+                            <video
+                                controls
+                                playsinline
+                                muted
+                                :src="preview"
+                                aria-label="Optimized copy preview"
+                            />
+                        </template>
+                    </div>
                 </UCard>
             </template>
         </UModal>
@@ -183,6 +240,8 @@
     import Dashboard from '@uppy/dashboard';
     import AwsS3 from '@uppy/aws-s3';
     import type { TableRow } from '@nuxt/ui';
+    import { limits } from '~~/shared/lib/playback.mjs';
+    import { prepareUploads } from '~/lib/upload-video.mjs';
     import type { S3Object } from '~~/shared/lib/aws';
 
     import '@uppy/core/dist/style.min.css';
@@ -226,6 +285,100 @@
     const showShakaModal = ref(false);
 
     const selectedVideoFileName = ref('');
+    const reports = ref<Record<string, string>>({});
+    const direct = ref('');
+    const inspection = ref('');
+    const original = shallowRef<File>();
+    const copy = shallowRef<File>();
+    const preview = ref('');
+    const optimizing = ref(false);
+    let read: AbortController | undefined;
+    function resetPreview() {
+        read?.abort();
+        original.value = copy.value = undefined;
+        if (preview.value) URL.revokeObjectURL(preview.value);
+        preview.value = direct.value = inspection.value = '';
+    }
+    watch(showShakaModal, (open) => {
+        if (!open) resetPreview();
+    });
+    onBeforeUnmount(() => {
+        resetPreview();
+        uppy?.destroy();
+    });
+
+    async function inspectExisting(row: S3Object) {
+        resetPreview();
+        if (!/\.mp4$/i.test(row.name)) return;
+        direct.value =
+            runtimeConfig.public.cloudfrontUrl +
+            '/' +
+            [...currentFolder.value, row.name]
+                .map(encodeURIComponent)
+                .join('/');
+        if (!(Number(row.size) < limits.bytes)) {
+            inspection.value =
+                'Use streaming for this file or upload a smaller encode.';
+            return;
+        }
+        read = new AbortController();
+        const { signal } = read;
+        try {
+            if (!(await $fetch('/api/admin/user', { signal })))
+                throw new Error();
+            const response = await fetch(direct.value, {
+                signal,
+                redirect: 'error',
+            });
+            if (
+                !response.ok ||
+                Number(response.headers.get('content-length')) !==
+                    Number(row.size)
+            )
+                throw new Error();
+            const file = new File([await response.blob()], row.name, {
+                type: 'video/mp4',
+            });
+            const { optimizeVideo } = await import('~/lib/optimize-video.mjs');
+            const result = await optimizeVideo(file, false);
+            if (signal.aborted) return;
+            inspection.value = [result.summary, result.warning].join(' ');
+            if (result.canOptimize) original.value = file;
+        } catch {
+            if (!signal.aborted)
+                inspection.value =
+                    'Cannot verify browser access or file size. Original retained.';
+        }
+    }
+    async function makeCopy() {
+        const source = original.value;
+        if (!source || optimizing.value) return;
+        optimizing.value = true;
+        try {
+            const { optimizeVideo } = await import('~/lib/optimize-video.mjs');
+            const result = await optimizeVideo(source);
+            if (original.value !== source) return;
+            inspection.value = [result.summary, result.warning].join(' ');
+            if (result.file === source) return;
+            const stem = source.name.slice(0, -4).replace(/[^a-z0-9_-]/gi, '_');
+            copy.value = new File(
+                [result.file],
+                `${stem}-web-${crypto.randomUUID()}.mp4`,
+                { type: 'video/mp4' }
+            );
+            preview.value = URL.createObjectURL(copy.value);
+        } catch {
+            inspection.value = 'Could not create preview. Original retained.';
+        } finally {
+            optimizing.value = false;
+        }
+    }
+    function queueCopy() {
+        if (!copy.value) return;
+        uppy.addFile(copy.value);
+        showShakaModal.value = false;
+        launchUppyModal();
+    }
 
     const { push } = useRouter();
 
@@ -278,6 +431,7 @@
         } else {
             if (currentFolder.value && currentFolder.value[0] === 'videos') {
                 selectedVideoFileName.value = getCloudFrontUrl(row.name);
+                void inspectExisting(row);
                 showShakaModal.value = true;
             } else {
                 previewFile(row.name);
@@ -500,6 +654,10 @@
             },
         });
 
+        uppy.addPreProcessor(async (ids) => {
+            if (currentFolder.value[0] !== 'videos') return;
+            await prepareUploads(uppy, ids, reports.value);
+        });
         uppy.on('complete', (result) => {
             console.log(
                 'Upload complete! We’ve uploaded these files:',
