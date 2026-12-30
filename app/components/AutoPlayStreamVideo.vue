@@ -1,5 +1,10 @@
 <template>
-    <div :class="[$attrs.class, 'relative grid grid-rows-[minmax(0,1fr)]']">
+    <div
+        :class="[
+            $attrs.class,
+            'relative grid grid-rows-[minmax(0,1fr)] overflow-hidden',
+        ]"
+    >
         <video
             :id="videoId"
             ref="videoElement"
@@ -13,12 +18,19 @@
             playsinline
             :controls="controlsVisible"
             :title="title"
-            @playing="hasPlayed = true"
+            @playing="onPlaying"
         >
             <StreamSource :video="video" />
         </video>
+        <img
+            v-if="nativePoster && !hasPlayed"
+            :src="nativePoster"
+            alt=""
+            fetchpriority="high"
+            class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        />
         <ResponsiveImage
-            v-if="!nativePoster && !hasPlayed"
+            v-else-if="!hasPlayed"
             :src="thumbnail"
             :fallback-width="fallbackWidth"
             alt=""
@@ -105,8 +117,7 @@
                 .replace('videos/', 'images/')
                 .replace('.mpd', '.0000000.jpg')
     );
-    // Let the browser keep the hero poster painted until a frame is ready.
-    // Click-to-play previews and offscreen streams retain responsive images.
+    // Reuse one URL for the preload, native poster and startup overlay.
     const image = useImage();
     const nativePoster = computed(() =>
         props.eagerPoster && props.autoPlay
@@ -127,7 +138,7 @@
     }
     const videoElement = ref<HTMLVideoElement>();
     const muted = ref(props.autoPlay);
-    const hasPlayed = ref(false);
+    const { hasPlayed, onPlaying } = useVideoCover(videoElement);
     const starting = ref(false);
     const controlsVisible = computed(
         () =>

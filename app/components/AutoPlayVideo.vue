@@ -1,31 +1,54 @@
 <template>
-    <video
-        :id="videoId"
-        ref="videoElement"
-        :class="[
-            $attrs.class,
-            { 'pointer-events-auto!': showControls || blocked },
-        ]"
-        :muted="muted"
-        :data-banner="priority || undefined"
-        :autoplay="priority && autoPlay && !blocked"
-        :controls="showControls || blocked"
-        :src="mobile ? undefined : video"
-        :width="priority ? 1920 : undefined"
-        :height="priority ? 1080 : undefined"
-        preload="none"
-        loop
-        disablePictureInPicture
-        playsinline
-        :poster="poster"
-        :title="title"
-        @error="recover()"
+    <div
+        class="relative grid h-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]"
     >
-        <template v-if="mobile && !attempted">
-            <source :src="mobile" media="(max-width: 767px)" type="video/mp4" />
-            <source :src="video" type="video/mp4" @error="recover(true)" />
-        </template>
-    </video>
+        <video
+            :id="videoId"
+            ref="videoElement"
+            :class="[
+                'col-start-1 row-start-1',
+                $attrs.class,
+                { 'pointer-events-auto!': showControls || blocked },
+            ]"
+            :muted="muted"
+            :data-banner="priority || undefined"
+            :autoplay="priority && autoPlay && !blocked"
+            :controls="showControls || blocked"
+            :src="mobile ? undefined : video"
+            :width="priority ? 1920 : undefined"
+            :height="priority ? 1080 : undefined"
+            preload="none"
+            loop
+            disablePictureInPicture
+            playsinline
+            :poster="poster"
+            :title="title"
+            @error="recover()"
+            @playing="onPlaying"
+            @play="starting = true"
+            @pause="starting = false"
+        >
+            <template v-if="mobile && !attempted">
+                <source
+                    :src="mobile"
+                    media="(max-width: 767px)"
+                    type="video/mp4"
+                />
+                <source :src="video" type="video/mp4" @error="recover(true)" />
+            </template>
+        </video>
+        <img
+            v-if="
+                poster &&
+                !hasPlayed &&
+                (starting || (!showControls && !blocked))
+            "
+            :src="poster"
+            :class="$attrs.class"
+            class="pointer-events-none! z-1 col-start-1 row-start-1"
+            alt=""
+        />
+    </div>
     <button
         v-if="withSoundControl"
         :class="`relative ${soundControlBottomClass} z-10 float-right mr-4 ml-auto h-8 w-8 cursor-pointer ${textColorClass} md:h-10 md:w-10`"
@@ -46,6 +69,8 @@
     } from '@heroicons/vue/24/outline';
 
     const videoElement = ref<HTMLVideoElement>();
+    const { hasPlayed, onPlaying } = useVideoCover(videoElement);
+    const starting = ref(false);
 
     const props = withDefaults(
         defineProps<{

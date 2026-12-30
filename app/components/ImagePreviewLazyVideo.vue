@@ -1,42 +1,56 @@
 <template>
-    <button
-        v-if="!videoPlaying"
-        type="button"
-        class="group relative block w-full cursor-pointer"
-        :aria-label="`Play ${videoTitle || video.seoTitle}`"
-        @click="videoClick"
+    <div
+        ref="player"
+        class="fullscreen:bg-black relative grid w-full min-w-0 place-items-center"
     >
-        <span
-            class="text-website-off-white absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 px-4 font-bold drop-shadow-md"
+        <button
+            v-if="!hasPlayed"
+            type="button"
+            class="group relative z-10 col-start-1 row-start-1 block w-full cursor-pointer disabled:cursor-wait"
+            :disabled="videoPlaying"
+            :aria-label="`Play ${videoTitle || video.seoTitle}`"
+            @click="videoClick"
         >
-            <PlayIcon class="h-10 w-10" aria-hidden="true" />
-            {{ videoTitle }}
-        </span>
-        <ResponsiveImage
-            :fallback-width="960"
-            :src="thumbnailImageResolved"
-            alt=""
-            class="w-full brightness-50 duration-300 ease-linear hover:brightness-100"
-            :class="`${aspectRatio} ${imageClass}`"
-            :sizes="sizes"
-            :loading="priority ? 'eager' : 'lazy'"
-            :fetchpriority="priority ? 'high' : undefined"
-        />
-    </button>
-    <video
-        v-show="videoPlaying"
-        ref="videoElement"
-        class="w-full cursor-pointer"
-        :class="`${aspectRatio} ${videoClass}`"
-        loop
-        playsinline
-        controls
-        preload="none"
-        :title="video.seoTitle"
-        @playing.once="trackPlay"
-    >
-        <StreamSource :video="video.video" />
-    </video>
+            <span
+                class="text-website-off-white absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 px-4 font-bold drop-shadow-md"
+            >
+                <PlayIcon class="h-10 w-10" aria-hidden="true" />
+                {{ videoTitle }}
+            </span>
+            <ResponsiveImage
+                :fallback-width="960"
+                :src="thumbnailImageResolved"
+                alt=""
+                class="w-full brightness-50 duration-300 ease-linear hover:brightness-100"
+                :class="`${aspectRatio} ${imageClass}`"
+                :sizes="sizes"
+                :loading="priority ? 'eager' : 'lazy'"
+                :fetchpriority="priority ? 'high' : undefined"
+            />
+        </button>
+        <video
+            v-show="videoPlaying"
+            ref="videoElement"
+            class="col-start-1 row-start-1 w-full cursor-pointer"
+            :class="`${aspectRatio} ${videoClass}`"
+            loop
+            playsinline
+            controls
+            preload="none"
+            :title="video.seoTitle"
+            @playing="onPlaying"
+            @playing.once="trackPlay"
+        >
+            <StreamSource :video="video.video" />
+        </video>
+        <button
+            type="button"
+            class="absolute top-4 right-4 z-20 hidden rounded-full bg-black/60 px-4 py-2 text-white [:fullscreen>&]:block"
+            @click="exitFullscreen"
+        >
+            Exit fullscreen
+        </button>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -83,6 +97,13 @@
         HTMLVideoElement & { webkitEnterFullscreen?: () => void }
     >();
     const stream = useStreamPlayer();
+    const player = ref<HTMLDivElement>();
+    const { hasPlayed, onPlaying } = useVideoCover(videoElement);
+
+    function exitFullscreen() {
+        if (player.value && document.fullscreenElement === player.value)
+            void document.exitFullscreen();
+    }
 
     const thumbnailImageResolved = !props.video.thumbnailImage
         ? props.video.video
@@ -95,17 +116,20 @@
         await nextTick();
         const element = videoElement.value;
         if (!element) return;
-        if (props.fullScreenClick && element.requestFullscreen) {
-            // Request while the click still carries user activation.
-            void element.requestFullscreen().catch(() => {});
+        const container = player.value;
+        if (props.fullScreenClick && container?.requestFullscreen) {
+            // Include the preview while the first segment loads.
+            void container.requestFullscreen().catch(() => {});
         }
         try {
             if (!(await stream.load(element, props.video.video))) return;
-            if (props.fullScreenClick && !element.requestFullscreen) {
+            await element.play();
+            if (props.fullScreenClick && !container?.requestFullscreen) {
                 element.webkitEnterFullscreen?.();
             }
-            await element.play();
         } catch (error) {
+            exitFullscreen();
+            videoPlaying.value = false;
             if (
                 error instanceof DOMException &&
                 (error.name === 'NotAllowedError' ||
@@ -114,7 +138,6 @@
                 return;
             console.error('Could not play preview:', error);
             stream.stop();
-            videoPlaying.value = false;
         }
     }
 </script>
