@@ -6,6 +6,7 @@
             class="col-start-1 row-start-1 h-full w-full object-cover object-center"
             :class="{ 'pointer-events-auto': controlsVisible }"
             :muted="muted"
+            :poster="nativePoster"
             preload="none"
             loop
             disablePictureInPicture
@@ -17,7 +18,7 @@
             <StreamSource :video="video" />
         </video>
         <ResponsiveImage
-            v-if="!hasPlayed"
+            v-if="!nativePoster && !hasPlayed"
             :src="thumbnail"
             :fallback-width="fallbackWidth"
             alt=""
@@ -104,6 +105,26 @@
                 .replace('videos/', 'images/')
                 .replace('.mpd', '.0000000.jpg')
     );
+    // Let the browser keep the hero poster painted until a frame is ready.
+    // Click-to-play previews and offscreen streams retain responsive images.
+    const image = useImage();
+    const nativePoster = computed(() =>
+        props.eagerPoster && props.autoPlay
+            ? image(thumbnail.value, { width: 1280 })
+            : undefined
+    );
+    if (nativePoster.value) {
+        useHead({
+            link: [
+                {
+                    rel: 'preload',
+                    as: 'image',
+                    href: nativePoster.value,
+                    fetchpriority: 'high',
+                },
+            ],
+        });
+    }
     const videoElement = ref<HTMLVideoElement>();
     const muted = ref(props.autoPlay);
     const hasPlayed = ref(false);
