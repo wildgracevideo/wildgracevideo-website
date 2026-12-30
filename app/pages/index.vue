@@ -97,10 +97,6 @@
     <section
         class="bg-website-primary text-website-off-white relative mb-12 py-12 lg:mb-24 lg:py-24"
     >
-        <Markdown
-            :markdown-string="`## ${servicesIntro.title}`"
-            component-class="px-4 heading-font no-default-format text-3xl tracking-wider heading-font text-center lg:hidden block mb-8"
-        />
         <div class="flex flex-col justify-center lg:flex-row lg:justify-normal">
             <FileOrVideo
                 parent-class="pointer-events-none lg:mx-16 mx-auto shrink-0 lg:w-1/3 w-2/3 lg:mb-0 mb-16 aspect-photo-long"
@@ -123,15 +119,15 @@
                 class="bg-website-accent relative z-10 -mt-24 hidden h-dvh w-0.25 lg:block"
             ></div>
             <div
-                class="flex shrink flex-col items-center justify-center gap-16"
+                class="contents shrink flex-col items-center justify-center gap-16 lg:flex"
             >
                 <Markdown
                     :markdown-string="`## ${servicesIntro.title}`"
-                    component-class="lg:text-5xl lg:px-16 px-4 heading-font no-default-format text-3xl tracking-wider heading-font lg:text-left text-center lg:block hidden"
+                    component-class="order-first mb-8 px-4 heading-font no-default-format text-3xl tracking-wider text-center lg:mb-0 lg:px-16 lg:text-left lg:text-5xl"
                 />
                 <Markdown
                     :markdown-string="servicesIntro.description"
-                    component-class="px-16"
+                    component-class="mb-16 self-center px-16 lg:mb-0"
                 />
                 <DefaultButton
                     :title="servicesIntro.callToAction"
@@ -157,17 +153,20 @@
                 :class="`home-scroll-observable delay-${i * 200}`"
             >
                 <NuxtLink :to="video.linkPath">
-                    <AutoPlayVideo
-                        class="mt-8 mb-4 aspect-video w-full cursor-pointer bg-fixed transition-transform duration-700 ease-in-out hover:scale-105 lg:mt-0"
-                        lazy-poster
-                        :title="video.seoTitle"
-                        :description="video.seoDescription"
-                        :video="video.video"
-                        :thumbnail-image="video.thumbnailImage"
-                        :publication-date="video.publicationDate"
-                        :video-id="`home-highlight-video-element-${video.title}`"
-                        @click="() => {}"
-                    />
+                    <div
+                        class="mt-8 mb-4 aspect-video w-full transition-transform duration-700 ease-in-out hover:scale-105 lg:mt-0"
+                    >
+                        <AutoPlayVideo
+                            class="h-full w-full object-cover"
+                            lazy-poster
+                            :title="video.seoTitle"
+                            :description="video.seoDescription"
+                            :video="video.video"
+                            :thumbnail-image="video.thumbnailImage"
+                            :publication-date="video.publicationDate"
+                            :video-id="`home-highlight-video-element-${video.title}`"
+                        />
+                    </div>
                     <h3 class="subheading-font mb-12 text-center text-2xl">
                         {{ video.title }}
                     </h3>

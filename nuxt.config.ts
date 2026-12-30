@@ -27,6 +27,24 @@ const publicPages = [
     ),
 ];
 
+// Resolve legacy paths directly to the current template and trailing slash.
+const legacyRedirects: Record<string, string> = {
+    '/who-we-are': '/about/',
+    '/behind-the-scenes': '/about/',
+    '/video-content-that-converts': '/services/',
+    '/social-media-packages': '/services/',
+};
+for (const path of publicPages) {
+    const [, section, slug] = path.split('/');
+    if (section === 'case-study' || section === 'case-studies') {
+        legacyRedirects[`/case-study-2/${slug}`] = `${path}/`;
+        if (section === 'case-studies')
+            legacyRedirects[`/case-study/${slug}`] = `${path}/`;
+    } else if (section === 'service-overview') {
+        legacyRedirects[`/service-landing-page/${slug}`] = `${path}/`;
+    }
+}
+
 const SITE_URL = (process.env.URL || 'https://www.wildgracevideo.com').replace(
     /\/+$/,
     ''
@@ -317,36 +335,17 @@ const config = {
         '/admin/**': { isr: false },
         '/admin/media': { ssr: false },
         '/api/**': { isr: false },
-        '/case-study-2/**': {
-            redirect: { to: '/case-study/**', statusCode: 301 },
-        },
-        '/case-study/van-essential': {
-            redirect: { to: '/case-studies/van-essential', statusCode: 301 },
-        },
-        '/service-landing-page/**': {
-            redirect: { to: '/service-overview/**', statusCode: 301 },
-        },
-        '/video-content-that-converts': {
-            redirect: { to: '/services/', statusCode: 301 },
-        },
-        '/social-media-packages': {
-            redirect: { to: '/services/', statusCode: 301 },
-        },
-        '/who-we-are': {
-            redirect: {
-                to: '/about',
-                statusCode: 301,
-            },
-        },
-        '/behind-the-scenes': {
-            redirect: {
-                to: '/about',
-                statusCode: 301,
-            },
-        },
+        '/links': { robots: 'noindex, follow' },
+        '/portfolio/*': { robots: 'noindex, follow' },
+        ...Object.fromEntries(
+            Object.entries(legacyRedirects).map(([from, to]) => [
+                from,
+                { redirect: { to, statusCode: 301 } },
+            ])
+        ),
     },
     robots: {
-        disallow: ['/admin', '/admin/*', '/api', '/api/*', '/links'],
+        disallow: ['/admin', '/admin/*', '/api', '/api/*'],
     },
     content: {},
     image: {

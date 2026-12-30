@@ -4,11 +4,11 @@ description: Explore video production and photography by Denver filmmaker Carly 
 sitemap:
   changefreq: monthly
   include: true
-  lastmod: 2026-12-29
+  lastmod: 2026-12-30
   loc: /services
 hero:
-  heading: Make them feel
-  accent: like they’re there.
+  heading: Video Production
+  accent: "& Photography Services"
   description: I create brand films, product videos and photography for outdoor brands, boutique hotels and travel companies.
   image: https://content.wildgracevideo.com/images/Website-Adventure/Signup_Background.jpg
 projectButton:

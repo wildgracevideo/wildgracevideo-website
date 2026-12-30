@@ -1,6 +1,6 @@
 <template>
     <div class="grid grid-cols-1 md:grid-cols-2">
-        <div ref="fileElement" class="fade-in-quicker">
+        <div class="fade-in-quicker">
             <FileOrVideo
                 parent-class="pointer-events-none relative z-0 cursor-default"
                 class="aspect-vertical h-dvh w-full object-cover object-center"
@@ -23,14 +23,14 @@
                     :markdown-string="galleryTitleMarkdown"
                     component-class="no-default-format pt-12 text-2xl md:text-5xl md:text-left text-center heading-font mx-auto tracking-wider"
                 />
-                <div ref="selectedHTMLItem" class="p-16">
+                <div class="p-16">
                     <Markdown
-                        :key="title"
+                        :key="`title-${selectedItem}`"
                         :markdown-string="`### ${selectedItem + 1}. ${title}`"
                         component-class="no-default-format mb-12 md:text-4xl text-xl mx-auto subheading-font"
                     />
                     <Markdown
-                        :key="title"
+                        :key="`description-${selectedItem}`"
                         :markdown-string="description!"
                         component-class="md:text-left text-center md:text-lg text-base"
                     />
@@ -82,9 +82,6 @@
         ctaLink?: string | undefined;
     }>();
 
-    const selectedHTMLItem = ref();
-    const fileElement = ref();
-
     const title = computed(() => {
         return props.items[selectedItem.value]?.title;
     });
@@ -93,26 +90,11 @@
         return props.items[selectedItem.value]?.description;
     });
 
-    function animateQuick(element: HTMLElement) {
-        element.classList.remove('fade-in-quicker');
-        element.classList.add('fade-out-quicker');
-        setInterval(() => {
-            element.classList.remove('fade-out-quicker');
-            element.classList.add('fade-in-quicker');
-        }, 100);
-    }
-
     const increment = () => {
-        if (selectedItem.value < props.items.length - 1) {
-            animateQuick(fileElement.value);
-            selectedItem.value++;
-        }
+        if (selectedItem.value < props.items.length - 1) selectedItem.value++;
     };
 
     const decrement = () => {
-        if (selectedItem.value > 0) {
-            animateQuick(fileElement.value);
-            selectedItem.value--;
-        }
+        if (selectedItem.value > 0) selectedItem.value--;
     };
 </script>

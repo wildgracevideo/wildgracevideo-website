@@ -12,7 +12,7 @@
         <SchemaOrgWebPage type="ContactPage" :name="pageTitle" />
         <div class="bg-website-tertiary text-website-off-white -mt-10 py-40">
             <Markdown
-                :markdown-string="`# CONTACT`"
+                markdown-string="# Start Your Video Production Project"
                 component-class="no-default-format mx-4 mb-4 text-center text-3xl lg:text-6xl lg:mx-auto lg:py-8 py-3 heading-font"
             />
             <div class="bg-website-off-white mx-auto h-0.25 w-1/3" />
