@@ -8,6 +8,12 @@ const EXPIRES_IN = 900; // 15 minutes
 
 export default defineEventHandler(
     async (event): Promise<{ url: string; method: 'PUT' | 'POST' | 'GET' }> => {
+        if (!event.context.user) {
+            throw createError({
+                statusCode: 401,
+                statusMessage: 'Sign in before uploading.',
+            });
+        }
         const requestBody = await readBody<{
             contentType: string;
             filename: string;
